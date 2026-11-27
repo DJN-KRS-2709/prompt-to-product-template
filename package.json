@@ -1,0 +1,22 @@
+{
+  "name": "prompt-to-product-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter project for the Prompt to Product course: one screen, one AI skill, live on Vercel.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "answers": "node evals/collect.mjs",
+    "eval": "node evals/score.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ai": "^7.0.183",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

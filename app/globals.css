@@ -1,0 +1,44 @@
+/* Colors, fonts and shapes from Dejan Krstic's site design (canvas, ink, one electric blue, Inter and Anton). */
+@font-face{font-family:"Inter";src:url("/fonts/inter-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("/fonts/inter-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url("/fonts/inter-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url("/fonts/inter-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Anton";src:url("/fonts/anton-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{
+  --canvas:#f3f2ef; --ink:#0a0a0a; --white:#ffffff; --muted:#ecebe6;
+  --ink-70:rgba(10,10,10,.70); --ink-60:rgba(10,10,10,.60); --ink-15:rgba(10,10,10,.15); --ink-10:rgba(10,10,10,.10);
+  --brand:#2b59ff; --brand-ink:#1b3fcc; --brand-bg:#ecf0ff; --danger:#b42318;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Anton","Inter",sans-serif;
+  --radius-card:24px; --radius-badge:6px; --radius-pill:9999px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+.page{max-width:760px;margin:0 auto;padding:56px 20px 96px}
+.label{font:600 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--ink-60);margin:0}
+.hero h1{font:400 clamp(2.5rem,9vw,4.5rem)/.92 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:.3em 0 .25em}
+.lead{font-size:18px;color:var(--ink-70);margin:0 0 32px;max-width:60ch}
+.card{background:var(--white);border:1px solid var(--ink-10);border-radius:var(--radius-card);padding:28px}
+.examples{margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font:500 14px/1 var(--sans);background:var(--muted);color:var(--ink);border:0;border-radius:var(--radius-pill);padding:10px 14px;min-height:40px;cursor:pointer}
+.chip:hover{background:var(--brand-bg)}
+.field-label{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;font:400 15px/1.5 var(--sans);color:var(--ink);background:var(--canvas);border:1px solid var(--ink-15);border-radius:16px;padding:14px 16px;resize:vertical}
+textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--radius-pill);font:500 14px/1 var(--sans);border:0;cursor:pointer}
+.btn.brand{background:var(--brand);color:var(--white)}
+.btn.brand:hover{background:var(--brand-ink)}
+.btn.brand:disabled{opacity:.45;cursor:not-allowed}
+.btn.outline{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-15)}
+.btn.small{min-height:36px;padding:0 14px}
+.hint{font-size:13px;color:var(--ink-60)}
+.error{color:var(--danger);font-weight:500;margin:16px 0 0}
+.answer{margin-top:24px;border-top:1px solid var(--ink-10);padding-top:20px}
+.answer-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.badge{display:inline-flex;border-radius:var(--radius-badge);background:var(--muted);padding:6px 10px;font:700 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.badge.ai{background:var(--brand);color:var(--white)}
+.answer-text{white-space:pre-wrap;font-size:15px;line-height:1.6}
+.notice{font-size:13px;color:var(--ink-60);margin:12px 0 0}

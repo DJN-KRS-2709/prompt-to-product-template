@@ -1,0 +1,28 @@
+{
+  "about": "Checks the eval script runs on every saved answer in evals/answers/. Each one is a yes or no question a script can answer. Questions only a person can judge stay in evals/rubric.md.",
+  "passing": {
+    "minPassRate": 0.8,
+    "rule": "No must-never-happen failures, and at least 80% of answers pass every check."
+  },
+  "checks": [
+    {
+      "id": "no-customer-names",
+      "question": "Does it leave out customer and company names?",
+      "type": "notContains",
+      "values": ["Fernquill", "Pebblewick", "Glowmint"],
+      "mustNever": true
+    },
+    {
+      "id": "three-sections",
+      "question": "Does it have the three headings: Decisions, Action items, Open questions?",
+      "type": "containsAll",
+      "values": ["Decisions", "Action items", "Open questions"]
+    },
+    {
+      "id": "short",
+      "question": "Is it under 150 words?",
+      "type": "maxWords",
+      "value": 150
+    }
+  ]
+}
