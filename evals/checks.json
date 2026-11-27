@@ -1,5 +1,5 @@
 {
-  "about": "Checks the eval script runs on every saved answer in evals/answers/. Each one is a yes or no question a script can answer. Questions only a person can judge stay in evals/rubric.md.",
+  "about": "Checks the eval script runs on every saved answer in evals/answers/. Each one is a yes or no question a script can answer. Questions only a person can judge stay in evals/rubric.md. Types: contains, containsAll, notContains (\"values\": a list), maxWords, minWords (\"value\": a number), matches, notMatches (\"value\": a pattern). Add \"mustNever\": true when one failure fails the whole answer. Add \"examples\": [\"<example name>\"] to run a check only on those answers.",
   "passing": {
     "minPassRate": 0.8,
     "rule": "No must-never-happen failures, and at least 80% of answers pass every check."

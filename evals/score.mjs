@@ -41,10 +41,12 @@ if (files.length === 0) {
 const rows = [];
 for (const file of files) {
   const text = await readFile(path.join(answersDir, file), 'utf8');
-  const results = checks.map((c) => run(c, text));
-  const neverFailed = checks.some((c, i) => c.mustNever && !results[i]);
-  const pass = results.every(Boolean);
-  rows.push({ name: file.replace(/\.md$/, ''), results, pass, neverFailed });
+  const name = file.replace(/\.md$/, '');
+  // A check with "examples": [...] only runs on those answers. The others show n/a.
+  const results = checks.map((c) => (c.examples && !c.examples.includes(name) ? null : run(c, text)));
+  const neverFailed = checks.some((c, i) => c.mustNever && results[i] === false);
+  const pass = results.every((x) => x !== false);
+  rows.push({ name, results, pass, neverFailed });
 }
 
 const passed = rows.filter((r) => r.pass).length;
@@ -56,7 +58,7 @@ const header = ['Example', ...checks.map((c) => c.id + (c.mustNever ? ' (must ne
 const table = [
   `| ${header.join(' | ')} |`,
   `|${header.map(() => '---').join('|')}|`,
-  ...rows.map((r) => `| ${r.name} | ${r.results.map((x) => (x ? 'Yes' : 'No')).join(' | ')} | ${r.pass ? 'PASS' : 'FAIL'} |`),
+  ...rows.map((r) => `| ${r.name} | ${r.results.map((x) => (x === null ? 'n/a' : x ? 'Yes' : 'No')).join(' | ')} | ${r.pass ? 'PASS' : 'FAIL'} |`),
 ].join('\n');
 
 const summary = [
