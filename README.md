@@ -2,7 +2,7 @@
 
 This is your project for Prompt to Product. Over 14 days you turn one problem from your job into a small AI product, live at a link you can send. Everything you make is saved here, in your own copy.
 
-You don't need to write code. Claude does the typing in the Claude Code tab, you make the product decisions, and every change shows up as a pull request you accept with one click.
+You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, Cursor or GitHub Copilot) does the typing, you make the product decisions, and every change shows up as a pull request you accept with one click.
 
 ## What's in here
 
@@ -16,6 +16,7 @@ You don't need to write code. Claude does the typing in the Claude Code tab, you
 | `evals/` | Your rubric, your checks and the script that scores saved answers | Session 4 |
 | `log/course-log.md` | Three bullets after every session | Every session |
 | `demo/meeting-notes.md` | Made-up meeting notes for the Session 1 demo | Session 1 |
+| `AGENTS.md` | The rules your AI coding tool follows in this project (`CLAUDE.md` points to it) | Always, you don't edit it |
 
 Right now the project is a working example: a meeting recap tool. Paste messy meeting notes, get decisions, owners and open questions. You replace it piece by piece with your own product.
 
@@ -28,7 +29,7 @@ Right now the project is a working example: a meeting recap tool. Paste messy me
 
 ## Commands
 
-You rarely need these yourself. Claude runs them for you.
+You rarely need these yourself. Your AI coding tool runs them for you.
 
 | Command | What it does |
 |---|---|

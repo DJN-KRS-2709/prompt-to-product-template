@@ -1,5 +1,5 @@
 // Everything about your one screen that you are likely to change lives here.
-// In Lab 2 Claude rewrites these lines to match your spec. In Lab 3 you switch on real AI.
+// In Lab 2 your AI coding tool rewrites these lines to match your spec. In Lab 3 you switch on real AI.
 export const settings = {
   productName: 'Meeting Recap',
   oneLiner: 'Paste raw meeting notes. Get the decisions, the owners and the open questions.',

@@ -1,6 +1,6 @@
 # Sample meeting notes for the Session 1 live demo
 
-Made up for the demo. Every person, company and product here is invented. Paste one set of notes (or all three) into Claude, first with "Write up these meeting notes.", then with the meeting recap skill.
+Made up for the demo. Every person, company and product here is invented. Paste one set of notes (or all three) into a chat AI, first with "Write up these meeting notes.", then with the meeting recap skill.
 
 ---
 
