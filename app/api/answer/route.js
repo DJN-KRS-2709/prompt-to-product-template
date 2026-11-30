@@ -8,6 +8,7 @@ import { userFromRequest } from '../../../lib/session.js';
 import { whoIsAsking, checkRateLimit, checkSpendCap, recordSpend } from '../../../lib/limits.js';
 import { track } from '../../../lib/analytics.js';
 import { store } from '../../../lib/store.js';
+import { tokenAllowed } from '../../../lib/insights.js';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -48,13 +49,15 @@ export async function POST(request) {
   if (!input) return fail(400, 'empty', 'Paste something first.');
 
   const user = features.accounts ? userFromRequest(request) : null;
-  if (features.accounts && features.requireSignIn && !user) {
+  // `npm run answers` sends your OWNER_TOKEN, so your eval runs get past sign-in and the rate limit. The spend cap still counts them.
+  const ownerScript = request.headers.has('authorization') && tokenAllowed(request);
+  if (features.accounts && features.requireSignIn && !user && !ownerScript) {
     return fail(401, 'sign_in', 'Sign in first, then ask again.');
   }
 
   if (features.analytics) await track('answer_asked');
 
-  if (features.rateLimit) {
+  if (features.rateLimit && !ownerScript) {
     try {
       const rate = await checkRateLimit(whoIsAsking(request, user), limits);
       if (!rate.ok) {

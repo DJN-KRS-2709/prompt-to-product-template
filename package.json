@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "test": "node --test tests/*.test.mjs",
     "doctor": "node --env-file-if-exists=.env.local scripts/doctor.mjs",
-    "answers": "node evals/collect.mjs",
+    "answers": "node --env-file-if-exists=.env.local evals/collect.mjs",
     "eval": "node evals/score.mjs",
     "insights": "node --env-file-if-exists=.env.local scripts/insights.mjs"
   },

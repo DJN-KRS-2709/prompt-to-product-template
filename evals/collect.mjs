@@ -2,6 +2,7 @@
 // and saves each answer in evals/answers/ (guardrail answers are named guardrail-<name>.md).
 // Run: npm run answers -- https://your-app.vercel.app
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
+// If sign-in or the rate limit is on, the live link needs OWNER_TOKEN: the same value on Vercel and in .env.local.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -30,12 +31,16 @@ for (const { dir, file: name, out: file } of files) {
   try {
     const res = await fetch(`${base}/api/answer`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OWNER_TOKEN || 'laptop'}` },
       body: JSON.stringify({ input }),
     });
     const data = await res.json();
     if (!data.answer) {
       console.log(`${file}: no answer (${data.error || res.status})`);
+      if (data.code === 'sign_in' || data.code === 'rate_limited') {
+        console.log('Set OWNER_TOKEN on Vercel and in .env.local (the same long random value), redeploy, then run this again.');
+        break;
+      }
       continue;
     }
     await writeFile(path.join(answersDir, file), data.answer.trim() + '\n');

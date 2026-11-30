@@ -21,7 +21,7 @@ row('spendCap', features.spendCap, `${limits.answersPerDay} answers and ${limits
 row('feedback', features.feedback, db ? 'saved in the database.' : 'saved in memory only until you add the database.');
 row('analytics', features.analytics, db ? 'counts saved in the database.' : 'counts in memory only until you add the database.');
 lines.push('');
-lines.push(`Insights: /insights on your laptop. On the live link: accounts on and OWNER_EMAILS ${has('OWNER_EMAILS') ? 'is set' : 'set on Vercel'}, or INSIGHTS_TOKEN for npm run insights (${has('INSIGHTS_TOKEN') ? 'set here' : 'not set here'}).`);
+lines.push(`Insights: /insights on your laptop. On the live link: accounts on and OWNER_EMAILS ${has('OWNER_EMAILS') ? 'is set' : 'set on Vercel'}, or OWNER_TOKEN for npm run insights (${has('OWNER_TOKEN') ? 'set here' : 'not set here'}). OWNER_TOKEN also lets npm run answers past sign-in and the rate limit.`);
 if (features.requireSignIn && !features.accounts) lines.push('Warning: requireSignIn is on but accounts is off, so it does nothing.');
 if (features.saveHistory && !features.accounts) lines.push('Warning: saveHistory needs accounts on, so it does nothing.');
 console.log(lines.join('\n'));

@@ -1,8 +1,8 @@
 // Prints your app's counts and latest feedback, ready to paste into log/user-feedback.md.
 // Run: npm run insights -- https://your-app.vercel.app
-// The live link needs INSIGHTS_TOKEN: the same long random value on Vercel and in .env.local. Your laptop needs none.
+// The live link needs OWNER_TOKEN: the same long random value on Vercel and in .env.local. Your laptop needs none.
 const base = (process.argv[2] || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
-const headers = process.env.INSIGHTS_TOKEN ? { Authorization: `Bearer ${process.env.INSIGHTS_TOKEN}` } : {};
+const headers = process.env.OWNER_TOKEN ? { Authorization: `Bearer ${process.env.OWNER_TOKEN}` } : {};
 
 let data;
 try {
@@ -11,7 +11,7 @@ try {
   if (!res.ok) throw new Error(data.error || res.status);
 } catch (err) {
   console.log(`Could not read insights from ${base}: ${err.message}`);
-  console.log('On the live link, set INSIGHTS_TOKEN on Vercel and in .env.local (the same value), then redeploy.');
+  console.log('On the live link, set OWNER_TOKEN on Vercel and in .env.local (the same value), then redeploy.');
   process.exit(1);
 }
 

@@ -76,3 +76,17 @@ test('analytics only counts known events, per day', async () => {
   assert.equal(today.page_view, 2);
   assert.equal(Object.keys(today).some((k) => k.includes('@')), false);
 });
+
+test('OWNER_TOKEN: on Vercel only the exact long token counts as the owner', async () => {
+  const { tokenAllowed } = await import('../lib/insights.js');
+  const before = { v: process.env.VERCEL, t: process.env.OWNER_TOKEN };
+  process.env.VERCEL = '1';
+  process.env.OWNER_TOKEN = 'a'.repeat(32);
+  assert.equal(tokenAllowed(req({ authorization: `Bearer ${'a'.repeat(32)}` })), true);
+  assert.equal(tokenAllowed(req({ authorization: 'Bearer laptop' })), false);
+  assert.equal(tokenAllowed(req({})), false);
+  process.env.OWNER_TOKEN = 'short';
+  assert.equal(tokenAllowed(req({ authorization: 'Bearer short' })), false, 'too short is never accepted');
+  if (before.v === undefined) delete process.env.VERCEL; else process.env.VERCEL = before.v;
+  if (before.t === undefined) delete process.env.OWNER_TOKEN; else process.env.OWNER_TOKEN = before.t;
+});

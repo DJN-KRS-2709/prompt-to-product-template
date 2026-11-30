@@ -45,6 +45,8 @@ Every switch is in `app/config.js` and starts off. Each one works on your laptop
 
 `/privacy` writes itself from these switches. `/insights` shows counts and feedback to you only (your email in `OWNER_EMAILS` on Vercel).
 
+Your own scripts on the live link (`npm run answers`, `npm run insights`) need `OWNER_TOKEN`: one long random value, set on Vercel and in your `.env.local`. It gets your eval runs past sign-in and the rate limit. The spend cap still counts them.
+
 ## Commands
 
 You rarely need these yourself. Your AI coding tool runs them for you.
