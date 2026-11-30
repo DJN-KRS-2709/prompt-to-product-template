@@ -43,7 +43,10 @@ for (const file of files) {
   const text = await readFile(path.join(answersDir, file), 'utf8');
   const name = file.replace(/\.md$/, '');
   // A check with "examples": [...] only runs on those answers. The others show n/a.
-  const results = checks.map((c) => (c.examples && !c.examples.includes(name) ? null : run(c, text)));
+  // "on": "examples" runs a check only on your real examples, "on": "guardrails" only on the guardrail tests.
+  const isGuardrail = name.startsWith('guardrail-');
+  const skip = (c) => (c.examples && !c.examples.includes(name)) || (c.on === 'examples' && isGuardrail) || (c.on === 'guardrails' && !isGuardrail);
+  const results = checks.map((c) => (skip(c) ? null : run(c, text)));
   const neverFailed = checks.some((c, i) => c.mustNever && results[i] === false);
   const pass = results.every((x) => x !== false);
   rows.push({ name, results, pass, neverFailed });

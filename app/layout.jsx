@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import './globals.css';
 import { settings } from './config';
 
@@ -9,7 +10,12 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <footer className="footer">
+          <Link href="/privacy">Privacy</Link>
+        </footer>
+      </body>
     </html>
   );
 }

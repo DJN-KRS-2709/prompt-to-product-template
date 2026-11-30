@@ -1,12 +1,40 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function AnswerBox({ settings, examples }) {
+// What the screen says for each kind of problem. Every error has a next step.
+const STATES = {
+  sign_in: { title: 'Sign in first', action: 'signin' },
+  rate_limited: { title: 'Slow down a little', action: null },
+  cap_reached: { title: 'Closed for today', action: null },
+  cap_unknown: { title: 'Short break', action: 'retry' },
+  ai_failed: { title: 'No answer this time', action: 'retry' },
+  network: { title: 'You seem to be offline', action: 'retry' },
+  empty: { title: 'Nothing to work on', action: null },
+};
+
+export default function AnswerBox({ settings, features, signedIn, examples }) {
   const [input, setInput] = useState('');
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [history, setHistory] = useState([]);
+
+  useEffect(() => {
+    if (features.analytics) {
+      fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'page_view' }), keepalive: true }).catch(() => {});
+    }
+    if (features.accounts && features.saveHistory && signedIn) loadHistory();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function loadHistory() {
+    try {
+      const res = await fetch('/api/history');
+      const data = await res.json();
+      setHistory(data.items || []);
+    } catch {}
+  }
 
   async function ask() {
     setBusy(true);
@@ -18,9 +46,16 @@ export default function AnswerBox({ settings, examples }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ input }),
       });
-      setResult(await res.json());
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        data = { mode: 'error', code: 'ai_failed', error: 'The app sent back something it should not have. Try again.' };
+      }
+      setResult(data);
+      if (data.answer && features.saveHistory && signedIn) loadHistory();
     } catch {
-      setResult({ mode: 'error', error: 'Could not reach the app. Check your connection and try again.' });
+      setResult({ mode: 'error', code: 'network', error: 'Could not reach the app. Check your connection and try again.' });
     } finally {
       setBusy(false);
     }
@@ -33,53 +68,153 @@ export default function AnswerBox({ settings, examples }) {
     } catch {}
   }
 
+  const state = result?.error ? STATES[result.code] || STATES.ai_failed : null;
+  const tooLong = input.length > settings.maxInputChars;
+
   return (
-    <section className="card">
-      {examples.length > 0 && (
-        <div className="examples">
-          <span className="label">Try an example</span>
-          <div className="chips">
-            {examples.map((e) => (
-              <button key={e.name} type="button" className="chip" onClick={() => setInput(e.input)}>
-                {e.name}
+    <>
+      <section className="card">
+        {examples.length > 0 && (
+          <div className="examples">
+            <span className="label">Try an example</span>
+            <div className="chips">
+              {examples.map((e) => (
+                <button key={e.name} type="button" className="chip" onClick={() => setInput(e.input)}>
+                  {e.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <label htmlFor="input" className="field-label">{settings.inputLabel}</label>
+        <textarea
+          id="input"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder={settings.placeholder}
+          rows={9}
+        />
+        <div className="actions">
+          <button type="button" className="btn brand" onClick={ask} disabled={busy || !input.trim()}>
+            {busy ? 'Working on it' : settings.buttonLabel}
+          </button>
+          <span className={tooLong ? 'hint warn' : 'hint'}>
+            {input.length} / {settings.maxInputChars} characters{tooLong ? '. Only the first part will be used.' : ''}
+          </span>
+        </div>
+
+        {busy && <p className="notice" aria-live="polite">Working on it. This usually takes a few seconds.</p>}
+
+        {state && (
+          <div className="state" role="alert">
+            <p className="state-title">{state.title}</p>
+            <p>{result.error}</p>
+            {state.action === 'retry' && (
+              <button type="button" className="btn outline small" onClick={ask} disabled={busy}>Try again</button>
+            )}
+            {state.action === 'signin' && (
+              <a className="btn outline small" href="/api/auth/signin">Sign in</a>
+            )}
+          </div>
+        )}
+
+        {result?.answer && (
+          <div className="answer" aria-live="polite">
+            <div className="answer-bar">
+              <span className={result.mode === 'ai' ? 'badge ai' : 'badge'}>
+                {result.mode === 'ai' ? 'AI answer' : 'Sample answer'}
+              </span>
+              <button type="button" className="btn outline small" onClick={copy}>
+                {copied ? 'Copied' : 'Copy answer'}
               </button>
-            ))}
+            </div>
+            <div className="answer-text">{result.answer}</div>
+            {result.notice && <p className="notice">{result.notice}</p>}
+            {result.trimmed && <p className="notice">Your input was longer than {settings.maxInputChars} characters, so only the first part was used.</p>}
+            {features.feedback && <Feedback key={result.id} id={result.id} mode={result.mode} />}
           </div>
-        </div>
-      )}
+        )}
+      </section>
 
-      <label htmlFor="input" className="field-label">{settings.inputLabel}</label>
-      <textarea
-        id="input"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder={settings.placeholder}
-        rows={9}
-      />
-      <div className="actions">
-        <button type="button" className="btn brand" onClick={ask} disabled={busy || !input.trim()}>
-          {busy ? 'Working on it' : settings.buttonLabel}
-        </button>
-        <span className="hint">{input.length} / 4000 characters</span>
-      </div>
-
-      {result?.error && <p className="error" role="alert">{result.error}</p>}
-
-      {result?.answer && (
-        <div className="answer" aria-live="polite">
+      {features.accounts && features.saveHistory && signedIn && (
+        <section className="card history">
           <div className="answer-bar">
-            <span className={result.mode === 'ai' ? 'badge ai' : 'badge'}>
-              {result.mode === 'ai' ? 'AI answer' : 'Sample answer'}
-            </span>
-            <button type="button" className="btn outline small" onClick={copy}>
-              {copied ? 'Copied' : 'Copy answer'}
-            </button>
+            <span className="label">Your last answers</span>
+            {history.length > 0 && (
+              <button
+                type="button"
+                className="btn outline small"
+                onClick={async () => {
+                  await fetch('/api/history', { method: 'DELETE' });
+                  setHistory([]);
+                }}
+              >
+                Delete my answers
+              </button>
+            )}
           </div>
-          <div className="answer-text">{result.answer}</div>
-          {result.notice && <p className="notice">{result.notice}</p>}
-          {result.trimmed && <p className="notice">Your input was longer than 4,000 characters, so only the first part was used.</p>}
-        </div>
+          {history.length === 0 ? (
+            <p className="hint">Nothing saved yet. Your answers show up here, for you only.</p>
+          ) : (
+            <ul className="history-list">
+              {history.map((h) => (
+                <li key={h.id}>
+                  <details>
+                    <summary>{new Date(h.at).toLocaleString()} · {h.input.slice(0, 60)}{h.input.length > 60 ? '…' : ''}</summary>
+                    <div className="answer-text">{h.answer}</div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
-    </section>
+    </>
+  );
+}
+
+function Feedback({ id, mode }) {
+  const [vote, setVote] = useState(null);
+  const [comment, setComment] = useState('');
+  const [sent, setSent] = useState('');
+
+  async function send(v, text = '') {
+    setVote(v);
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, mode, vote: v, comment: text, followUp: Boolean(text) }),
+      });
+      const data = await res.json();
+      setSent(data.ok ? (text ? 'Thanks, comment sent.' : 'Thanks.') : data.error || 'Could not send.');
+    } catch {
+      setSent('Could not send. Check your connection.');
+    }
+  }
+
+  return (
+    <div className="feedback">
+      <span className="hint">Was this useful?</span>
+      <button type="button" className={vote === 'up' ? 'chip on' : 'chip'} aria-pressed={vote === 'up'} onClick={() => send('up')}>Yes</button>
+      <button type="button" className={vote === 'down' ? 'chip on' : 'chip'} aria-pressed={vote === 'down'} onClick={() => send('down')}>No</button>
+      {vote && (
+        <form
+          className="feedback-comment"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (comment.trim()) send(vote, comment);
+          }}
+        >
+          <label htmlFor={`c-${id}`} className="hint">What would make it better? (optional, no names please)</label>
+          <div className="actions">
+            <input id={`c-${id}`} value={comment} maxLength={500} onChange={(e) => setComment(e.target.value)} />
+            <button type="submit" className="btn outline small" disabled={!comment.trim()}>Send</button>
+          </div>
+        </form>
+      )}
+      {sent && <p className="notice" aria-live="polite">{sent}</p>}
+    </div>
   );
 }

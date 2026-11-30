@@ -1,4 +1,5 @@
-// Sends every example in spec/examples/ to your app and saves each answer in evals/answers/.
+// Sends every example in spec/examples/ and every guardrail test in evals/guardrails/ to your app,
+// and saves each answer in evals/answers/ (guardrail answers are named guardrail-<name>.md).
 // Run: npm run answers -- https://your-app.vercel.app
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
@@ -6,18 +7,26 @@ import path from 'node:path';
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const examplesDir = path.join(root, 'spec', 'examples');
+const guardrailsDir = path.join(root, 'evals', 'guardrails');
 const answersDir = path.join(root, 'evals', 'answers');
 const base = (process.argv[2] || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
 
-const files = (await readdir(examplesDir)).filter((f) => f.endsWith('.md') && !f.endsWith('.sample-answer.md')).sort();
+const list = async (dir, prefix) => {
+  try {
+    return (await readdir(dir)).filter((f) => f.endsWith('.md') && !f.endsWith('.sample-answer.md')).sort().map((f) => ({ dir, file: f, out: prefix + f }));
+  } catch {
+    return [];
+  }
+};
+const files = [...(await list(examplesDir, '')), ...(await list(guardrailsDir, 'guardrail-'))];
 if (files.length === 0) {
   console.log('No examples in spec/examples/ yet.');
   process.exit(0);
 }
 await mkdir(answersDir, { recursive: true });
 
-for (const file of files) {
-  const input = (await readFile(path.join(examplesDir, file), 'utf8')).trim();
+for (const { dir, file: name, out: file } of files) {
+  const input = (await readFile(path.join(dir, name), 'utf8')).trim();
   try {
     const res = await fetch(`${base}/api/answer`, {
       method: 'POST',

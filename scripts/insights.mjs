@@ -1,0 +1,32 @@
+// Prints your app's counts and latest feedback, ready to paste into log/user-feedback.md.
+// Run: npm run insights -- https://your-app.vercel.app
+// The live link needs INSIGHTS_TOKEN: the same long random value on Vercel and in .env.local. Your laptop needs none.
+const base = (process.argv[2] || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+const headers = process.env.INSIGHTS_TOKEN ? { Authorization: `Bearer ${process.env.INSIGHTS_TOKEN}` } : {};
+
+let data;
+try {
+  const res = await fetch(`${base}/api/insights`, { headers });
+  data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.status);
+} catch (err) {
+  console.log(`Could not read insights from ${base}: ${err.message}`);
+  console.log('On the live link, set INSIGHTS_TOKEN on Vercel and in .env.local (the same value), then redeploy.');
+  process.exit(1);
+}
+
+console.log(`# Insights from ${base}\n`);
+console.log(`Saved in: ${data.store === 'database' ? 'the database' : 'memory (resets on restart)'}\n`);
+if (data.counts.length) {
+  const keys = Object.keys(data.counts[0]).filter((k) => k !== 'day');
+  console.log(`| Day | ${keys.join(' | ')} |`);
+  console.log(`|---|${keys.map(() => '---').join('|')}|`);
+  for (const c of data.counts) console.log(`| ${c.day} | ${keys.map((k) => c[k]).join(' | ')} |`);
+} else {
+  console.log('Counts are off (analytics: false in app/config.js).');
+}
+if (data.cap) console.log(`\nSpend cap today: ${data.cap.answers} of ${data.cap.answersPerDay} answers, ${data.cap.tokens} of ${data.cap.tokensPerDay} tokens.`);
+console.log('\n## Feedback\n');
+if (!data.features.feedback) console.log('Feedback is off (feedback: false in app/config.js).');
+else if (!data.feedback.length) console.log('No feedback yet.');
+else for (const f of data.feedback) console.log(`- ${f.at.slice(0, 16).replace('T', ' ')} UTC · ${f.vote === 'up' ? 'useful' : 'not useful'} · ${f.mode}${f.comment ? ` · "${f.comment}"` : ''}`);

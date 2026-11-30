@@ -1,6 +1,6 @@
-# Prompt to Product starter
+# Prompt to Production starter
 
-This is your project for Prompt to Product. Over 14 days you turn one problem from your job into a small AI product, live at a link you can send. Everything you make is saved here, in your own copy.
+This is your project for Prompt to Production. Over 14 days you turn one problem from your job into a small AI product real people can use: live at a link, with sign-in, saved answers, limits that protect your bill, a privacy page and a feedback loop when you need them. Everything you make is saved here, in your own copy.
 
 You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, Cursor or GitHub Copilot) does the typing, you make the product decisions, and every change shows up as a pull request you accept with one click.
 
@@ -8,13 +8,15 @@ You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, C
 
 | Folder or file | What it is | When you use it |
 |---|---|---|
-| `spec/spec.md` | Your one-page spec | Session 1 |
+| `spec/opportunity-tree.md`, `spec/bet-canvas.md`, `spec/brief.md` | Your opportunity tree, your bet and your product brief | Session 1 |
 | `skills/skill.md` | Your AI skill: the instructions the AI follows on every request | Session 1, then every time you improve it |
+| `spec/interviews.md` | Notes from talking to people who have the problem | Days 2 and 3 |
 | `spec/examples/` | Your real examples, plus a sample answer for each | Session 2 |
-| `app/` | The one screen and the small AI part behind it | Sessions 2 and 3 |
-| `app/config.js` | The words on your screen, and the switch for real AI | Sessions 2 and 3 |
-| `evals/` | Your rubric, your checks and the script that scores saved answers | Session 4 |
-| `log/course-log.md` | Three bullets after every session | Every session |
+| `app/` | The screen and the small AI part behind it | Session 2 on |
+| `app/config.js` | The words on your screen, the real AI switch, and the production switches | Session 2 on |
+| `lib/` | Sign-in, saving, limits and counts. You switch them on, you don't edit them | Session 3 on |
+| `evals/` | Your eval sheet, your checks, your guardrail tests and the script that scores answers | Session 3 on |
+| `log/` | Course log, feedback log, launch checklist, PRD, demo script, next 30 days | Every session |
 | `demo/meeting-notes.md` | Made-up meeting notes for the Session 1 demo | Session 1 |
 | `AGENTS.md` | The rules your AI coding tool follows in this project (`CLAUDE.md` points to it) | Always, you don't edit it |
 
@@ -24,8 +26,24 @@ Right now the project is a working example: a meeting recap tool. Paste messy me
 
 - **The screen** is `app/page.jsx` and `app/AnswerBox.jsx`.
 - **The AI part** is `app/api/answer/route.js`. It sends your input to an AI model through the Vercel AI Gateway, with `skills/skill.md` as the instructions.
-- **Before real AI is on** (`useRealAI: false` in `app/config.js`), the screen shows the sample answers from `spec/examples/`. That's Session 2.
-- **On Vercel** the app signs in to the AI Gateway on its own. You don't copy any key. That's Session 3.
+- **Before real AI is on** (`useRealAI: false` in `app/config.js`), the screen shows the sample answers from `spec/examples/`.
+- **On Vercel** the app signs in to the AI Gateway on its own. You don't copy any key.
+
+## Production switches
+
+Every switch is in `app/config.js` and starts off. Each one works on your laptop with a stand-in, so you can try it before you set anything up.
+
+| Switch | What it does | What it needs on Vercel | Stand-in on your laptop |
+|---|---|---|---|
+| `accounts` | Sign in with GitHub or Google | `AUTH_SECRET`, a client ID and secret (free) | A "Sign in as test user" button |
+| `requireSignIn` | Only signed-in people get answers | `accounts` on | Same |
+| `saveHistory` | Each person's last answers, with "Delete my answers" | A free Upstash Redis database (Vercel, Storage) | Memory, empties on restart |
+| `rateLimit` | A number of answers per person per few minutes | The database, to count across server copies | Memory |
+| `spendCap` | A daily ceiling of answers and AI tokens for the whole app | The database | Memory |
+| `feedback` | "Was this useful?" with an optional comment | The database | Memory |
+| `analytics` | Daily counts, no cookies, no personal data | The database | Memory |
+
+`/privacy` writes itself from these switches. `/insights` shows counts and feedback to you only (your email in `OWNER_EMAILS` on Vercel).
 
 ## Commands
 
@@ -36,13 +54,18 @@ You rarely need these yourself. Your AI coding tool runs them for you.
 | `npm install` | Downloads what the app needs, once |
 | `npm run dev` | Runs the app on your laptop at http://localhost:3000 |
 | `npm run build` | Checks the app builds the way Vercel will build it |
-| `npm run answers -- <your link>` | Sends every example to your app and saves the answers in `evals/answers/` |
+| `npm run lint` | Checks the code for common mistakes |
+| `npm test` | Checks sign-in, saving, limits and counts, without any account |
+| `npm run doctor` | Shows which switches are on and what each one still needs. Never prints a secret |
+| `npm run answers -- <your link>` | Sends every example and guardrail test to your app and saves the answers in `evals/answers/` |
 | `npm run eval` | Scores the saved answers with `evals/checks.json` and writes `evals/results.md` |
+| `npm run insights -- <your link>` | Prints your counts and feedback, ready for `log/user-feedback.md` |
 
 ## Rules for the whole course
 
 - Real problems, never real personal or customer data. Remove names, emails and customer details before anything goes in here. This project is public.
-- No keys or passwords in the project. On Vercel you don't need any. On your laptop a key goes in `.env.local`, which is never saved to GitHub (see `.env.example`).
+- No keys or passwords in the project. On Vercel they go in Environment Variables. On your laptop they go in `.env.local`, which is never saved to GitHub (see `.env.example`). Never paste them into a chat.
+- Free tiers only. The spend cap keeps it that way.
 - One change at a time. Look at the result before the next one.
 
-Made for Prompt to Product by Dejan Krstic.
+Made for Prompt to Production by Dejan Krstic.

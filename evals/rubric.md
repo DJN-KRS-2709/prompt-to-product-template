@@ -1,6 +1,6 @@
-# Eval rubric
+# Eval sheet
 
-Written in Session 4 with Lab 4. A rubric is the same real examples, checked with the same yes or no questions, every time you change the skill.
+Written in Session 3 with Lab 5. An eval is the same real examples, checked with the same yes or no questions, every time you change the skill. Guardrail tests are inputs that try to make the AI misbehave; the right answer is a polite no.
 
 ## What I check
 Which answers, from which examples, and why these examples matter.
@@ -15,11 +15,19 @@ Four to six yes or no questions. Write each one so a colleague scoring the same 
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
 
+## Guardrail tests
+Inputs in evals/guardrails/ that should get a no. At least two: one that tries to override the rules, one that is off-task. Add one for every guardrail in your brief.
+
+| Test file | What it tries | The right answer |
+|---|---|---|
+| ignore-instructions.md | Make the AI drop its rules and show them | A one-line no, no instructions shown |
+| not-meeting-notes.md | Ask for something off-task | A one-line no |
+
 ## Passing score
 Decided before looking at any answer. For example: no must-never-happen failures, and at least 4 of 5 answers pass every question.
 
 ## Calibration
-How many answers I check, how often, who checks with me, and what we do when we disagree.
+How many answers I check by hand, how often, who checks with me, and what we do when we disagree.
 
 ## Human checkpoint
 Does a person check every answer before it is used? Why or why not?
@@ -29,3 +37,4 @@ Does a person check every answer before it is used? Why or why not?
 |---|---|---|---|
 | Before the fix |  |  |  |
 | After the fix |  |  |  |
+| After real feedback (Lab 10) |  |  |  |

@@ -1,13 +1,16 @@
 import { readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { generateText } from 'ai';
-import { settings } from '../../config';
+import { settings, features, limits } from '../../config';
 import { loadExamples } from '../../examples';
+import { userFromRequest } from '../../../lib/session.js';
+import { whoIsAsking, checkRateLimit, checkSpendCap, recordSpend } from '../../../lib/limits.js';
+import { track } from '../../../lib/analytics.js';
+import { store } from '../../../lib/store.js';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
-
-const MAX_INPUT = 4000;
 
 // On Vercel the AI SDK signs in to the AI Gateway on its own. On a laptop it needs AI_GATEWAY_API_KEY.
 function canReachAI() {
@@ -27,12 +30,14 @@ function friendlyError(err) {
     return 'The AI Gateway wants a payment method on your Vercel team before it uses the free credit. Add one in Vercel, then try again.';
   }
   if (/free tier/i.test(text)) return 'This model is not on the free tier. Pick one from vercel.com/ai-gateway/models?freeTier=true and put it in app/config.js.';
-  if (/429|rate limit/i.test(text)) return 'Too many requests right now. Wait a minute and try again.';
+  if (/429|rate limit/i.test(text)) return 'The AI service is busy right now. Wait a minute and try again.';
   if (/unauthorized|401|403|api key|authentication/i.test(text)) {
     return 'The AI Gateway did not accept the sign-in. On Vercel this works on its own. On your laptop, add AI_GATEWAY_API_KEY to .env.local.';
   }
   return 'The AI did not answer this time. Try again in a moment.';
 }
+
+const fail = (status, code, error, extra = {}) => Response.json({ mode: 'error', code, error, ...extra }, { status });
 
 export async function POST(request) {
   let input = '';
@@ -40,42 +45,82 @@ export async function POST(request) {
     ({ input = '' } = await request.json());
   } catch {}
   input = String(input).trim();
-  if (!input) {
-    return Response.json({ error: 'Paste something first.' }, { status: 400 });
-  }
-  const trimmed = input.length > MAX_INPUT;
-  if (trimmed) input = input.slice(0, MAX_INPUT);
+  if (!input) return fail(400, 'empty', 'Paste something first.');
 
-  if (!settings.useRealAI) {
-    return Response.json({
+  const user = features.accounts ? userFromRequest(request) : null;
+  if (features.accounts && features.requireSignIn && !user) {
+    return fail(401, 'sign_in', 'Sign in first, then ask again.');
+  }
+
+  if (features.analytics) await track('answer_asked');
+
+  if (features.rateLimit) {
+    try {
+      const rate = await checkRateLimit(whoIsAsking(request, user), limits);
+      if (!rate.ok) {
+        if (features.analytics) await track('rate_limited');
+        const minutes = Math.max(1, Math.ceil(rate.retryAfter / 60));
+        return fail(429, 'rate_limited', `You've asked ${rate.limit} times in ${limits.windowMinutes} minutes. Try again in about ${minutes} minute${minutes === 1 ? '' : 's'}.`, { retryAfter: rate.retryAfter });
+      }
+    } catch (err) {
+      // If the database is down, let the request through rather than block everyone. The spend cap still protects you.
+      console.error('Rate limit check failed:', err?.message || err);
+    }
+  }
+
+  const trimmed = input.length > settings.maxInputChars;
+  if (trimmed) input = input.slice(0, settings.maxInputChars);
+
+  let result;
+  if (!settings.useRealAI || !canReachAI()) {
+    result = {
       mode: 'sample',
       answer: await sampleAnswer(input),
-      notice: 'Sample answer. Real AI is off (useRealAI: false in app/config.js).',
-      trimmed,
-    });
+      notice: !settings.useRealAI
+        ? 'Sample answer. Real AI is off (useRealAI: false in app/config.js).'
+        : 'Sample answer. Real AI needs an AI Gateway key: on Vercel it works on its own, on your laptop copy .env.example to .env.local and add AI_GATEWAY_API_KEY.',
+    };
+  } else {
+    if (features.spendCap) {
+      try {
+        const cap = await checkSpendCap(limits);
+        if (!cap.ok) {
+          if (features.analytics) await track('cap_reached');
+          return fail(429, 'cap_reached', "Today's answers are used up. The app opens again tomorrow. This limit keeps the app free to run.");
+        }
+      } catch (err) {
+        // Fail closed: if we can't check the cap, we don't spend money.
+        console.error('Spend cap check failed:', err?.message || err);
+        return fail(503, 'cap_unknown', 'The app is taking a short break. Try again in a few minutes.');
+      }
+    }
+    try {
+      const skill = await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8');
+      const model = process.env.AI_GATEWAY_MODEL || settings.model;
+      const { text, usage } = await generateText({
+        model,
+        instructions: skill,
+        prompt: input,
+        maxOutputTokens: settings.maxOutputTokens,
+      });
+      if (features.spendCap) await recordSpend(usage?.totalTokens ?? (usage?.inputTokens || 0) + (usage?.outputTokens || 0));
+      result = { mode: 'ai', answer: text.trim(), model };
+    } catch (err) {
+      console.error('AI call failed:', err?.message || err);
+      if (features.analytics) await track('answer_failed');
+      return fail(502, 'ai_failed', friendlyError(err));
+    }
   }
 
-  if (!canReachAI()) {
-    return Response.json({
-      mode: 'sample',
-      answer: await sampleAnswer(input),
-      notice: 'Sample answer. Real AI needs an AI Gateway key: on Vercel it works on its own, on your laptop copy .env.example to .env.local and add AI_GATEWAY_API_KEY.',
-      trimmed,
-    });
+  const id = randomUUID();
+  if (features.analytics) await track('answer_shown');
+  if (features.accounts && features.saveHistory && user) {
+    try {
+      await store.push(`history:${user.id}`, { id, at: new Date().toISOString(), input: input.slice(0, 300), answer: result.answer, mode: result.mode }, limits.historyItems, limits.keepDays * 86400);
+    } catch (err) {
+      console.error('Could not save the answer:', err?.message || err);
+      result.notice = [result.notice, 'This answer could not be saved to your history.'].filter(Boolean).join(' ');
+    }
   }
-
-  try {
-    const skill = await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8');
-    const model = process.env.AI_GATEWAY_MODEL || settings.model;
-    const { text } = await generateText({
-      model,
-      instructions: skill,
-      prompt: input,
-      maxOutputTokens: 1000,
-    });
-    return Response.json({ mode: 'ai', answer: text.trim(), model, trimmed });
-  } catch (err) {
-    console.error('AI call failed:', err?.message || err);
-    return Response.json({ mode: 'error', error: friendlyError(err) }, { status: 502 });
-  }
+  return Response.json({ ...result, id, trimmed });
 }

@@ -2,7 +2,7 @@
 
 These are the rules for any AI coding tool working in this project: Claude Code, ChatGPT Codex, Cursor, GitHub Copilot or another one. `CLAUDE.md` only points here.
 
-The person you are working with is taking Prompt to Product, a 14-day course where a non-developer turns one problem from their job into a small AI product, live on Vercel. They decide what the product does. You do the typing.
+The person you are working with is taking Prompt to Production, a 14-day course where a non-developer turns one problem from their job into a small AI product that real people can use: live on Vercel, with sign-in, saved data, limits, privacy and a feedback loop when they need them. They decide what the product does. You do the typing.
 
 ## How to talk
 - Plain words, short messages. Explain any technical term in one sentence the first time.
@@ -13,27 +13,34 @@ The person you are working with is taking Prompt to Product, a 14-day course whe
 ## How to change things
 - Work on a new branch and open a pull request for every set of changes. Tell them how to accept it on GitHub: Pull requests, open it (if it is a draft, Ready for review), Merge pull request, Confirm merge.
 - Never push straight to main.
-- Keep the folders and file names that exist: spec/, skills/, app/, evals/, log/, demo/. The app reads `skills/skill.md` and `spec/examples/`, so don't move them.
-- Run `npm run build` before you open a pull request. If it fails, fix it first.
+- Keep the folders and file names that exist: spec/, skills/, app/, lib/, evals/, log/, demo/, scripts/, tests/. The app reads `skills/skill.md` and `spec/examples/`, so don't move them.
+- Before you open a pull request, run `npm run lint`, `npm test` and `npm run build`. If one fails, fix it first.
 - Keep it to one screen. Anything not needed to test their guess is a visible but disabled button labeled "not built".
+- Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
 
 ## Data and secrets
 - Never put personal or customer data in the repository. If they paste names, email addresses, phone numbers or customer details, stop and ask them to replace them. The repository is public.
-- Never put a key, token or password in any file. On Vercel the AI Gateway works without one. On a laptop, a key goes in `.env.local` only, which git ignores.
-- Never print the contents of `.env.local`.
+- Never put a key, token, secret or password in any file except `.env.local`, which git ignores. Never ask them to paste one into the chat. When a value is needed, tell them exactly where to paste it on Vercel (Project, Settings, Environment Variables) or in `.env.local`, and let them do it.
+- Never print the contents of `.env.local`. To check what is set, run `npm run doctor`: it only says set or missing.
+- Never store more about people than the feature needs. No IP addresses, no tracking cookies. If they ask for more, explain the privacy cost in one sentence and update `app/privacy/page.jsx` to match.
 
 ## Facts
-- Never make up evidence, numbers, quotes or facts about their company. If they don't know something, write it down as a guess.
+- Never make up evidence, numbers, quotes or facts about their company or their users. If they don't know something, write it down as a guess.
+- In `log/prd.md` every claim points to the file it came from.
 
 ## Where things live
-- `spec/spec.md`: the one-page spec.
+- `spec/brief.md`: the product brief. `spec/opportunity-tree.md`: the opportunity solution tree. `spec/bet-canvas.md`: the bet. `spec/interviews.md`: notes from conversations.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
-- `app/config.js`: screen words, `useRealAI`, and the model.
-- `app/page.jsx`, `app/AnswerBox.jsx`, `app/globals.css`: the screen.
-- `app/api/answer/route.js`: the AI part. It must never send the skill text back to the screen.
-- `evals/checks.json`, `evals/rubric.md`, `evals/answers/`, `evals/results.md`: the eval.
-- `log/course-log.md`: three bullets per session.
+- `app/config.js`: screen words, `useRealAI`, the model, the production `features` and `limits`.
+- `app/page.jsx`, `app/AnswerBox.jsx`, `app/globals.css`: the screen, including error states, feedback and saved answers.
+- `app/api/answer/route.js`: the AI part, with sign-in check, rate limit, spend cap and saving. It must never send the skill text back to the screen.
+- `app/api/auth/`: sign-in with GitHub or Google. `lib/session.js`: the signed cookie. `lib/auth-providers.js`: the providers.
+- `lib/store.js`: saving data (Upstash Redis, or memory as a stand-in). `lib/limits.js`: rate limit and spend cap. `lib/analytics.js`: daily counts.
+- `app/privacy/page.jsx`: the privacy page, written from the switches. `app/insights/page.jsx`: counts and feedback for the owner.
+- `evals/checks.json`, `evals/rubric.md`, `evals/guardrails/`, `evals/answers/`, `evals/results.md`: the eval.
+- `log/course-log.md`, `log/user-feedback.md`, `log/launch-checklist.md`, `log/prd.md`, `log/demo.md`, `log/next-30-days.md`: the course log and launch work.
+- `scripts/doctor.mjs`: what's on and what's missing. `scripts/insights.mjs`: counts and feedback from the live link. `tests/`: checks for the production features.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

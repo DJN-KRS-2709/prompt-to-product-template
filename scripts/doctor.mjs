@@ -1,0 +1,27 @@
+// Shows which features are on and what each one still needs. It never prints a secret, only whether it is set.
+// Run: npm run doctor
+// It reads .env.local on your laptop. For the live app, compare with Vercel: Project, Settings, Environment Variables.
+import { settings, features, limits } from '../app/config.js';
+
+const has = (k) => Boolean(process.env[k]);
+const set = (k) => `${k} ${has(k) ? 'is set' : 'is missing'}`;
+const lines = [];
+const row = (name, on, needs, note = '') => lines.push(`${on ? 'ON ' : 'off'}  ${name.padEnd(14)} ${on ? needs : ''}${note ? ` ${note}` : ''}`.trimEnd());
+
+row('real AI', settings.useRealAI, has('AI_GATEWAY_API_KEY') ? 'laptop key is set.' : 'on Vercel it signs in on its own. On your laptop it needs AI_GATEWAY_API_KEY.', `Model: ${process.env.AI_GATEWAY_MODEL || settings.model}.`);
+const provider = (process.env.AUTH_PROVIDER || 'github').toLowerCase();
+const idKey = provider === 'google' ? 'AUTH_GOOGLE_ID' : 'AUTH_GITHUB_ID';
+const secretKey = provider === 'google' ? 'AUTH_GOOGLE_SECRET' : 'AUTH_GITHUB_SECRET';
+row('accounts', features.accounts, `provider ${provider}. ${set(idKey)}, ${set(secretKey)}, ${set('AUTH_SECRET')}. Without them, your laptop uses a test sign-in and the live link refuses sign-in.`);
+row('requireSignIn', features.accounts && features.requireSignIn, 'only signed-in people get answers.');
+const db = has('KV_REST_API_URL') || has('UPSTASH_REDIS_REST_URL');
+row('saveHistory', features.accounts && features.saveHistory, db ? 'database is set.' : 'no database: kept in memory, lost on restart. Add Upstash Redis in Vercel, Storage.', `Keeps ${limits.historyItems} answers for ${limits.keepDays} days.`);
+row('rateLimit', features.rateLimit, `${limits.answersPerWindow} answers per ${limits.windowMinutes} minutes per person.${db ? '' : ' Needs the database on Vercel to count across server copies.'}`);
+row('spendCap', features.spendCap, `${limits.answersPerDay} answers and ${limits.tokensPerDay} tokens per day for the whole app.${db ? '' : ' Needs the database on Vercel.'}`);
+row('feedback', features.feedback, db ? 'saved in the database.' : 'saved in memory only until you add the database.');
+row('analytics', features.analytics, db ? 'counts saved in the database.' : 'counts in memory only until you add the database.');
+lines.push('');
+lines.push(`Insights: /insights on your laptop. On the live link: accounts on and OWNER_EMAILS ${has('OWNER_EMAILS') ? 'is set' : 'set on Vercel'}, or INSIGHTS_TOKEN for npm run insights (${has('INSIGHTS_TOKEN') ? 'set here' : 'not set here'}).`);
+if (features.requireSignIn && !features.accounts) lines.push('Warning: requireSignIn is on but accounts is off, so it does nothing.');
+if (features.saveHistory && !features.accounts) lines.push('Warning: saveHistory needs accounts on, so it does nothing.');
+console.log(lines.join('\n'));
