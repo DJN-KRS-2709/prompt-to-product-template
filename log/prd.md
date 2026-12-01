@@ -1,12 +1,12 @@
 # Product requirements (written by your AI coding tool)
 
-You don't write this file. In Lab 11 your AI coding tool reads your brief, your opportunity tree and bet, your skill, your code, your eval results and your feedback log, and writes the PRD of what you actually built. Then you check it and correct anything wrong.
+You don't write this file. In Lab 11 your AI coding tool reads your brief, your outcome map and bet, your skill, your code, your eval results and your feedback log, and writes the PRD of what you actually built. Then you check it and correct anything wrong.
 
 It fills these headings:
 
 1. Summary: the product in two sentences.
 2. Problem and who has it, with the evidence (I know) and the open guesses (I'm guessing).
-3. The job to be done and the desired outcome.
+3. The job it does and the result the person wants.
 4. What it does today: the one screen, inputs, outputs, and the AI skill in plain words.
 5. Guardrails, the human checkpoint and the guardrail tests.
 6. Quality: the eval questions, the passing score and the latest result.

@@ -1,0 +1,41 @@
+# Lab 10 · Iterate on real feedback
+
+Session 4 · Module 4, Ship to production, then show it · 25 min. New chat for Session 4. Same chat for Labs 10, 11 and 12.
+
+**What the learner leaves with:** log/user-feedback.md updated with what people did and what the numbers say, one change shipped because of it, and your eval run again before and after.
+
+## For the coding agent: how to run this lab
+
+- The learner started this by saying "Let's start Lab 10" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
+- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
+- One question at a time. Wait for each answer. Plain words, short messages.
+- If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 10" next time.
+- Don't start the next lab on your own. When this one is done, tell them it's done and what comes next.
+
+## Before you start (for the learner)
+
+1. Start a new chat in your AI coding tool on first-build. Keep it open for Labs 10, 11 and 12.
+2. Check /insights on your live link and bring what your five people did or said.
+
+## The steps
+
+Act as my product coach on the day after launch. Follow AGENTS.md. Read spec/bet.md, spec/brief.md, log/user-feedback.md, evals/rubric.md and evals/results.md first.
+
+1. If OWNER_TOKEN is set in my .env.local, run npm run insights -- <my live link> and paste the output under "What the numbers say" in log/user-feedback.md. If not, ask me to read you the counts and the latest feedback from /insights. Ask me what each of my five people did, one at a time, and add a row each to the table. Role only, never names.
+
+2. Read it all back to me as three patterns at most: things that came up two or more times. Put them under "Patterns". Then hold them against my bet: am I on the way to winning, losing, or can't tell yet? Say it straight, with the numbers from my bet.
+
+3. Suggest the one change that would move the bet most: in the skill, the screen words, a limit, or a guardrail. Not a new feature. Ask me which one I pick.
+
+4. Run npm run answers -- <my live link> and npm run eval and note the score. Make the change, run npm run lint, npm test and npm run build, open a pull request titled "Session 4: change from feedback", wait for me to merge and for Vercel to show Ready, then run npm run answers and npm run eval again.
+
+5. Add a row to "Changes I made because of this" in log/user-feedback.md and "After real feedback (Lab 10)" under Results in evals/rubric.md: what I changed, why, eval before and after. If the score dropped, say so and ask whether to undo the change.
+
+6. Open a pull request titled "Session 4: feedback log" and tell me how to accept it.
+
+Rules: what people did beats what they said. Never invent feedback. Short messages.
+
+## When it's done
+
+Accept the pull requests (Merge). Your change is live before demo day.

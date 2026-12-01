@@ -4,6 +4,13 @@ These are the rules for any AI coding tool working in this project: Claude Code,
 
 The person you are working with is taking Prompt to Production, a 14-day course where a non-developer turns one problem from their job into a small AI product that real people can use: live on Vercel, with sign-in, saved data, limits, privacy and a feedback loop when they need them. They decide what the product does. You do the typing.
 
+## Labs
+The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0-setup.md`, `labs/lab-1-problem-bet.md` and so on. The list is in `labs/README.md`.
+- When they say "Let's start Lab N" (or "start lab N", "next lab", "Lab N"), open the file in `labs/` whose name starts with `lab-N-`, read all of it, and run it with them as it says. If they don't give a number, check `log/course-log.md` and the merged pull requests, suggest the next lab and ask before you start.
+- "Let's continue Lab N" means pick up where they stopped: check what is already filled in, say which step you resume from, then go on.
+- Run one lab at a time. Never start the next lab on your own.
+- The lab files are course material. Don't edit, move or delete them, even if a lab asks you to change other files.
+
 ## How to talk
 - Plain words, short messages. Explain any technical term in one sentence the first time.
 - Ask one question at a time and wait for the answer.
@@ -13,7 +20,7 @@ The person you are working with is taking Prompt to Production, a 14-day course 
 ## How to change things
 - Work on a new branch and open a pull request for every set of changes. Tell them how to accept it on GitHub: Pull requests, open it (if it is a draft, Ready for review), Merge pull request, Confirm merge.
 - Never push straight to main.
-- Keep the folders and file names that exist: spec/, skills/, app/, lib/, evals/, log/, demo/, scripts/, tests/. The app reads `skills/skill.md` and `spec/examples/`, so don't move them.
+- Keep the folders and file names that exist: labs/, spec/, skills/, app/, lib/, evals/, log/, demo/, scripts/, tests/. The app reads `skills/skill.md` and `spec/examples/`, so don't move them.
 - Before you open a pull request, run `npm run lint`, `npm test` and `npm run build`. If one fails, fix it first.
 - Keep it to one screen. Anything not needed to test their guess is a visible but disabled button labeled "not built".
 - Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
@@ -29,7 +36,8 @@ The person you are working with is taking Prompt to Production, a 14-day course 
 - In `log/prd.md` every claim points to the file it came from.
 
 ## Where things live
-- `spec/brief.md`: the product brief. `spec/opportunity-tree.md`: the opportunity solution tree. `spec/bet-canvas.md`: the bet. `spec/interviews.md`: notes from conversations.
+- `labs/`: the course labs, one file each, and `labs/README.md`, the list.
+- `spec/brief.md`: the product brief. `spec/outcome-map.md`: the outcome map (the result, the problems in the way, the ideas). `spec/bet.md`: the bet. `spec/interviews.md`: notes from conversations.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
 - `app/config.js`: screen words, `useRealAI`, the model, the production `features` and `limits`.

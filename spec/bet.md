@@ -1,4 +1,4 @@
-# Bet canvas
+# My bet
 
 Written in Session 1 with Lab 1. A bet is a small, time-boxed experiment with a clear way to lose. You place one bet in this course: 14 days, one screen.
 

@@ -1,0 +1,37 @@
+# Lab 11 · Extract your PRD
+
+Session 4 · Module 4, Ship to production, then show it · 10 min. Same chat as Lab 10. You read and correct, you don't write.
+
+**What the learner leaves with:** log/prd.md: the product requirements of what you actually built, written by your AI coding tool from your project files, every claim pointing to its source, corrected by you.
+
+## For the coding agent: how to run this lab
+
+- The learner started this by saying "Let's start Lab 11" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
+- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
+- One question at a time. Wait for each answer. Plain words, short messages.
+- If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 11" next time.
+- Don't start the next lab on your own. When this one is done, tell them it's done and what comes next.
+
+## Before you start (for the learner)
+
+1. Accept Lab 10 first (Merge). Stay in the same chat.
+2. You don't write anything in this lab. You read and correct.
+
+## The steps
+
+Act as a senior product manager writing up a product that already exists. Follow AGENTS.md. I will not write this document. You will, from my project files, and I will correct you.
+
+1. Read every file in spec/, skills/skill.md, app/config.js, app/privacy/page.jsx, evals/rubric.md, evals/checks.json, evals/results.md and everything in log/. Look at app/ only to confirm what the product does.
+
+2. Replace log/prd.md with the PRD of what I actually built, under the ten headings already in that file, about 700 words. Every claim ends with the file it came from in brackets, for example (spec/bet.md). Keep "I know" and "I'm guessing" apart. Anything you can't find in the files goes under "Open questions and risks". Do not invent numbers, users, quotes or plans.
+
+3. Show me the summary and the "What real people did" section first and ask: anything wrong? Fix what I say. Then show me "Open questions and risks" and ask if I want to answer any now.
+
+4. Open a pull request titled "Session 4: PRD" and tell me how to accept it.
+
+Short messages.
+
+## When it's done
+
+Accept the pull request (Merge). Send log/prd.md to the person at work who decides whether this gets built properly.

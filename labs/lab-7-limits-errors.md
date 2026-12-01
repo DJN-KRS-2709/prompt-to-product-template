@@ -1,0 +1,41 @@
+# Lab 7 · Limits, spend cap and error states
+
+Days 9 to 10 · Module 4, Ship to production, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9.
+
+**What the learner leaves with:** rateLimit and spendCap on in app/config.js with limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
+
+## For the coding agent: how to run this lab
+
+- The learner started this by saying "Let's start Lab 7" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
+- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
+- One question at a time. Wait for each answer. Plain words, short messages.
+- If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 7" next time.
+- Don't start the next lab on your own. When this one is done, tell them it's done and what comes next.
+
+## Before you start (for the learner)
+
+1. Start a new chat in your AI coding tool on first-build. Keep it open for Labs 7, 8 and 9.
+2. Have your live link open on your phone.
+
+## The steps
+
+Act as the engineer who gets paged at 3 a.m. when an app breaks or runs up a bill. Follow AGENTS.md. Read spec/brief.md, spec/bet.md, app/config.js and app/AnswerBox.jsx first.
+
+1. Explain in three short lines: a rate limit (each person gets a number of answers per few minutes, so one person or script can't use it all), a spend cap (a daily ceiling for the whole app, so a busy day or misuse can't run up the AI bill), and why both are counted in the database on Vercel.
+
+2. Ask me how many answers one real person needs in ten minutes, and how many people I expect on a busy day. Suggest numbers for limits in app/config.js: answersPerWindow, windowMinutes, answersPerDay, tokensPerDay. Explain tokensPerDay in one line (a token is about three quarters of a word; each answer uses the skill, the input and the answer). Switch on rateLimit and spendCap.
+
+3. Run npm run dev and walk me through every error state on my laptop, one at a time, and show me what the screen says: empty input, an input longer than settings.maxInputChars, going over the rate limit (set answersPerWindow to 2 for the test, then back), and the spend cap (set answersPerDay to 1 for the test, then back). For each, ask me: does the message say what happened and what to do next, in words my users use? Reword any that don't, in app/api/answer/route.js or app/AnswerBox.jsx, without changing how the limits work.
+
+4. Run npm run lint, npm test, npm run build and npm run doctor. If doctor says the database is missing and saveHistory is off, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect to this project) so the limits count across server copies.
+
+5. Under "What it costs" in spec/bet.md, add one line: my daily cap in answers and tokens, and that the AI model is on the free tier list.
+
+6. Open a pull request titled "Limits and error states" and tell me how to accept it. After I merge, ask me to go over my own rate limit on the live link from my phone and tell you what I saw.
+
+Short messages. Never print or ask for keys.
+
+## When it's done
+
+Accept the pull request (Merge) and try going over your own limit on the live link.

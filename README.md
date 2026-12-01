@@ -8,7 +8,8 @@ You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, C
 
 | Folder or file | What it is | When you use it |
 |---|---|---|
-| `spec/opportunity-tree.md`, `spec/bet-canvas.md`, `spec/brief.md` | Your opportunity tree, your bet and your product brief | Session 1 |
+| `labs/` | Every lab in the course, one file each. Your AI coding tool reads them, you don't have to | Every lab |
+| `spec/outcome-map.md`, `spec/bet.md`, `spec/brief.md` | Your outcome map, your bet and your product brief | Session 1 |
 | `skills/skill.md` | Your AI skill: the instructions the AI follows on every request | Session 1, then every time you improve it |
 | `spec/interviews.md` | Notes from talking to people who have the problem | Days 2 and 3 |
 | `spec/examples/` | Your real examples, plus a sample answer for each | Session 2 |
@@ -18,9 +19,13 @@ You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, C
 | `evals/` | Your eval sheet, your checks, your guardrail tests and the script that scores answers | Session 3 on |
 | `log/` | Course log, feedback log, launch checklist, PRD, demo script, next 30 days | Every session |
 | `demo/meeting-notes.md` | Made-up meeting notes for the Session 1 demo | Session 1 |
-| `AGENTS.md` | The rules your AI coding tool follows in this project (`CLAUDE.md` points to it) | Always, you don't edit it |
+| `AGENTS.md` | The rules your AI coding tool follows in this project, and where it finds each lab (`CLAUDE.md` points to it) | Always. You add a short "About my product" in Lab 2 |
 
 Right now the project is a working example: a meeting recap tool. Paste messy meeting notes, get decisions, owners and open questions. You replace it piece by piece with your own product.
+
+## How the labs work
+
+Open your AI coding tool inside this project and say **"Let's start Lab 0"** (then Lab 1, Lab 2 and so on, as the course goes). It reads the lab from `labs/`, asks you one question at a time, does the work here and opens a pull request you merge. The list of labs is in [`labs/README.md`](labs/README.md).
 
 ## How it runs
 

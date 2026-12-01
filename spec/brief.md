@@ -1,6 +1,6 @@
 # Product brief
 
-Written in Session 1 with Lab 1, from your opportunity tree and your bet. One page, about 400 words. Mark every claim "I know" or "I'm guessing". Update it whenever a real person proves a guess wrong.
+Written in Session 1 with Lab 1, from your outcome map and your bet. One page, about 400 words. Mark every claim "I know" or "I'm guessing". Update it whenever a real person proves a guess wrong.
 
 ## Problem
 One sentence. What goes wrong, for whom, and how often.
@@ -8,7 +8,7 @@ One sentence. What goes wrong, for whom, and how often.
 ## Who has it, and when
 A real role and the moment in their week when it bites. "Users" is too vague.
 
-## The job to be done
+## The job it does
 When [situation], I want to [motivation], so I can [expected outcome].
 
 ## What I know and what I'm guessing
