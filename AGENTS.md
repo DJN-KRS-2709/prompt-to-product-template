@@ -23,6 +23,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - Never push straight to main.
 - Keep the folders and file names that exist: labs/, spec/, skills/, app/, lib/, evals/, log/, demo/, scripts/, tests/. The app reads `skills/skill.md` and `spec/examples/`, so don't move them.
 - Before you open a pull request, run `npm run lint`, `npm test` and `npm run build`. If one fails, fix it first.
+- Let them try every change they can see before it is merged. If you run on their computer: run `npm run dev` (after `npm install` if `node_modules` is missing) and tell them to open http://localhost:3000; it updates as you change files. If you run in the browser and can't open a page on their computer: open the pull request, tell them not to merge yet, and point them to the preview link Vercel posts on it once the project is on Vercel. Change it until they say it feels right. Merge, and put it live, only after that. Stop `npm run dev` when you are done with it.
 - Keep it to one screen. Anything not needed to test their guess is a visible but disabled button labeled "not built".
 - Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
 

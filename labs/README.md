@@ -12,7 +12,7 @@ Your agent finds the file (`AGENTS.md` tells it where), reads it and walks you t
 | Lab 0 | [Set up your project](lab-0-setup.md) | Module 1 · Pre-work | 15 min, before Session 1 |
 | Lab 1 | [Your problem, your user and your bet](lab-1-problem-bet.md) | Module 1 · Session 1 | 30 min |
 | Lab 2 | [Rules for your coding agent and the AI skill](lab-2-rules-skill.md) | Module 1 · Session 1 | 20 min |
-| Lab 3 | [Build your one screen and put it at a link](lab-3-build.md) | Module 2 · Session 2 | 40 min |
+| Lab 3 | [Build your one screen, try it, then put it live](lab-3-build.md) | Module 2 · Session 2 | 40 min |
 | Lab 4 | [Switch on real AI](lab-4-real-ai.md) | Module 2 · Session 2 | 20 min |
 | Lab 5 | [Evals and guardrails](lab-5-evals.md) | Module 3 · Session 3 | 30 min |
 | Lab 6 | [Accounts and saved data](lab-6-accounts-data.md) | Module 3 · Session 3 | 30 min |
