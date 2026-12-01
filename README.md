@@ -25,7 +25,7 @@ Right now the project is a working example: a meeting recap tool. Paste messy me
 
 ## How the labs work
 
-Open your AI coding tool inside this project and say **"Let's start Lab 0"** (then Lab 1, Lab 2 and so on, as the course goes). It reads the lab from `labs/`, asks you one question at a time, does the work here and opens a pull request you merge. The list of labs is in [`labs/README.md`](labs/README.md).
+Open your AI coding tool inside this project and say **"Let's start Lab 0"** (then Lab 1, Lab 2 and so on, as the course goes). It reads the lab from `labs/`, asks you one question at a time, does the work here and opens a pull request you merge. In Session 1 you also say **"Let's score my problems"** for a three-minute warm-up that saves your three problems, scored, in `spec/problems.md`. The list of labs is in [`labs/README.md`](labs/README.md).
 
 ## How it runs
 
