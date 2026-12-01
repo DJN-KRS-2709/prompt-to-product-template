@@ -8,6 +8,7 @@ Your agent finds the file (`AGENTS.md` tells it where), reads it and walks you t
 
 | Lab | File | When | Time |
 |---|---|---|---|
+| Warm-up | [Score my problems](warm-up-score-problems.md): say "Let's score my problems" | Module 1 · Session 1 | 3 min |
 | Lab 0 | [Set up your project](lab-0-setup.md) | Module 1 · Pre-work | 15 min, before Session 1 |
 | Lab 1 | [Your problem, your user and your bet](lab-1-problem-bet.md) | Module 1 · Session 1 | 30 min |
 | Lab 2 | [Rules for your coding agent and the AI skill](lab-2-rules-skill.md) | Module 1 · Session 1 | 20 min |

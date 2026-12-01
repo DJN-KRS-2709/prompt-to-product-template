@@ -7,6 +7,7 @@ The person you are working with is taking Prompt to Production, a 14-day course 
 ## Labs
 The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0-setup.md`, `labs/lab-1-problem-bet.md` and so on. The list is in `labs/README.md`.
 - When they say "Let's start Lab N" (or "start lab N", "next lab", "Lab N"), open the file in `labs/` whose name starts with `lab-N-`, read all of it, and run it with them as it says. If they don't give a number, check `log/course-log.md` and the merged pull requests, suggest the next lab and ask before you start.
+- When they say "Let's score my problems" (the Session 1 warm-up), open `labs/warm-up-score-problems.md` and run it. It writes `spec/problems.md`, which Lab 1 reads.
 - "Let's continue Lab N" means pick up where they stopped: check what is already filled in, say which step you resume from, then go on.
 - Run one lab at a time. Never start the next lab on your own.
 - The lab files are course material. Don't edit, move or delete them, even if a lab asks you to change other files.
@@ -36,8 +37,8 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - In `log/prd.md` every claim points to the file it came from.
 
 ## Where things live
-- `labs/`: the course labs, one file each, and `labs/README.md`, the list.
-- `spec/brief.md`: the product brief. `spec/outcome-map.md`: the outcome map (the result, the problems in the way, the ideas). `spec/bet.md`: the bet. `spec/interviews.md`: notes from conversations.
+- `labs/`: the course labs, one file each, the Session 1 warm-up (`labs/warm-up-score-problems.md`), and `labs/README.md`, the list.
+- `spec/brief.md`: the product brief. `spec/outcome-map.md`: the outcome map (the result, the problems in the way, the ideas). `spec/bet.md`: the bet. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
 - `app/config.js`: screen words, `useRealAI`, the model, the production `features` and `limits`.

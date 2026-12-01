@@ -15,7 +15,7 @@ Session 1 · Module 1, The problem and the bet · 30 min. Same chat for Lab 1 an
 
 ## Before you start (for the learner)
 
-1. Bring the three problems you wrote down in the pre-work.
+1. Bring the three problems you wrote down in the pre-work. If you scored them in the session, they are in spec/problems.md.
 2. Open your AI coding tool on your first-build project. Start a new chat and keep it open for the whole session: Lab 2 continues in the same chat.
 
 ## The steps
@@ -25,7 +25,7 @@ Act as a tough, experienced product manager who has seen many AI ideas fail. Fol
 Ask one question at a time and wait for each answer. If an answer is vague, push back once with a sharper question, then move on. For every claim, ask whether I know it (someone told me, or I saw it) or I am guessing, and label it "I know" or "I'm guessing".
 
 Part A: the outcome map.
-1. Ask for my three problems and the score I gave each in the session (0 to 2 on: happens every week, costs real time, examples this week). For each, ask who has it and how often. Help me pick the one that happens often, costs something real, and that I can get examples of this week.
+1. If spec/problems.md exists (I made it by saying "Let's score my problems"), read it, show me my three problems and their scores in one short table, and start from the top one. If it doesn't exist, ask for my three problems and score each 0 to 2 on: happens every week, costs real time, examples this week. For each, ask who has it and how often. Help me pick the one that happens often, costs something real, and that I can get examples of this week.
 2. Ask for the result I want for that person, as one measurable change. That is the result I want.
 3. Ask what gets in the way today: three to five problems or needs, in the words people use. These are the problems in the way.
 4. Ask for two ideas per problem, including one wild one. Then help me pick one problem and one idea that a single screen with AI could test.
