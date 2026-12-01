@@ -1,6 +1,6 @@
 # Lab 8 · Ship to production: settings, address and privacy
 
-Days 9 to 10 · Module 4, Ship to production, then show it · 20 min, on your own. Same chat as Lab 7.
+Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. Same chat as Lab 7.
 
 **What the learner leaves with:** Production environment variables checked on Vercel, a clear public address (a nicer vercel.app name or your own domain), /privacy matching what the app does, and log/launch-checklist.md filled in up to Feedback loop.
 

@@ -11,7 +11,7 @@ You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, C
 | `labs/` | Every lab in the course, one file each. Your AI coding tool reads them, you don't have to | Every lab |
 | `spec/outcome-map.md`, `spec/bet.md`, `spec/brief.md` | Your outcome map, your bet and your product brief | Session 1 |
 | `skills/skill.md` | Your AI skill: the instructions the AI follows on every request | Session 1, then every time you improve it |
-| `spec/interviews.md` | Notes from talking to people who have the problem | Days 2 and 3 |
+| `spec/interviews.md` | Notes from talking to people who have the problem | After Session 1 |
 | `spec/examples/` | Your real examples, plus a sample answer for each | Session 2 |
 | `app/` | The screen and the small AI part behind it | Session 2 on |
 | `app/config.js` | The words on your screen, the real AI switch, and the production switches | Session 2 on |

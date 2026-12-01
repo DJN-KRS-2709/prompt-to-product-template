@@ -1,6 +1,6 @@
 # Lab 9 · Feedback loop and launch
 
-Days 9 to 10 · Module 4, Ship to production, then show it · 20 min, on your own. Same chat as Lab 8. Then send your link to five people.
+Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. Same chat as Lab 8. Then send your link to five people.
 
 **What the learner leaves with:** feedback and analytics on, /insights showing your own test visit, the rest of log/launch-checklist.md done, and your link sent to five people who have the problem, with one task each.
 

@@ -1,6 +1,6 @@
 # Lab 7 · Limits, spend cap and error states
 
-Days 9 to 10 · Module 4, Ship to production, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9.
+Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9.
 
 **What the learner leaves with:** rateLimit and spendCap on in app/config.js with limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
 

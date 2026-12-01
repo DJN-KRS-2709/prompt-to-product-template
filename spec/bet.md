@@ -23,4 +23,4 @@ The signal that tells you to stop or change direction. Losing early is a good re
 The one thing that, if wrong, makes everything else pointless. Test this first.
 
 ## Kill or keep date
-Day 11 (demo day). On that day I decide: keep building, change it, or stop.
+Session 4 (demo day). On that day I decide: keep building, change it, or stop.
