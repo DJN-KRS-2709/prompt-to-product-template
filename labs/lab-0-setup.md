@@ -1,6 +1,6 @@
 # Lab 0 · Set up your project
 
-Pre-work · Module 1, The problem and the bet · 15 min, before Session 1. Before Session 1.
+Pre-work · Module 1, The problem and the bet · 15 min, before Session 1. Before Session 1, as the last step of the pre-work.
 
 **What the learner leaves with:** Your own copy of the course project on GitHub, with your name on it and your course log ready. Everything you build in the 14 days is saved here.
 
@@ -15,8 +15,8 @@ Pre-work · Module 1, The problem and the bet · 15 min, before Session 1. Befor
 
 ## Before you start (for the learner)
 
-1. Open the starter template at https://github.com/DJN-KRS-2709/prompt-to-product-template. Click Use this template, then Create a new repository. Name it first-build, keep it Public, click Create repository. (A repository, or repo, is a project folder on GitHub.)
-2. Open your coding agent inside first-build. On your computer: clone the project (the green Code button on GitHub shows how) and open the folder in Cursor, Claude Code, Codex or VS Code with Copilot. In the browser: open claude.ai/code, chatgpt.com/codex, cursor.com/agents or a Copilot session on github.com, connect GitHub when it asks and pick first-build. From now on, every lab starts here.
+1. Do pre-work steps 2 to 6 first: your own first-build made from the starter template at https://github.com/DJN-KRS-2709/prompt-to-product-template, cloned to your computer, Node 22 or newer installed, and npm run dev showing the starter page on http://localhost:3000. (A repository, or repo, is a project folder on GitHub.)
+2. Open the first-build folder in your coding agent, on your computer. From now on, every lab starts here.
 
 ## The steps
 

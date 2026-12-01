@@ -4,6 +4,19 @@ This is your project for Prompt to Production. Over 14 days you turn one problem
 
 You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, Cursor or GitHub Copilot) does the typing, you make the product decisions, and every change shows up as a pull request you accept with one click.
 
+## Set up once, before Session 1
+
+The course pre-work walks you through this. You need it all before Session 1:
+
+1. A free GitHub account, and your own copy of this template (Use this template, name it `first-build`, Public).
+2. Node.js 22 or newer and Git on your computer. Check in a terminal: `node -v` shows v22 or higher, `npm -v` and `git --version` show a version.
+3. A coding agent that runs on your computer, on a paid plan or with API credit (for example Cursor, Claude Code, Codex or GitHub Copilot in VS Code).
+4. Your copy cloned to your computer (`git clone` with the link from the green Code button) and opened in your coding agent.
+5. `npm install`, then `npm run dev`, and http://localhost:3000 shows the starter page.
+6. Say **"Let's start Lab 0"** and merge its pull request.
+
+If a step fails, message your instructor before Session 1 with the step, what you typed and the first error line. Never send a key or password.
+
 ## What's in here
 
 | Folder or file | What it is | When you use it |
