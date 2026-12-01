@@ -1,8 +1,8 @@
 # Lab 7 · Limits, spend cap and error states
 
-Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9.
+Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9. It starts with the launch gate: your eval must pass first.
 
-**What the learner leaves with:** rateLimit and spendCap on in app/config.js with limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
+**What the learner leaves with:** Your eval passing the launch gate, then rateLimit and spendCap on in app/config.js with limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
 
 ## For the coding agent: how to run this lab
 
@@ -17,10 +17,13 @@ Before Session 4, on your own · Module 4, Ship to production, then show it · 2
 
 1. Start a new chat in your AI coding tool on first-build. Keep it open for Labs 7, 8 and 9.
 2. Have your live link open on your phone.
+3. Your eval from Lab 5 must pass. If it doesn't, your coding agent stops at the gate and helps you fix the skill first.
 
 ## The steps
 
-Act as the engineer who gets paged at 3 a.m. when an app breaks or runs up a bill. Follow AGENTS.md. Read spec/brief.md, spec/bet.md, app/config.js and app/AnswerBox.jsx first.
+Act as the engineer who gets paged at 3 a.m. when an app breaks or runs up a bill. Follow AGENTS.md. Read spec/brief.md, spec/bet.md, evals/rubric.md, app/config.js and app/AnswerBox.jsx first.
+
+The launch gate comes first. Run npm run dev, then npm run answers -- http://localhost:3000, then npm run eval, and show me the table. Go on only if it says Overall: PASS. If it says FAIL, stop here: don't start any step below, even if I ask. Tell me which checks failed and that the fix is the Lab 5 loop: one change to skills/skill.md, try it on my computer, run the eval again. When it passes, add a bullet under "Session 3" in log/course-log.md with "Launch gate passed", the score and the date. Then go on.
 
 1. Explain in three short lines: a rate limit (each person gets a number of answers per few minutes, so one person or script can't use it all), a spend cap (a daily ceiling for the whole app, so a busy day or misuse can't run up the AI bill), and why both are counted in the database on Vercel.
 

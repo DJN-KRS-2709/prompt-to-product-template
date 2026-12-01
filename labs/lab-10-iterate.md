@@ -28,7 +28,7 @@ Act as my product coach on the day after launch. Follow AGENTS.md. Read spec/bet
 
 3. Suggest the one change that would move the bet most: in the skill, the screen words, a limit, or a guardrail. Not a new feature. Ask me which one I pick.
 
-4. Run npm run answers -- <my live link> and npm run eval and note the score. Make the change, run npm run lint, npm test and npm run build, open a pull request titled "Session 4: change from feedback", wait for me to merge and for Vercel to show Ready, then run npm run answers and npm run eval again.
+4. Run npm run answers -- <my live link> and npm run eval and note the score. Make the change. Run npm run dev and let me try it on my computer. Then run the gate: npm run answers -- http://localhost:3000 and npm run eval. If it doesn't say Overall: PASS, don't open the pull request: tell me which checks failed, and fix or undo the change. When it passes, run npm run lint, npm test and npm run build, open a pull request titled "Session 4: change from feedback", wait for me to merge and for Vercel to show Ready, then run npm run answers -- <my live link> and npm run eval again.
 
 5. Add a row to "Changes I made because of this" in log/user-feedback.md and "After real feedback (Lab 10)" under Results in evals/rubric.md: what I changed, why, eval before and after. If the score dropped, say so and ask whether to undo the change.
 

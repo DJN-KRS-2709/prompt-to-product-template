@@ -22,7 +22,7 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 
 ## The steps
 
-You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/brief.md, skills/skill.md and app/config.js first.
+You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/brief.md, skills/skill.md, app/config.js and DESIGN.md first.
 
 1. Ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
 
@@ -36,7 +36,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
 
 6. Let me try it before anyone else sees it. Run npm install if node_modules is missing, then npm run dev, and leave it running. Tell me to open http://localhost:3000 in my browser and click one of my examples like a user would. Tell me in one line that this runs only on my computer and nobody else can see it.
 
-7. Change it until it feels right. Ask me: "What is the one thing on the screen that feels least like you would design it?" Make that one change and tell me to refresh localhost:3000 and look again. Then ask once more. Stop when I say it feels right, or after three changes. If I ask for something that adds a second screen, a login or anything my brief says I'm not building, remind me and suggest a visible, disabled button labeled "not built" instead.
+7. Change it until it feels right. Ask me: "What is the one thing on the screen that feels least like you would design it?" Make that one change with the colors, type and parts in DESIGN.md, and tell me to refresh localhost:3000 and look again. If I want my own colors, change them in DESIGN.md and app/globals.css together. Then ask once more. Stop when I say it feels right, or after three changes. If I ask for something that adds a second screen, a login or anything my brief says I'm not building, remind me and suggest a visible, disabled button labeled "not built" instead.
 
 8. Only when I say it feels right: run npm run lint, npm test and npm run build again. Stop npm run dev. Save on a new branch, open a pull request titled "Session 2: my one screen", and tell me how to accept it.
 

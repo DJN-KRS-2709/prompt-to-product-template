@@ -27,6 +27,7 @@ If a step fails, message your instructor before Session 1 with the step, what yo
 | `spec/interviews.md` | Notes from talking to people who have the problem | After Session 1 |
 | `spec/examples/` | Your real examples, plus a sample answer for each | Session 2 |
 | `app/` | The screen and the small AI part behind it | Session 2 on |
+| `DESIGN.md` | Your colors, type and the parts the screen reuses. Your AI coding tool reads it before it changes the look | Session 2 on |
 | `app/config.js` | The words on your screen, the real AI switch, and the production switches | Session 2 on |
 | `lib/` | Sign-in, saving, limits and counts. You switch them on, you don't edit them | Session 3 on |
 | `evals/` | Your eval sheet, your checks, your guardrail tests and the script that scores answers | Session 3 on |

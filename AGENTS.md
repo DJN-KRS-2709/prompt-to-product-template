@@ -24,8 +24,14 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - Keep the folders and file names that exist: labs/, spec/, skills/, app/, lib/, evals/, log/, demo/, scripts/, tests/. The app reads `skills/skill.md` and `spec/examples/`, so don't move them.
 - Before you open a pull request, run `npm run lint`, `npm test` and `npm run build`. If one fails, fix it first.
 - You run on their computer. Let them try every change they can see before it is merged: run `npm run dev` (after `npm install` if `node_modules` is missing) and tell them to open http://localhost:3000; it updates as you change files. Change it until they say it feels right. Merge, and put it live, only after that. Stop `npm run dev` when you are done with it.
+- Before you change how anything looks, read `DESIGN.md` and reuse its tokens and parts. If a new color or part is needed, add it to `app/globals.css` and `DESIGN.md` in the same pull request.
 - Keep it to one screen. Anything not needed to test their guess is a visible but disabled button labeled "not built".
 - Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
+
+## The launch gate
+- Labs 7, 8 and 9 put the product in front of strangers. Before you start any step of them, run the gate: `npm run dev`, then `npm run answers -- http://localhost:3000`, then `npm run eval`.
+- Go on only if the result says `Overall: PASS`. If it says FAIL, stop. Don't start the launch steps, even if they ask. Say which checks failed and that the fix is the Lab 5 loop: one change to `skills/skill.md`, try it on localhost, run the eval again.
+- After launch, every change to the skill or the AI part runs the eval again on localhost before it is merged.
 
 ## Data and secrets
 - Never put personal or customer data in the repository. If they paste names, email addresses, phone numbers or customer details, stop and ask them to replace them. The repository is public.
@@ -42,6 +48,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - `spec/brief.md`: the product brief. `spec/outcome-map.md`: the outcome map (the result, the problems in the way, the ideas). `spec/bet.md`: the bet. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
+- `DESIGN.md`: the design. Colors, type, shapes and the parts the screen reuses. Read it before any change to the look.
 - `app/config.js`: screen words, `useRealAI`, the model, the production `features` and `limits`.
 - `app/page.jsx`, `app/AnswerBox.jsx`, `app/globals.css`: the screen, including error states, feedback and saved answers.
 - `app/api/answer/route.js`: the AI part, with sign-in check, rate limit, spend cap and saving. It must never send the skill text back to the screen.

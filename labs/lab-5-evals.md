@@ -34,7 +34,7 @@ An eval is the same real examples, checked with the same yes or no questions, ev
 
 5. Run npm run answers -- <my live link>, then npm run eval. Show me the table and the verdict. Fill in "Before the fix" under Results.
 
-6. Pick the failure that matters most. Suggest one change to skills/skill.md, at most two lines. After I say yes, open a pull request titled "Session 3: skill fix", wait for me to merge it and for Vercel to show Ready, then run npm run answers and npm run eval again. Fill in "After the fix".
+6. Pick the failure that matters most. Suggest one change to skills/skill.md, at most two lines. After I say yes, make the change and try it on my computer first: run npm run dev, then npm run answers -- http://localhost:3000 and npm run eval. Show me the new table. If it is better, open a pull request titled "Session 3: skill fix", wait for me to merge it and for Vercel to show Ready, then run npm run answers -- <my live link> and npm run eval again. Fill in "After the fix".
 
 7. Add two bullets under "Session 3" in log/course-log.md: before and after score, and whether a person must check every answer before it is used. Open a pull request titled "Session 3: my eval" and tell me how to accept it.
 
