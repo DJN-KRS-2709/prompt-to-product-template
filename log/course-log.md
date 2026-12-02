@@ -11,7 +11,7 @@ Three bullets after every session: what I made, what I learned, what I'll change
 ## Session 3 · Make it trustworthy
 -
 
-## Session 4 · Iterate, then show it
+## Session 4 · Ship to production, then show it
 -
 
 ## My links
