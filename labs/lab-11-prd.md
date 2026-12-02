@@ -1,6 +1,6 @@
 # Lab 11 · Extract your PRD
 
-Session 4 · Module 4, Ship to production, then show it · 10 min. Same chat as Lab 10. You read and correct, you don't write.
+Session 4 · Module 4, Ship to production, then show it · 12 min. Same chat as Lab 10. You read and correct, you don't write.
 
 **What the learner leaves with:** log/prd.md: the product requirements of what you actually built, written by your AI coding tool from your project files, every claim pointing to its source, corrected by you.
 

@@ -1,6 +1,6 @@
 # Lab 10 · Iterate on real feedback
 
-Session 4 · Module 4, Ship to production, then show it · 25 min. New chat for Session 4. Same chat for Labs 10, 11 and 12.
+Session 4 · Module 4, Ship to production, then show it · 30 min. New chat for Session 4. Same chat for Labs 10, 11 and 12.
 
 **What the learner leaves with:** log/user-feedback.md updated with what people did and what the numbers say, one change shipped because of it, and your eval run again before and after.
 

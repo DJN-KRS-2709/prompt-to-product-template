@@ -19,8 +19,8 @@ Your agent finds the file (`AGENTS.md` tells it where), reads it and walks you t
 | Lab 7 | [Limits, spend cap and error states](lab-7-limits-errors.md) | Module 4 · Before Session 4, on your own | 20 min, on your own |
 | Lab 8 | [Ship to production: settings, address and privacy](lab-8-production.md) | Module 4 · Before Session 4, on your own | 20 min, on your own |
 | Lab 9 | [Feedback loop and launch](lab-9-feedback-launch.md) | Module 4 · Before Session 4, on your own | 20 min, on your own |
-| Lab 10 | [Iterate on real feedback](lab-10-iterate.md) | Module 4 · Session 4 | 25 min |
-| Lab 11 | [Extract your PRD](lab-11-prd.md) | Module 4 · Session 4 | 10 min |
+| Lab 10 | [Iterate on real feedback](lab-10-iterate.md) | Module 4 · Session 4 | 30 min |
+| Lab 11 | [Extract your PRD](lab-11-prd.md) | Module 4 · Session 4 | 12 min |
 | Lab 12 | [Your demo script, where you are now, and your next 30 days](lab-12-demo-next.md) | Module 4 · Session 4 | 10 min in class, finish after |
 
 Lab numbers match the course pages and the slides. If your agent can't see your project, the course labs page has the same steps to copy into its chat.
