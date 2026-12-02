@@ -1,26 +1,25 @@
 # Outcome map
 
-Written in Session 1 with Lab 1. Start from the result you want, list the problems that stand in the way, and only then the ideas. It stops you falling in love with your first idea.
+Written in Session 1 with Lab 2. Your coding agent plays back what your three voices need, underneath what they asked for. The outcome they share shows up, and so do the opportunities. Mark each line "I know" or "I'm guessing".
 
-## The result I want
-One measurable change for a real person or team. For example: "New support leads send their first reply in under 5 minutes."
-
-## What's in the way
-Problems, needs or wishes you heard from real people, in their words. Three to five. Mark each "I know" (someone told me or I saw it) or "I'm guessing".
-
-| # | Problem | Who said it or where I saw it | I know or I'm guessing |
+## What each voice needs
+| Voice | What they asked for | What they need underneath | I know or I'm guessing |
 |---|---|---|---|
 | 1 |  |  |  |
 | 2 |  |  |  |
 | 3 |  |  |  |
 
-## Ideas
-Two or three ideas per problem you care about. Wild ones too.
+## The outcome they share
+One change for a real person or team that you could see or count.
 
-| Problem # | Idea | Could one screen with AI test it? |
+## Opportunities
+Two or three ways to move that outcome. The loudest ask can be one of them, if it really helps.
+
+| # | Opportunity | Could one screen with AI test it? |
 |---|---|---|
-|  |  |  |
-|  |  |  |
+| 1 |  |  |
+| 2 |  |  |
+| 3 |  |  |
 
-## The one I'm betting on
-Which problem, which idea, and why this one first. The bet itself goes in spec/bet.md.
+## The one I picked
+Which opportunity, and why this one first. The hypothesis goes in spec/bet.md.

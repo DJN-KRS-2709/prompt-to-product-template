@@ -5,9 +5,8 @@ These are the rules for any AI coding tool working in this project: Claude Code,
 The person you are working with is taking Prompt to Production, a 14-day course where a non-developer turns one problem from their job into a small AI product that real people can use: live on Vercel, with sign-in, saved data, limits, privacy and a feedback loop when they need them. They decide what the product does. You do the typing.
 
 ## Labs
-The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0-setup.md`, `labs/lab-1-problem-bet.md` and so on. The list is in `labs/README.md`.
+The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0-setup.md`, `labs/lab-1-voices-prototype.md` and so on. The list is in `labs/README.md`.
 - When they say "Let's start Lab N" (or "start lab N", "next lab", "Lab N"), open the file in `labs/` whose name starts with `lab-N-`, read all of it, and run it with them as it says. If they don't give a number, check `log/course-log.md` and the merged pull requests, suggest the next lab and ask before you start.
-- When they say "Let's score my problems" (the Session 1 warm-up), open `labs/warm-up-score-problems.md` and run it. It writes `spec/problems.md`, which Lab 1 reads.
 - "Let's continue Lab N" means pick up where they stopped: check what is already filled in, say which step you resume from, then go on.
 - Run one lab at a time. Never start the next lab on your own.
 - The lab files are course material. Don't edit, move or delete them, even if a lab asks you to change other files.
@@ -26,6 +25,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - You run on their computer. Let them try every change they can see before it is merged: run `npm run dev` (after `npm install` if `node_modules` is missing) and tell them to open http://localhost:3000; it updates as you change files. Change it until they say it feels right. Merge, and put it live, only after that. Stop `npm run dev` when you are done with it.
 - Before you change how anything looks, read `DESIGN.md` and reuse its tokens and parts. If a new color or part is needed, add it to `app/globals.css` and `DESIGN.md` in the same pull request.
 - Keep it to one screen. Anything not needed to test their guess is a visible but disabled button labeled "not built".
+- `public/prototypes/` holds the rough Session 1 pages (`v1.html`, `v2.html`, and `compare.html`, which shows them side by side). They are plain HTML sketches with sample data only. Never import or link them from `app/`, and don't change `compare.html`.
 - Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
 
 ## The launch gate
@@ -44,8 +44,8 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - In `log/prd.md` every claim points to the file it came from.
 
 ## Where things live
-- `labs/`: the course labs, one file each, the Session 1 warm-up (`labs/warm-up-score-problems.md`), and `labs/README.md`, the list.
-- `spec/brief.md`: the product brief. `spec/outcome-map.md`: the outcome map (the result, the problems in the way, the ideas). `spec/bet.md`: the bet. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
+- `labs/`: the course labs, one file each, and `labs/README.md`, the list.
+- `spec/brief.md`: the product brief. `spec/voices.md`: the three voices and their reactions to each prototype. `spec/scenario-launch-page.md`: the scenario to use if there are no voices from their own team. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
 - `DESIGN.md`: the design. Colors, type, shapes and the parts the screen reuses. Read it before any change to the look.

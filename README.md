@@ -22,7 +22,9 @@ If a step fails, message your instructor before Session 1 with the step, what yo
 | Folder or file | What it is | When you use it |
 |---|---|---|
 | `labs/` | Every lab in the course, one file each. Your AI coding tool reads them, you don't have to | Every lab |
-| `spec/outcome-map.md`, `spec/bet.md`, `spec/brief.md` | Your outcome map, your bet and your product brief | Session 1 |
+| `spec/voices.md`, `spec/outcome-map.md`, `spec/bet.md`, `spec/brief.md` | Your three voices, your outcome map, your hypothesis and your product brief | Session 1 |
+| `spec/scenario-launch-page.md` | Here's the scenario: the Loafly launch page, if you don't have three voices of your own | Session 1 |
+| `public/prototypes/` | Your two rough prototypes from Session 1, and `compare.html` to see them side by side. Never part of the app | Session 1 |
 | `skills/skill.md` | Your AI skill: the instructions the AI follows on every request | Session 1, then every time you improve it |
 | `spec/interviews.md` | Notes from talking to people who have the problem | After Session 1 |
 | `spec/examples/` | Your real examples, plus a sample answer for each | Session 2 |
@@ -32,8 +34,8 @@ If a step fails, message your instructor before Session 1 with the step, what yo
 | `lib/` | Sign-in, saving, limits and counts. You switch them on, you don't edit them | Session 3 on |
 | `evals/` | Your eval sheet, your checks, your guardrail tests and the script that scores answers | Session 3 on |
 | `log/` | Course log, feedback log, launch checklist, PRD, demo script, next 30 days | Every session |
-| `demo/meeting-notes.md` | Made-up meeting notes for the Session 1 demo | Session 1 |
-| `AGENTS.md` | The rules your AI coding tool follows in this project, and where it finds each lab (`CLAUDE.md` points to it) | Always. You add a short "About my product" in Lab 2 |
+| `demo/meeting-notes.md` | Sample meeting notes for the worked example, the meeting recap tool | Until Lab 3 |
+| `AGENTS.md` | The rules your AI coding tool follows in this project, and where it finds each lab (`CLAUDE.md` points to it) | Always. Your agent drafts a short "About my product" in Lab 2 and you check it in Lab 3 |
 
 Right now the project is a working example: a meeting recap tool. Paste messy meeting notes, get decisions, owners and open questions. You replace it piece by piece with your own product.
 

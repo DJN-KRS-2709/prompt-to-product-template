@@ -1,6 +1,6 @@
 # Product brief
 
-Written in Session 1 with Lab 1, from your outcome map and your bet. One page, about 400 words. Mark every claim "I know" or "I'm guessing". Update it whenever a real person proves a guess wrong.
+Drafted by your coding agent at the end of Lab 2, from your voices, your outcome map and your hypothesis. You check it after Session 1 and confirm it in Lab 3. One page, about 400 words. Mark every claim "I know" or "I'm guessing". Update it whenever a real person proves a guess wrong.
 
 ## Problem
 One sentence. What goes wrong, for whom, and how often.

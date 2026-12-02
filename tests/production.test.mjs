@@ -90,3 +90,13 @@ test('OWNER_TOKEN: on Vercel only the exact long token counts as the owner', asy
   if (before.v === undefined) delete process.env.VERCEL; else process.env.VERCEL = before.v;
   if (before.t === undefined) delete process.env.OWNER_TOKEN; else process.env.OWNER_TOKEN = before.t;
 });
+
+test('the app never imports or links the Session 1 prototypes', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]))).flat();
+  for (const file of (await walk('app')).filter((f) => /\.(jsx?|tsx?)$/.test(f))) {
+    assert.ok(!(await readFile(file, 'utf8')).includes('prototypes/'), `${file} must not use public/prototypes/`);
+  }
+});
