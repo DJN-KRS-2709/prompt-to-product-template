@@ -45,7 +45,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 
 ## Where things live
 - `labs/`: the course labs, one file each, and `labs/README.md`, the list.
-- `spec/brief.md`: the product brief. `spec/voices.md`: the three voices and their reactions to each prototype. `spec/scenario-launch-page.md`: the scenario to use if there are no voices from their own team. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
+- `spec/brief.md`: the product brief. `spec/voices.md`: the three voices and their reactions to each prototype. `spec/loafly-brief.md`: the one-page Loafly project brief, the source for Session 1 and Lab 3. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
 - `DESIGN.md`: the design. Colors, type, shapes and the parts the screen reuses. Read it before any change to the look.

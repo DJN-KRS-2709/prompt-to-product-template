@@ -22,7 +22,7 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 
 ## The steps
 
-You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read public/prototypes/v2.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js and DESIGN.md first. Prototype two from Session 1 becomes the real screen now.
+You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/loafly-brief.md, public/prototypes/v2.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js and DESIGN.md first. Prototype two from Session 1 becomes the real screen now.
 
 0. Show me the "## About my product" section you drafted in AGENTS.md in Session 1 and ask what to change. Fix it before anything else.
 
