@@ -41,4 +41,11 @@ Warm, neighborly, like a note from a baker who is excited about their jar. Short
 - **Marketing's page** can be loud: event energy, countdown, confetti, big claims.
 - **Legal's page** is the same brand, quieter: only claims the fact sheet can support, each one marked checked.
 - **The founder's page** is the same brand, stripped back: the promise and a signup field first, very little else.
-- **The hypothesis page** stays in this brand so it can sit fairly next to the other three.
+- **The hypothesis page** stays in this brand so it can be compared fairly with the other three.
+
+## Compare view and motion
+`compare.html` shows one page at a time, full width, in tabs. Do not replace that file.
+
+On Marketing's page, confetti must fire when the page first loads and every time that page is shown again in a compare tab. Listen for a message from the parent window with `{ type: "loafly-show" }`, then run the confetti again. Size the canvas to the visible viewport. The page may sit inside an iframe.
+
+Do not let a sticky header or sticky bar cover the text. If the window is shorter than about 700px, keep those bars in the document flow.

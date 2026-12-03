@@ -2,7 +2,7 @@
 
 Session 1 · Module 1, The problem and the bet · 32 min. Same chat as Lab 1. Part A the outcome, Part B the hypothesis, Part C the skill, Part D the hypothesis page.
 
-**What the learner leaves with:** spec/outcome-map.md (what goal each page serves, the shared outcome, the opportunities, the one you picked), spec/bet.md (your hypothesis, how you'll know you're right or wrong, the riskiest guess), skills/skill.md (first version, tested on one example), public/prototypes/hypothesis.html, shown next to the three voice pages at compare.html, and a first spec/brief.md and "About my product" in AGENTS.md, drafted for you to check at home.
+**What the learner leaves with:** spec/outcome-map.md (what goal each page serves, the shared outcome, the opportunities, the one you picked), spec/bet.md (your hypothesis, how you'll know you're right or wrong, the riskiest guess), skills/skill.md (first version, tested on one example), public/prototypes/hypothesis.html, shown in the compare tabs with the three voice pages, and a first spec/brief.md and "About my product" in AGENTS.md, drafted for you to check at home.
 
 ## For the coding agent: how to run this lab
 
@@ -44,7 +44,7 @@ Part C: the skill (about 6 minutes).
 
 Part D: the hypothesis page (about 8 minutes).
 8. Build public/prototypes/hypothesis.html from my hypothesis, replacing the placeholder there: one rough page where the person in Y does X. For a launch page, that means one clear promise and one signup button above everything else. Show the example input and the answer that follows my skill. Use the Loafly brand from demo/loafly-launch/, not DESIGN.md. Sample data only.
-9. Tell me to open http://localhost:3000/prototypes/compare.html, which shows the three voice pages and the hypothesis page together.
+9. Tell me to open http://localhost:3000/prototypes/compare.html and flip through the tabs: Marketing, Legal, Founder, and the hypothesis page. Do not change compare.html.
 10. Ask me, as each voice, whether the hypothesis page tests the shared outcome. Write the answers under "Reactions to the hypothesis page" in spec/voices.md.
 
 Then, without asking me more questions: draft spec/brief.md from everything we have, keeping its headings and marking guesses. Draft a section called "## About my product" in AGENTS.md, five bullets at most, right above "## Labs", and touch nothing else in AGENTS.md. Fill in the two "Prototype" lines under "Session 1" in log/course-log.md: what the three pages showed and what the hypothesis page tests. Save on a new branch, open a pull request titled "Session 1: hypothesis and the fourth page", and tell me how to accept it. Remind me to read the brief tonight and fix one thing.

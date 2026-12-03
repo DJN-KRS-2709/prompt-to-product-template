@@ -4,7 +4,7 @@ Launch pages from Session 1, in the Loafly brand from `demo/loafly-launch/`. Do 
 
 - `marketing.html`, `legal.html`, and `founder.html` are the three opinions. You build one of them in Lab 1. The live demo, or Lab 2, fills in the other two.
 - `hypothesis.html` is built in Lab 2, against your hypothesis.
-- `compare.html` shows all four, side by side. It stacks on a phone.
+- `compare.html` shows each page full width, in tabs: Marketing, Legal, Founder, and the hypothesis page once it exists. Click a tab, use the arrow keys, or open a hash like `#marketing`.
 
 They run on your computer with `npm run dev`: open http://localhost:3000/prototypes/compare.html. If the server won't start, open the files straight from this folder in your browser.
 

@@ -3,31 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Three opinions, and the hypothesis</title>
+<title>The Loafly launch pages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;background:#3b2a1f;color:#fff8f0;font:400 16px/1.45 Nunito,system-ui,sans-serif}
-  header{padding:16px 20px 8px}
-  h1{margin:0;font:600 22px/1.2 Fraunces,Georgia,serif}
-  header p{margin:6px 0 0;color:rgba(255,248,240,.7);font-size:14px}
-  main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:12px 20px 20px;min-height:calc(100vh - 80px)}
-  section{display:flex;flex-direction:column;border:1px solid rgba(255,248,240,.15);border-radius:14px;overflow:hidden;min-height:40vh;background:#2a1d15}
-  .tag{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;font-weight:700;border-bottom:1px solid rgba(255,248,240,.12)}
-  .tag b{display:inline-block;border-radius:999px;padding:3px 10px;background:#c56a3c;color:#fff8f0}
-  iframe{flex:1;width:100%;border:0;background:#fff8f0}
-  @media (max-width:760px){main{grid-template-columns:1fr}}
+:root{
+  --cream:#f6efe6;--foam:#fff8f0;--ink:#3b2a1f;--ink-soft:#6a5346;
+  --clay:#c56a3c;--clay-deep:#9a4c28;--wheat:#e8d5b5;--linen:#efe4d4;
+  --title:Fraunces,"Iowan Old Style",Georgia,serif;--body:Nunito,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);font:400 16px/1.4 var(--body)}
+body{display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+.bar{flex:0 0 auto;background:var(--foam);border-bottom:1px solid var(--linen);padding:10px 20px 0}
+.bar .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.logo{font:600 22px/1.1 var(--title);margin:0}
+.bar .hint{margin:0;color:var(--ink-soft);font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.tab{appearance:none;flex:1 1 10em;min-width:9em;text-align:left;border:1px solid var(--linen);background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit}
+.tab:hover,.tab:focus-visible{border-color:var(--clay)}
+.tab:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.tab[aria-selected="true"]{background:var(--clay);color:var(--foam);border-color:var(--clay)}
+.tab[aria-selected="true"] .line{color:rgba(255,248,240,.85)}
+.tab b{display:block;font:700 15px/1.2 var(--body)}
+.tab .line{display:block;margin-top:3px;font-size:13px;color:var(--ink-soft);font-weight:400}
+.stage{flex:1 1 auto;min-height:0;position:relative;background:var(--cream)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--foam)}
+.stage iframe[hidden]{display:none}
 </style>
 </head>
 <body>
-<header>
-  <h1>Three opinions, and the hypothesis</h1>
-  <p>Marketing, Legal, and the founder, then the page that tests one shared outcome.</p>
-</header>
-<main>
-  <section><div class="tag"><b>Marketing</b> Make it an event</div><iframe src="marketing.html" title="Marketing's launch page"></iframe></section>
-  <section><div class="tag"><b>Legal</b> Make it true</div><iframe src="legal.html" title="Legal's launch page"></iframe></section>
-  <section><div class="tag"><b>Founder</b> Get the signups</div><iframe src="founder.html" title="The founder's launch page"></iframe></section>
-  <section><div class="tag"><b>Hypothesis</b> The page that tests the shared outcome</div><iframe src="hypothesis.html" title="The hypothesis page"></iframe></section>
-</main>
+  <header class="bar">
+    <div class="top">
+      <h1 class="logo">The Loafly launch pages</h1>
+      <p class="hint">Click a tab, or use the left and right arrow keys.</p>
+    </div>
+    <nav role="tablist" aria-label="Launch pages" id="tabs"></nav>
+  </header>
+  <div class="stage" id="stage"></div>
+<script>
+(function () {
+  var TABS = [
+    { id: "marketing", file: "marketing.html", label: "Marketing", line: "Make it an event. Countdown, confetti, a page that feels like a launch.", title: "Marketing's launch page" },
+    { id: "legal", file: "legal.html", label: "Legal", line: "Make it true. Every claim checked against what the jar actually does.", title: "Legal's launch page" },
+    { id: "founder", file: "founder.html", label: "Founder", line: "Get the signups. The page is really just the list.", title: "The founder's launch page" },
+    { id: "hypothesis", file: "hypothesis.html", label: "Hypothesis", line: "The page that tests the shared outcome.", title: "The hypothesis page" }
+  ];
+  var tabsEl = document.getElementById("tabs");
+  var stage = document.getElementById("stage");
+  var seen = {};
+  var current = null;
+
+  function hashId() {
+    var h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    for (var i = 0; i < TABS.length; i++) if (TABS[i].id === h) return h;
+    return "marketing";
+  }
+
+  function tabById(id) {
+    for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return TABS[i];
+    return TABS[0];
+  }
+
+  function build() {
+    TABS.forEach(function (t) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab";
+      btn.id = "tab-" + t.id;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-controls", "panel-" + t.id);
+      btn.setAttribute("aria-selected", "false");
+      btn.innerHTML = "<b>" + t.label + "</b><span class=\"line\">" + t.line + "</span>";
+      btn.addEventListener("click", function () { show(t.id, true); });
+      tabsEl.appendChild(btn);
+
+      var frame = document.createElement("iframe");
+      frame.id = "panel-" + t.id;
+      frame.title = t.title;
+      frame.setAttribute("role", "tabpanel");
+      frame.setAttribute("aria-labelledby", "tab-" + t.id);
+      frame.hidden = true;
+      stage.appendChild(frame);
+    });
+  }
+
+  function show(id, updateHash) {
+    var t = tabById(id);
+    id = t.id;
+    TABS.forEach(function (other) {
+      var on = other.id === id;
+      document.getElementById("tab-" + other.id).setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById("tab-" + other.id).tabIndex = on ? 0 : -1;
+      document.getElementById("panel-" + other.id).hidden = !on;
+    });
+    var frame = document.getElementById("panel-" + id);
+    var already = seen[id];
+    function ping() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          try { if (frame.contentWindow) frame.contentWindow.postMessage({ type: "loafly-show" }, "*"); } catch (err) {}
+        });
+      });
+    }
+    function attachKeys() {
+      try {
+        frame.contentWindow.addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+          ev.preventDefault();
+          move(ev.key === "ArrowRight" ? 1 : -1);
+        });
+      } catch (err) {}
+    }
+    if (!frame.getAttribute("src")) {
+      frame.addEventListener("load", function () { attachKeys(); ping(); }, { once: true });
+      frame.src = t.file;
+    } else if (already) {
+      ping();
+    }
+    seen[id] = true;
+    current = id;
+    if (updateHash) {
+      var next = "#" + id;
+      if (location.hash !== next) history.replaceState(null, "", next);
+    }
+    var btn = document.getElementById("tab-" + id);
+    if (btn && document.activeElement && document.activeElement.classList.contains("tab")) btn.focus();
+  }
+
+  function move(dir) {
+    var i = 0;
+    for (; i < TABS.length; i++) if (TABS[i].id === current) break;
+    var next = TABS[(i + dir + TABS.length) % TABS.length];
+    show(next.id, true);
+    document.getElementById("tab-" + next.id).focus();
+  }
+
+  build();
+  show(hashId(), false);
+  window.addEventListener("hashchange", function () { show(hashId(), false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    e.preventDefault();
+    move(e.key === "ArrowRight" ? 1 : -1);
+  });
+})();
+</script>
 </body>
 </html>
