@@ -45,9 +45,9 @@ Part C: the skill (about 6 minutes).
 Part D: the hypothesis page (about 8 minutes).
 8. Build public/prototypes/hypothesis.html from my hypothesis, replacing the placeholder there: one rough page where the person in Y does X. For a launch page, that means one clear promise and one signup button above everything else. Show the example input and the answer that follows my skill. Use the Loafly brand from demo/loafly-launch/, not DESIGN.md. Sample data only.
 9. Tell me to open http://localhost:3000/prototypes/compare.html and flip through the tabs: Marketing, Legal, Founder, and the hypothesis page. Do not change compare.html.
-10. Ask me, as each voice, whether the hypothesis page tests the shared outcome. Write the answers under "Reactions to the hypothesis page" in spec/voices.md.
+10. Ask me one question: does the hypothesis page test the shared outcome? If something is missing, fix hypothesis.html with me. Write my answer under "Does the hypothesis page test the shared outcome?" in spec/voices.md.
 
-Then, without asking me more questions: draft spec/brief.md from everything we have, keeping its headings and marking guesses. Draft a section called "## About my product" in AGENTS.md, five bullets at most, right above "## Labs", and touch nothing else in AGENTS.md. Fill in the two "Prototype" lines under "Session 1" in log/course-log.md: what the three pages showed and what the hypothesis page tests. Save on a new branch, open a pull request titled "Session 1: hypothesis and the fourth page", and tell me how to accept it. Remind me to read the brief tonight and fix one thing.
+Then, without asking me more questions: draft spec/brief.md from everything we have, keeping its headings and marking guesses. Draft a section called "## About my product" in AGENTS.md, five bullets at most, right above "## Labs", and touch nothing else in AGENTS.md. Fill in the two lines under "Session 1" in log/course-log.md: what the three pages showed and what the hypothesis page tests. Save on a new branch, open a pull request titled "Session 1: hypothesis and the fourth page", and tell me how to accept it. Remind me to read the brief tonight and fix one thing.
 
 Rules: one question at a time. Never invent what a voice said. Keep the four skill headings exactly as written. Short messages.
 

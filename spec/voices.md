@@ -29,8 +29,5 @@ One line per voice, after you have seen the other pages in the room or in Lab 2.
 - Voice 2:
 - Voice 3:
 
-## Reactions to the hypothesis page
-One line per voice, after Lab 2.
-- Voice 1:
-- Voice 2:
-- Voice 3:
+## Does the hypothesis page test the shared outcome?
+One line, after you flip through the compare tabs in Lab 2. If something is missing, say what.

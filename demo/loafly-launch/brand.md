@@ -38,7 +38,7 @@ Load these from Google Fonts. If they fail to load, fall back to Georgia for tit
 ## Voice and tone
 Warm, neighborly, like a note from a baker who is excited about their jar. Short sentences. "You" and "your starter." No jargon, no lab language, no "users."
 
-- **Marketing's page** can be loud: event energy, countdown, confetti, big claims.
+- **Marketing's page** can go big: event energy, countdown, confetti, big claims.
 - **Legal's page** is the same brand, quieter: only claims the fact sheet can support, each one marked checked.
 - **The founder's page** is the same brand, stripped back: the promise and a signup field first, very little else.
 - **The hypothesis page** stays in this brand so it can be compared fairly with the other three.

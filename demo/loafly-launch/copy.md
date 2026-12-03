@@ -1,10 +1,10 @@
 # Launch copy
 
-Three versions of the same launch, one per voice. Marketing's copy is the loud one. It includes claims the fact sheet does not support. That gap is the point: Legal will not sign off on those lines, and the founder's page will not hide the signup under the show.
+Three versions of the same launch, one per voice. Marketing's copy is the boldest. It includes claims the fact sheet does not support. That gap is the point: Legal will not sign off on those lines, and the founder's page will not hide the signup under the show.
 
 The fact sheet itself lives in `spec/loafly-brief.md`. Do not invent numbers, prices, reviews, or waitlist counts.
 
-## Marketing (loud)
+## Marketing (bold)
 
 **Hero:** The world's smartest starter
 **Subhead:** Never lose a loaf again. Loafly texts you the moment your starter is hungry, so every bake comes out better.

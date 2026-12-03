@@ -25,7 +25,7 @@ If a step fails, message your instructor before Session 1 with the step, what yo
 | `spec/voices.md`, `spec/outcome-map.md`, `spec/bet.md`, `spec/brief.md` | Your three voices, your outcome map, your hypothesis and your product brief | Session 1 |
 | `spec/loafly-brief.md` | Here's the scenario: the one-page Loafly project brief for Session 1 | Session 1 |
 | `public/prototypes/` | Your Session 1 launch pages (one per voice, then a hypothesis page) and `compare.html` to flip through them in tabs. Never part of the app | Session 1 |
-| `demo/loafly-launch/` | The Loafly brand, launch copy and product shot. Use this, not `DESIGN.md`, for the prototype pages | Session 1 |
+| `demo/loafly-launch/` | The Loafly brand, launch copy and product shot. Use this, not `DESIGN.md`, for the launch pages | Session 1 |
 | `skills/skill.md` | Your AI skill: the instructions the AI follows on every request | Session 1, then every time you improve it |
 | `spec/interviews.md` | Notes from talking to people who have the problem | After Session 1 |
 | `spec/examples/` | Your real examples, plus a sample answer for each | Session 2 |
@@ -42,7 +42,7 @@ Right now the project is a working example: a meeting recap tool. Paste messy me
 
 ## How the labs work
 
-Open your AI coding tool inside this project and say **"Let's start Lab 0"** (then Lab 1, Lab 2 and so on, as the course goes). It reads the lab from `labs/`, asks you one question at a time, does the work here and opens a pull request you merge. In Session 1 you also say **"Let's score my problems"** for a three-minute warm-up that saves your three problems, scored, in `spec/problems.md`. The list of labs is in [`labs/README.md`](labs/README.md).
+Open your AI coding tool inside this project and say **"Let's start Lab 0"** (then Lab 1, Lab 2 and so on, as the course goes). It reads the lab from `labs/`, asks you one question at a time, does the work here and opens a pull request you merge. The list of labs is in [`labs/README.md`](labs/README.md).
 
 ## How it runs
 

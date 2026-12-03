@@ -2,7 +2,7 @@
 
 Launch pages from Session 1, in the Loafly brand from `demo/loafly-launch/`. Do not use `DESIGN.md` here.
 
-- `marketing.html`, `legal.html`, and `founder.html` are the three opinions. You build one of them in Lab 1. The live demo, or Lab 2, fills in the other two.
+- `marketing.html`, `legal.html`, and `founder.html` are the three opinions. You build one of them in Lab 1. Lab 2 builds the other two if you don't have them yet.
 - `hypothesis.html` is built in Lab 2, against your hypothesis.
 - `compare.html` shows each page full width, in tabs: Marketing, Legal, Founder, and the hypothesis page once it exists. Click a tab, use the arrow keys, or open a hash like `#marketing`.
 

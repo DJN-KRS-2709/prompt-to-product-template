@@ -1,6 +1,6 @@
-# Sample meeting notes for the Session 1 live demo
+# Sample meeting notes for the worked example
 
-Made up for the demo. Every person, company and product here is invented. Paste one set of notes (or all three) into a chat AI, first with "Write up these meeting notes.", then with the meeting recap skill.
+Sample notes for the meeting recap tool that ships in the project. No real people or companies appear here. Paste one set of notes (or all three) into a chat AI, first with "Write up these meeting notes.", then with the meeting recap skill, to see what a skill changes.
 
 ---
 

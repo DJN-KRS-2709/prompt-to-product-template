@@ -16,7 +16,7 @@ Home bakers who keep killing their starter.
 All three are right about something. Opinions like this are hard to negotiate until you can see them, so we make each ask visible as a page.
 
 ## What done looks like
-Three launch pages, one per voice, so the opinions are visible. You build one of them. Then one more page, built against a hypothesis, shown next to the three. Every line can be checked against the fact sheet. No live launch and no real signups in this course.
+Three launch pages, one per voice, so the opinions are visible. You build one of them. Then one more page, built against a hypothesis, shown in the compare tabs with the three. Every line can be checked against the fact sheet. No live launch and no real signups in this course.
 
 ## Out of scope
 Baking, mixing or feeding the starter for anyone. Promising better bread. Comparing Loafly to other starters (there are no numbers yet). Accounts, payments, or putting the page live. Anything not needed to test the hypothesis.
