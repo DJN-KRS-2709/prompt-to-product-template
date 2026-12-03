@@ -1,7 +1,11 @@
 # Prototypes
 
-Rough pages from Session 1. `v1.html` and `v2.html` start as placeholders. Lab 1 replaces `v1.html` with the loudest ask, and Lab 2 replaces `v2.html` with your hypothesis. `compare.html` shows them side by side.
+Launch pages from Session 1, in the Loafly brand from `demo/loafly-launch/`. Do not use `DESIGN.md` here.
+
+- `marketing.html`, `legal.html`, and `founder.html` are the three opinions. You build one of them in Lab 1. The live demo, or Lab 2, fills in the other two.
+- `hypothesis.html` is built in Lab 2, against your hypothesis.
+- `compare.html` shows all four, side by side. It stacks on a phone.
 
 They run on your computer with `npm run dev`: open http://localhost:3000/prototypes/compare.html. If the server won't start, open the files straight from this folder in your browser.
 
-These are throwaway sketches. The app never imports or links to them. In Lab 3, prototype two becomes the real screen in `app/`.
+These are throwaway sketches. The app never imports or links to them. In Lab 3, the hypothesis page becomes the real screen in `app/`.

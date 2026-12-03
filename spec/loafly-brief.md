@@ -13,10 +13,10 @@ Home bakers who keep killing their starter.
 - **Legal:** "Every claim on that page gets checked. No 'world's smartest', no promise we can't keep."
 - **Founder:** "I want signups. That's the only number I'll look at on launch day."
 
-Marketing's ask is the loudest: it's the most fun, everyone can picture it, and it's the one most of us would just build.
+All three are right about something. Opinions like this are hard to negotiate until you can see them, so we make each ask visible as a page.
 
 ## What done looks like
-A first launch page on your computer, built from the loudest ask. Then a second page built against a hypothesis, shown side by side with the first. Every line on the page can be checked against the fact sheet. No live launch and no real signups in this course.
+Three launch pages, one per voice, so the opinions are visible. You build one of them. Then one more page, built against a hypothesis, shown next to the three. Every line can be checked against the fact sheet. No live launch and no real signups in this course.
 
 ## Out of scope
 Baking, mixing or feeding the starter for anyone. Promising better bread. Comparing Loafly to other starters (there are no numbers yet). Accounts, payments, or putting the page live. Anything not needed to test the hypothesis.

@@ -25,7 +25,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - You run on their computer. Let them try every change they can see before it is merged: run `npm run dev` (after `npm install` if `node_modules` is missing) and tell them to open http://localhost:3000; it updates as you change files. Change it until they say it feels right. Merge, and put it live, only after that. Stop `npm run dev` when you are done with it.
 - Before you change how anything looks, read `DESIGN.md` and reuse its tokens and parts. If a new color or part is needed, add it to `app/globals.css` and `DESIGN.md` in the same pull request.
 - Keep it to one screen. Anything not needed to test their guess is a visible but disabled button labeled "not built".
-- `public/prototypes/` holds the rough Session 1 pages (`v1.html`, `v2.html`, and `compare.html`, which shows them side by side). They are plain HTML sketches with sample data only. Never import or link them from `app/`, and don't change `compare.html`.
+- `public/prototypes/` holds the Session 1 launch pages (`marketing.html`, `legal.html`, `founder.html`, `hypothesis.html`, and `compare.html`, which shows them together). They are plain HTML sketches with sample data only. Build them from `demo/loafly-launch/` and `spec/loafly-brief.md`, using the Loafly brand in that folder, not `DESIGN.md`. Never import or link them from `app/`, and don't change `compare.html`.
 - Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
 
 ## The launch gate
@@ -45,7 +45,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 
 ## Where things live
 - `labs/`: the course labs, one file each, and `labs/README.md`, the list.
-- `spec/brief.md`: the product brief. `spec/voices.md`: the three voices and their reactions to each prototype. `spec/loafly-brief.md`: the one-page Loafly project brief, the source for Session 1 and Lab 3. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
+- `spec/brief.md`: the product brief. `spec/voices.md`: the three voices and their reactions to each prototype. `spec/loafly-brief.md`: the one-page Loafly project brief, the source for Session 1 and Lab 3. `demo/loafly-launch/`: the Loafly brand, launch copy and product shot, used for the prototype pages instead of `DESIGN.md`. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations. `spec/problems.md`: the three problems scored in the Session 1 warm-up, if they did it.
 - `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
 - `DESIGN.md`: the design. Colors, type, shapes and the parts the screen reuses. Read it before any change to the look.

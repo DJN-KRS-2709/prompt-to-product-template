@@ -3,8 +3,8 @@
 Three bullets after every session: what I made, what I learned, what I'll change.
 
 ## Session 1 · The problem and the bet
-- Prototype one answered:
-- Prototype two answers:
+- Three pages showed:
+- The hypothesis page tests:
 -
 
 ## Session 2 · Build the core AI feature

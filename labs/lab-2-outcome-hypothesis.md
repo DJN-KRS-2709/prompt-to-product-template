@@ -1,8 +1,8 @@
-# Lab 2 · The real outcome, your hypothesis and prototype two
+# Lab 2 · The real outcome, your hypothesis and the fourth page
 
-Session 1 · Module 1, The problem and the bet · 32 min. Same chat as Lab 1. Part A the outcome, Part B the hypothesis, Part C the skill, Part D prototype two.
+Session 1 · Module 1, The problem and the bet · 32 min. Same chat as Lab 1. Part A the outcome, Part B the hypothesis, Part C the skill, Part D the hypothesis page.
 
-**What the learner leaves with:** spec/outcome-map.md (what each voice needs, the shared outcome, the opportunities, the one you picked), spec/bet.md (your hypothesis, how you'll know you're right or wrong, the riskiest guess), skills/skill.md (first version, tested on one example), public/prototypes/v2.html, side by side with prototype one at compare.html, and a first spec/brief.md and "About my product" in AGENTS.md, drafted for you to check at home.
+**What the learner leaves with:** spec/outcome-map.md (what goal each page serves, the shared outcome, the opportunities, the one you picked), spec/bet.md (your hypothesis, how you'll know you're right or wrong, the riskiest guess), skills/skill.md (first version, tested on one example), public/prototypes/hypothesis.html, shown next to the three voice pages at compare.html, and a first spec/brief.md and "About my product" in AGENTS.md, drafted for you to check at home.
 
 ## For the coding agent: how to run this lab
 
@@ -19,12 +19,13 @@ Session 1 · Module 1, The problem and the bet · 32 min. Same chat as Lab 1. Pa
 
 ## The steps
 
-Keep acting as my builder, and now also as a sharp product coach. Follow AGENTS.md. Read spec/voices.md first.
+Keep acting as my builder, and now also as a sharp product coach. Follow AGENTS.md. Read spec/voices.md first, and look in public/prototypes/ for marketing.html, legal.html, and founder.html.
 
 Part A: the real outcome (about 8 minutes).
-1. Play back what each voice needs, underneath what they asked for, in one line each. Ask me to correct anything that's wrong.
+0. If only one of the three voice pages is there (the one I built in Lab 1), first build the other two quickly from spec/loafly-brief.md and demo/loafly-launch/, in the same Loafly brand, so we can see all three opinions. Do not use DESIGN.md.
+1. Play back what goal each page serves, in one line each. Ask me to correct anything that's wrong.
 2. Propose the one outcome all three share, as a change I could see or count. Ask me to sharpen it.
-3. List two or three opportunities that would move that outcome. One may be the loudest ask, if it really helps. Help me pick one that a single screen with AI could test.
+3. List two or three opportunities that would move that outcome. One may be a voice's original ask, if it really helps. Help me pick one that a single screen with AI could test.
 Fill in spec/outcome-map.md, keeping its headings.
 
 Part B: the hypothesis (about 8 minutes).
@@ -41,15 +42,15 @@ Part C: the skill (about 6 minutes).
    Draft it from my hypothesis and show it to me.
 7. Ask me for one example input: a sample, or a real one with names and customer details removed. Answer it twice: once following the skill, once as a reply to "Help me with this." Show both and one line on what the skill did better. Fix the worst problem in the skill after I say yes.
 
-Part D: prototype two (about 8 minutes).
-8. Build public/prototypes/v2.html from my hypothesis, replacing the placeholder there: one rough page where the person in Y does X. For a launch page, that means one clear promise and one signup button above everything else. Show the example input and the answer that follows my skill. Same colors and type as v1. Sample data only.
-9. Tell me to open http://localhost:3000/prototypes/compare.html, which shows prototype one and prototype two side by side.
-10. Ask me "Is this what you meant?" once more as each voice, for prototype two. Write the answers under "Reactions to prototype two" in spec/voices.md.
+Part D: the hypothesis page (about 8 minutes).
+8. Build public/prototypes/hypothesis.html from my hypothesis, replacing the placeholder there: one rough page where the person in Y does X. For a launch page, that means one clear promise and one signup button above everything else. Show the example input and the answer that follows my skill. Use the Loafly brand from demo/loafly-launch/, not DESIGN.md. Sample data only.
+9. Tell me to open http://localhost:3000/prototypes/compare.html, which shows the three voice pages and the hypothesis page together.
+10. Ask me, as each voice, whether the hypothesis page tests the shared outcome. Write the answers under "Reactions to the hypothesis page" in spec/voices.md.
 
-Then, without asking me more questions: draft spec/brief.md from everything we have, keeping its headings and marking guesses. Draft a section called "## About my product" in AGENTS.md, five bullets at most, right above "## Labs", and touch nothing else in AGENTS.md. Fill in the two "Prototype" lines under "Session 1" in log/course-log.md: what prototype one answered and what prototype two answers. Save on a new branch, open a pull request titled "Session 1: hypothesis and prototype two", and tell me how to accept it. Remind me to read the brief tonight and fix one thing.
+Then, without asking me more questions: draft spec/brief.md from everything we have, keeping its headings and marking guesses. Draft a section called "## About my product" in AGENTS.md, five bullets at most, right above "## Labs", and touch nothing else in AGENTS.md. Fill in the two "Prototype" lines under "Session 1" in log/course-log.md: what the three pages showed and what the hypothesis page tests. Save on a new branch, open a pull request titled "Session 1: hypothesis and the fourth page", and tell me how to accept it. Remind me to read the brief tonight and fix one thing.
 
 Rules: one question at a time. Never invent what a voice said. Keep the four skill headings exactly as written. Short messages.
 
 ## When it's done
 
-Accept the pull request on GitHub (Merge). Tonight, read spec/brief.md and fix one thing. Before Session 2, show prototype two to two people who have the problem.
+Accept the pull request on GitHub (Merge). Tonight, read spec/brief.md and fix one thing. Before Session 2, show your hypothesis page to two people who have the problem.

@@ -20,17 +20,17 @@ One line: what happens today, and why it matters.
 - What they asked for, in their words:
 - I know or I'm guessing:
 
-## The loudest
-Which voice, and why: the most senior, the most frequent, or the one you'd normally just build. Prototype one is built from this ask.
+## The one I built
+Which voice I picked in Lab 1, and why.
 
-## Reactions to prototype one
-"Is this what you meant?" One line per voice.
+## What I noticed, looking across the three voices
+One line per voice, after you have seen the other pages in the room or in Lab 2.
 - Voice 1:
 - Voice 2:
 - Voice 3:
 
-## Reactions to prototype two
-"Is this what you meant?" One line per voice, after Lab 2.
+## Reactions to the hypothesis page
+One line per voice, after Lab 2.
 - Voice 1:
 - Voice 2:
 - Voice 3:

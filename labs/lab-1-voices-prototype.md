@@ -1,8 +1,8 @@
-# Lab 1 · Three voices and prototype one
+# Lab 1 · Pick one voice and build that page
 
 Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Same chat for Lab 1 and Lab 2.
 
-**What the learner leaves with:** spec/voices.md (three asks, who said them, which one is loudest) and public/prototypes/v1.html, open on your own computer, plus each voice's answer to "Is this what you meant?".
+**What the learner leaves with:** spec/voices.md (three asks, who said them, and the one you built) and public/prototypes/marketing.html, legal.html or founder.html, open on your own computer. The room covers all three voices, then you compare across the table.
 
 ## For the coding agent: how to run this lab
 
@@ -15,26 +15,26 @@ Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Sam
 
 ## Before you start (for the learner)
 
-1. The Loafly brief is already in your project, at spec/loafly-brief.md. You don't need a problem from your own work today.
+1. The Loafly brief and the launch kit are already in your project, at spec/loafly-brief.md and demo/loafly-launch/. You don't need a problem from your own work today.
 2. Open your AI coding tool on your first-build project. Start a new chat and keep it open for the whole session: Lab 2 continues in the same chat.
 
 ## The steps
 
-Act as a fast, friendly builder. Follow AGENTS.md. I'm going from a blank chat to a first prototype in about ten minutes. I am not a developer, so keep it plain.
+Act as a fast, friendly builder. Follow AGENTS.md. I'm going from a blank chat to one launch page in about ten minutes. I am not a developer, so keep it plain.
 
-1. Read spec/loafly-brief.md. Show me the goal, the user and the three voices in short lines, and which voice is the loudest. Then we build.
+1. Read spec/loafly-brief.md and everything in demo/loafly-launch/ (brand.md, copy.md, and the product shot). Show me the goal, the user and the three voices in short lines.
 
-2. Write the problem, all three voices and the loudest into spec/voices.md, keeping its headings. Mark the asks "I know", since they come from the brief.
+2. Ask me which one voice I want to build: Marketing, Legal, or Founder. Wait for my answer.
 
-3. Build the loudest ask as one rough page, exactly as that voice asked. Flashy is fine. Save it as public/prototypes/v1.html, replacing the placeholder there: one file, plain HTML, CSS and a little JavaScript if needed, using the colors and type in DESIGN.md. Sample data only. No real names, emails or customer details. Don't touch app/.
+3. Write the problem, all three voices, and the one I picked into spec/voices.md, keeping its headings. Mark the asks "I know", since they come from the brief.
 
-4. Run npm run dev if it isn't running and tell me to open http://localhost:3000/prototypes/v1.html. If the server won't start, tell me to open the file straight from the public/prototypes folder in my browser instead.
+4. Build that voice's launch page, exactly as that voice asked, using the Loafly brand and copy from the launch kit. Do not use DESIGN.md. Save it as public/prototypes/marketing.html, legal.html, or founder.html, replacing the placeholder: one file, plain HTML, CSS and a little JavaScript if needed. Use the product shot at public/prototypes/assets/loafly-jar.png. Sample data only. No real names, emails or customer details. Don't touch app/.
 
-5. Ask me "Is this what you meant?" three times, once as each voice. I answer for them, one line each. Write the answers under "Reactions to prototype one" in spec/voices.md.
+5. Run npm run dev if it isn't running and tell me to open the page at http://localhost:3000/prototypes/marketing.html, legal.html, or founder.html, matching the voice I picked. If the server won't start, tell me to open the file straight from the public/prototypes folder in my browser instead.
 
-6. Save on a new branch, open a pull request titled "Session 1: three voices and prototype one", and tell me in two short lines how to accept it.
+6. Save on a new branch, open a pull request titled "Session 1: one voice, one page", and tell me in two short lines how to accept it.
 
-Rules: one question at a time. Speed over polish. Short messages.
+Rules: one question at a time. Speed over polish. Short messages. Use the Loafly brand, not the course design.
 
 ## When it's done
 

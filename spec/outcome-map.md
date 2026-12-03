@@ -13,7 +13,7 @@ Written in Session 1 with Lab 2. Your coding agent plays back what your three vo
 One change for a real person or team that you could see or count.
 
 ## Opportunities
-Two or three ways to move that outcome. The loudest ask can be one of them, if it really helps.
+Two or three ways to move that outcome. A voice's original ask can be one of them, if it really helps.
 
 | # | Opportunity | Could one screen with AI test it? |
 |---|---|---|

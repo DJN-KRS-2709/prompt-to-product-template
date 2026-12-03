@@ -3,36 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prototype one and prototype two, side by side</title>
+<title>Three opinions, and the hypothesis</title>
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;background:#0a0a0a;color:#fff;font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-  header{padding:20px 24px 8px}
-  h1{margin:0;font-size:22px;font-weight:700}
-  header p{margin:6px 0 0;color:rgba(255,255,255,.7);font-size:14px}
-  main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 24px 24px;min-height:calc(100vh - 90px)}
-  section{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;min-height:70vh}
-  .tag{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.12)}
-  .tag b{display:inline-block;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.12)}
-  .two .tag b{background:#2b59ff}
-  iframe{flex:1;width:100%;border:0;background:#fff}
-  @media (max-width:760px){main{grid-template-columns:1fr}section{min-height:80vh}}
+  html,body{margin:0;background:#3b2a1f;color:#fff8f0;font:400 16px/1.45 Nunito,system-ui,sans-serif}
+  header{padding:16px 20px 8px}
+  h1{margin:0;font:600 22px/1.2 Fraunces,Georgia,serif}
+  header p{margin:6px 0 0;color:rgba(255,248,240,.7);font-size:14px}
+  main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;padding:12px 20px 20px;min-height:calc(100vh - 80px)}
+  section{display:flex;flex-direction:column;border:1px solid rgba(255,248,240,.15);border-radius:14px;overflow:hidden;min-height:40vh;background:#2a1d15}
+  .tag{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;font-weight:700;border-bottom:1px solid rgba(255,248,240,.12)}
+  .tag b{display:inline-block;border-radius:999px;padding:3px 10px;background:#c56a3c;color:#fff8f0}
+  iframe{flex:1;width:100%;border:0;background:#fff8f0}
+  @media (max-width:760px){main{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Is this what you meant?</h1>
-  <p>Prototype one is the loudest ask. Prototype two is your hypothesis.</p>
+  <h1>Three opinions, and the hypothesis</h1>
+  <p>Marketing, Legal, and the founder, then the page that tests one shared outcome.</p>
 </header>
 <main>
-  <section class="one">
-    <div class="tag"><b>Prototype one</b> the loudest ask</div>
-    <iframe src="v1.html" title="Prototype one"></iframe>
-  </section>
-  <section class="two">
-    <div class="tag"><b>Prototype two</b> my hypothesis</div>
-    <iframe src="v2.html" title="Prototype two"></iframe>
-  </section>
+  <section><div class="tag"><b>Marketing</b> Make it an event</div><iframe src="marketing.html" title="Marketing's launch page"></iframe></section>
+  <section><div class="tag"><b>Legal</b> Make it true</div><iframe src="legal.html" title="Legal's launch page"></iframe></section>
+  <section><div class="tag"><b>Founder</b> Get the signups</div><iframe src="founder.html" title="The founder's launch page"></iframe></section>
+  <section><div class="tag"><b>Hypothesis</b> The page that tests the shared outcome</div><iframe src="hypothesis.html" title="The hypothesis page"></iframe></section>
 </main>
 </body>
 </html>
