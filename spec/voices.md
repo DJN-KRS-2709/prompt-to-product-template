@@ -23,11 +23,5 @@ One line: what happens today, and why it matters.
 ## The one I built
 Which voice I picked in Lab 1, and why.
 
-## What I noticed, looking across the three voices
-One line per voice, after you have seen the other pages in the demo and in the room.
-- Voice 1:
-- Voice 2:
-- Voice 3:
-
 ## Does my hypothesis page test my hypothesis and the shared outcome?
 One line, at the end of Lab 2. If something is missing, say what.

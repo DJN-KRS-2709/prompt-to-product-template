@@ -8,4 +8,4 @@ Launch pages from Session 1, in the Loafly brand from `demo/loafly-launch/`. Do 
 
 They run on your computer with `npm run dev`. Open a page by its file name, for example [localhost:3000/prototypes/hypothesis.html](http://localhost:3000/prototypes/hypothesis.html). If the server won't start, open the files straight from this folder in your browser.
 
-These are throwaway sketches. The app never imports or links to them. In Lab 3, the hypothesis page becomes the real screen in `app/`.
+These are throwaway sketches. The app never imports or links to them. In Lab 3, your hypothesis page becomes the real screen in `app/`.

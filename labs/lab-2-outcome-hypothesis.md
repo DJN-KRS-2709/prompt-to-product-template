@@ -1,4 +1,4 @@
-# Lab 2 · The real outcome, your hypothesis and your hypothesis page
+# Lab 2 · The real outcome and your hypothesis page
 
 Session 1 · Module 1, The problem and the bet · 32 min. Same chat as Lab 1. Part A the outcome, Part B the hypothesis, Part C the skill, Part D your hypothesis page.
 

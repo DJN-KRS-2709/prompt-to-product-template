@@ -22,7 +22,7 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 
 ## The steps
 
-You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/loafly-brief.md, public/prototypes/hypothesis.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js, demo/loafly-launch/brand.md and DESIGN.md first. The hypothesis page from Session 1 becomes the real screen now.
+You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/loafly-brief.md, public/prototypes/hypothesis.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js, demo/loafly-launch/brand.md and DESIGN.md first. My hypothesis page from Session 1 becomes the real screen now.
 
 0. Show me the "## About my product" section you drafted in AGENTS.md in Session 1 and ask what to change. Fix it before anything else.
 
@@ -30,7 +30,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
 
 2. For each example, write the answer my product should give, following skills/skill.md exactly, and save it next to it as spec/examples/<short-name>.sample-answer.md. These sample answers are what the screen shows until real AI is switched on in Lab 4. Show me one and ask if it looks right.
 
-3. Change the screen words in app/config.js to match the hypothesis page and my brief: productName, oneLiner, inputLabel, placeholder, buttonLabel. Reuse the promise and the words from the hypothesis page where they fit. Keep useRealAI: false. Do not touch features or limits.
+3. Change the screen words in app/config.js to match my hypothesis page and my brief: productName, oneLiner, inputLabel, placeholder, buttonLabel. Reuse the promise and the words from my hypothesis page where they fit. Keep useRealAI: false. Do not touch features or limits.
 
 4. Delete the starter's three meeting examples (launch-check, pricing-chat, weekly-sync and their sample answers) from spec/examples/ once mine are in.
 
