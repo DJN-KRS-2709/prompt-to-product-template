@@ -79,7 +79,7 @@ You rarely need these yourself. Your AI coding tool runs them for you.
 | `npm run dev` | Runs the app on your laptop at http://localhost:3000 |
 | `npm run build` | Checks the app builds the way Vercel will build it |
 | `npm run lint` | Checks the code for common mistakes |
-| `npm test` | Checks sign-in, saving, limits and counts, without any account |
+| `npm test` | Checks sign-in, saving, limits, counts and the compare tabs, without any account |
 | `npm run doctor` | Shows which switches are on and what each one still needs. Never prints a secret |
 | `npm run answers -- <your link>` | Sends every example and guardrail test to your app and saves the answers in `evals/answers/` |
 | `npm run eval` | Scores the saved answers with `evals/checks.json` and writes `evals/results.md` |

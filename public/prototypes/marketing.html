@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-loafly-placeholder>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Placeholder. compare.html never shows a page with this marker as a tab. Replace the whole file, marker included. -->
+<!-- Placeholder. compare.html never shows it as a tab while this meta tag is here. Write the whole file fresh when you build the page. -->
 <meta name="loafly-placeholder" content="true">
 <title>Marketing's page goes here</title>
 <style>
@@ -18,6 +18,6 @@
     <h1>Marketing's page goes here</h1>
     <p>Lab 1 replaces this page if you pick Marketing. If you pick another voice, Lab 1 deletes it.</p>
   </div>
-  <script>try { parent.postMessage({ type: "loafly-placeholder" }, "*"); } catch (e) {}</script>
+  <script>if (document.querySelector('meta[name="loafly-placeholder"]')) { try { parent.postMessage({ type: "loafly-placeholder" }, "*"); } catch (e) {} }</script>
 </body>
 </html>
