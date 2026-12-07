@@ -2,10 +2,10 @@
 
 Launch pages from Session 1, in the Loafly brand from `demo/loafly-launch/`. Do not use `DESIGN.md` here.
 
-- `marketing.html`, `legal.html`, and `founder.html` are the three opinions. You build one of them in Lab 1. Lab 2 builds the other two if you don't have them yet.
-- `hypothesis.html` is built in Lab 2, against your hypothesis.
-- `compare.html` shows each page full width, in tabs: Marketing, Legal, Founder, and the hypothesis page once it exists. Click a tab, use the arrow keys, or open a hash like `#marketing`.
+- `marketing.html`, `legal.html`, and `founder.html` are the three opinions. You build one of them in Lab 1. The other two stay placeholders.
+- `hypothesis.html` is your hypothesis page, built in Lab 2 against your hypothesis.
+- `compare.html` shows pages full width, in tabs. The Session 1 live demo uses it. No lab changes it.
 
-They run on your computer with `npm run dev`: open http://localhost:3000/prototypes/compare.html. If the server won't start, open the files straight from this folder in your browser.
+They run on your computer with `npm run dev`. Open a page by its file name, for example [localhost:3000/prototypes/hypothesis.html](http://localhost:3000/prototypes/hypothesis.html). If the server won't start, open the files straight from this folder in your browser.
 
 These are throwaway sketches. The app never imports or links to them. In Lab 3, the hypothesis page becomes the real screen in `app/`.

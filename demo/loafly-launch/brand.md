@@ -41,7 +41,7 @@ Warm, neighborly, like a note from a baker who is excited about their jar. Short
 - **Marketing's page** can go big: event energy, countdown, confetti, big claims.
 - **Legal's page** is the same brand, quieter: only claims the fact sheet can support, each one marked checked.
 - **The founder's page** is the same brand, stripped back: the promise and a signup field first, very little else.
-- **The hypothesis page** stays in this brand so it can be compared fairly with the other three.
+- **Your hypothesis page** stays in this brand, so it reads as the same launch.
 
 ## Compare view and motion
 `compare.html` shows one page at a time, full width, in tabs. Do not replace that file.
