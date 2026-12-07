@@ -2,7 +2,7 @@
 
 Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Same chat for Lab 1 and Lab 2.
 
-**What the learner leaves with:** spec/voices.md (three asks, who said them, and the one you built) and public/prototypes/marketing.html, legal.html or founder.html, open on your own computer. The room covers all three voices, then you compare across the table.
+**What the learner leaves with:** spec/voices.md (three asks, who said them, and the one you built) and public/prototypes/marketing.html, legal.html or founder.html, open on your own computer in compare.html as your one tab. The room covers all three voices, then you compare across the table.
 
 ## For the coding agent: how to run this lab
 
@@ -28,9 +28,9 @@ Act as a fast, friendly builder. Follow AGENTS.md. I'm going from a blank chat t
 
 3. Write the problem, all three voices, and the one I picked into spec/voices.md, keeping its headings. Mark the asks "I know", since they come from the brief.
 
-4. Build that voice's launch page, exactly as that voice asked, using the Loafly brand and copy from the launch kit. Do not use DESIGN.md. Save it as public/prototypes/marketing.html, legal.html, or founder.html, replacing the placeholder: one file, plain HTML, CSS and a little JavaScript if needed. Use the product shot at public/prototypes/assets/loafly-jar.png. Sample data only. No real names, emails or customer details. Don't touch app/.
+4. Build that voice's launch page, exactly as that voice asked, using the Loafly brand and copy from the launch kit. Do not use DESIGN.md. Save it as public/prototypes/marketing.html, legal.html, or founder.html, replacing the placeholder: one file, plain HTML, CSS and a little JavaScript if needed. Write the whole file fresh, so the loafly-placeholder marker is gone. Then delete the other two voice placeholders from public/prototypes/, so only my page is left. Use the product shot at public/prototypes/assets/loafly-jar.png. Sample data only. No real names, emails or customer details. Don't touch app/.
 
-5. Run npm run dev if it isn't running and tell me to open the page at http://localhost:3000/prototypes/marketing.html, legal.html, or founder.html, matching the voice I picked. If the server won't start, tell me to open the file straight from the public/prototypes folder in my browser instead.
+5. Run npm run dev if it isn't running and tell me to open http://localhost:3000/prototypes/compare.html. It shows one tab: my page. If the server won't start, tell me to open my page straight from the public/prototypes folder in my browser instead.
 
 6. Save on a new branch, open a pull request titled "Session 1: one voice, one page", and tell me in two short lines how to accept it.
 
