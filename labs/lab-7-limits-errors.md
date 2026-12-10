@@ -7,7 +7,7 @@ Before Session 4, on your own · Module 4, Ship to production, then show it · 2
 ## For the coding agent: how to run this lab
 
 - The learner started this by saying "Let's start Lab 7" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
-- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- Before your first reply, read every file the steps tell you to read. Don't answer with the "Before you start" list or a recap. Check that list yourself and mention only an item that is missing. Your first reply is two short lines (what this lab produces, about how long it takes) plus the first step already started.
 - The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
 - One question at a time. Wait for each answer. Plain words, short messages.
 - If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 7" next time.
@@ -31,7 +31,7 @@ The launch gate comes first. Run npm run dev, then npm run answers -- http://loc
 
 3. Run npm run dev and walk me through every error state on my laptop, one at a time, and show me what the screen says: empty input, an input longer than settings.maxInputChars, going over the rate limit (set answersPerWindow to 2 for the test, then back), and the spend cap (set answersPerDay to 1 for the test, then back). For each, ask me: does the message say what happened and what to do next, in words my users use? Reword any that don't, in app/api/answer/route.js or app/AnswerBox.jsx, without changing how the limits work.
 
-4. Run npm run lint, npm test, npm run build and npm run doctor. If doctor says the database is missing and saveHistory is off, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect to this project) so the limits count across server copies.
+4. Run npm run lint, npm test, npm run build and npm run doctor. If doctor says the database is missing and saveHistory is off, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
 
 5. Under "What it costs" in spec/bet.md, add one line: my daily cap in answers and tokens, and that the AI model is on the free tier list.
 

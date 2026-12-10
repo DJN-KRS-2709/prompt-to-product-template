@@ -7,7 +7,7 @@ Before Session 4, on your own · Module 4, Ship to production, then show it · 2
 ## For the coding agent: how to run this lab
 
 - The learner started this by saying "Let's start Lab 8" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
-- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- Before your first reply, read every file the steps tell you to read. Don't answer with the "Before you start" list or a recap. Check that list yourself and mention only an item that is missing. Your first reply is two short lines (what this lab produces, about how long it takes) plus the first step already started.
 - The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
 - One question at a time. Wait for each answer. Plain words, short messages.
 - If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 8" next time.

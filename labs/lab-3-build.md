@@ -7,7 +7,7 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 ## For the coding agent: how to run this lab
 
 - The learner started this by saying "Let's start Lab 3" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
-- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- Before your first reply, read every file the steps tell you to read. Don't answer with the "Before you start" list or a recap. Check that list yourself and mention only an item that is missing. Your first reply is two short lines (what this lab produces, about how long it takes) plus the first step already started.
 - The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
 - One question at a time. Wait for each answer. Plain words, short messages.
 - If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 3" next time.
@@ -24,11 +24,11 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 
 You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/loafly-brief.md, public/prototypes/hypothesis.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js, demo/loafly-launch/brand.md and DESIGN.md first. My hypothesis page from Session 1 becomes the real screen now.
 
-0. Show me the "## About my product" section you drafted in AGENTS.md in Session 1 and ask what to change. Fix it before anything else.
+0. Your first reply. Don't recap this lab and don't read me a checklist. Read the files above and spec/examples/ first. Then answer once, in this shape: one line on what my hypothesis page promises (its headline, its one signup button, what its checker does); one line each on my hypothesis, my skill and my "## About my product" section in AGENTS.md; then a plan of at most six bullets for turning the page into the real screen, including which examples you will use and which screen words you will change. End with "Go?" and nothing else. That is the only stop before the build. If I answer with a change instead of "Go", make it, show the plan again and ask "Go?" again. After "Go", do steps 1 to 6 without asking me anything else.
 
-1. Ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
+1. Look in spec/examples/. The starter's three meeting examples are launch-check, pricing-chat and weekly-sync. If it holds my own examples besides those, each with a .sample-answer.md, use them and tell me how many there are. Otherwise ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
 
-2. For each example, write the answer my product should give, following skills/skill.md exactly, and save it next to it as spec/examples/<short-name>.sample-answer.md. These sample answers are what the screen shows until real AI is switched on in Lab 4. Show me one and ask if it looks right.
+2. Make sure every one of my examples has a sample answer. If one is missing, write the answer my product should give, following skills/skill.md exactly, and save it next to it as spec/examples/<short-name>.sample-answer.md. These sample answers are what the screen shows until real AI is switched on in Lab 4. If you wrote any, show me one and ask if it looks right.
 
 3. Change the screen words in app/config.js to match my hypothesis page and my brief: productName, oneLiner, inputLabel, placeholder, buttonLabel. Reuse the promise and the words from my hypothesis page where they fit. Keep useRealAI: false. Do not touch features or limits.
 
@@ -36,7 +36,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
 
 5. Run npm run lint, npm test and npm run build. Fix anything that fails.
 
-6. Let me try it before anyone else sees it. Run npm install if node_modules is missing, then npm run dev, and leave it running. Tell me to open http://localhost:3000 in my browser and click one of my examples like a user would. Tell me in one line that this runs only on my computer and nobody else can see it.
+6. Let me try it before anyone else sees it. Run npm install if node_modules is missing, then npm run dev yourself, and leave it running. Check that http://localhost:3000 answers. Then tell me to open it in my browser, click one of my examples and press the button, like a user would. Tell me in one line that this runs only on my computer and nobody else can see it. Then ask the question in step 7 in the same message.
 
 7. Change it until it feels right. Ask me: "What is the one thing on the screen that feels least like you would design it?" Make that one change starting from the Loafly brand in demo/loafly-launch/, and carry it into DESIGN.md and the screen so the real screen still feels like Loafly. Tell me to refresh localhost:3000 and look again. If I want my own colors, change them in DESIGN.md and app/globals.css together. Then ask once more. Stop when I say it feels right, or after three changes. If I ask for something that adds a second screen, a login or anything my brief says I'm not building, remind me and suggest a visible, disabled button labeled "not built" instead.
 

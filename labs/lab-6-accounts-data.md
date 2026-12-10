@@ -7,7 +7,7 @@ Session 3 · Module 3, Make it trustworthy · 30 min. 15 min on your laptop's st
 ## For the coding agent: how to run this lab
 
 - The learner started this by saying "Let's start Lab 6" (or something close). Read this whole file, then `AGENTS.md`, before you reply.
-- Open with two short lines: what this lab produces and about how long it takes. Then check the "Before you start" list with them and begin with the first step.
+- Before your first reply, read every file the steps tell you to read. Don't answer with the "Before you start" list or a recap. Check that list yourself and mention only an item that is missing. Your first reply is two short lines (what this lab produces, about how long it takes) plus the first step already started.
 - The steps below are written in the learner's voice: "I", "me" and "my" mean the learner, "you" means you. Follow them in order.
 - One question at a time. Wait for each answer. Plain words, short messages.
 - If they stop halfway, tell them in one line which step to pick up from, so they can say "Let's continue Lab 6" next time.
@@ -31,7 +31,7 @@ Keep being my builder. Follow AGENTS.md. Read spec/brief.md, the features and li
 
 4. Sign-in on the live link. Ask which provider fits my users: GitHub (quickest) or Google (most people have it). Walk me through creating the OAuth app, one step at a time, waiting for me after each. The callback URL is <my link>/api/auth/callback. Then tell me which names to add on Vercel (Project, Settings, Environment Variables, Production): AUTH_PROVIDER, the client ID and secret names from .env.example, AUTH_SECRET (tell me how to make one: openssl rand -hex 32 in a terminal, or any password manager's 64-character generator) and OWNER_EMAILS (my own sign-in email). I paste the values there myself. Never ask me for them.
 
-5. The database (only if saveHistory is on): walk me through Vercel, my project, Storage, Upstash for Redis, free plan, Connect to this project. Vercel sets KV_REST_API_URL and KV_REST_API_TOKEN itself.
+5. The database (only if saveHistory is on): walk me through Vercel, my project, Storage, Upstash for Redis, free plan, Connect Project. Vercel sets KV_REST_API_URL and KV_REST_API_TOKEN itself.
 
 6. Open a pull request titled "Session 3: accounts and saved data". After I merge it, ask me to open my link in a private window, sign in, ask once, reload, and check the answer is still under "Your last answers". If sign-in fails, use the message on the screen and the Vercel logs to find the one missing setting.
 
