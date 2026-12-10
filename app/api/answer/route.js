@@ -80,7 +80,7 @@ export async function POST(request) {
       mode: 'sample',
       answer: await sampleAnswer(input),
       notice: !settings.useRealAI
-        ? 'Sample answer. Real AI is off (useRealAI: false in app/config.js).'
+        ? 'This is a sample answer you wrote earlier. Real AI comes on in Lab 4.'
         : 'Sample answer. Real AI needs an AI Gateway key: on Vercel it works on its own, on your laptop copy .env.example to .env.local and add AI_GATEWAY_API_KEY.',
     };
   } else {
