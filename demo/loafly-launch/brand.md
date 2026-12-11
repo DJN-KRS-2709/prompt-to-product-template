@@ -39,7 +39,7 @@ Load these from Google Fonts. If they fail to load, fall back to Georgia for tit
 Warm, neighborly, like a note from a baker who is excited about their jar. Short sentences. "You" and "your starter." No jargon, no lab language, no "users."
 
 - **Marketing's page** can go big: event energy, countdown, confetti, big claims.
-- **Legal's page** is the same brand, quieter: only claims the fact sheet can support, each one marked checked.
+- **Legal's page** is the same brand, quieter: only claims the fact sheet can support, each one marked checked, plus the food-safety line about mold.
 - **The founder's page** is the same brand, stripped back: the promise and a signup field first, very little else.
 - **Your hypothesis page** stays in this brand, so it reads as the same launch.
 

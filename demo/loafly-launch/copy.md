@@ -23,20 +23,21 @@ The fact sheet itself lives in `spec/loafly-brief.md`. Do not invent numbers, pr
 ## Legal (checked)
 
 **Hero:** Loafly texts you when your starter is hungry
-**Subhead:** Every line on this page has been checked against what the jar actually does.
+**Subhead:** Every line on this page has been checked against what the jar actually does. Food safety comes first.
 **Claims (checked, from the fact sheet):**
 - A sensor in the lid notices when the starter has risen and fallen. Checked.
 - It sends a text when it's time to feed the starter. Checked.
 - It works with one jar at a time. Checked.
-**Do not say:** "the world's smartest starter," "never lose a loaf again," "better bread," or "guaranteed." Those are not in the fact sheet.
+**Food safety line:** Pink, orange or fuzzy spots mean mold. Toss the starter. Loafly never tells you to keep it.
+**Do not say:** "the world's smartest starter," "never lose a loaf again," "better bread," or "guaranteed." Those are not in the fact sheet. Never suggest keeping a moldy starter.
 **CTA:** Get a text when we launch
 **Confetti:** None on load. Keep the page calm.
 **Countdown:** Optional and quiet, never over the promise.
 
-## Founder (signups)
+## Founder (waitlist signups)
 
-**Hero:** Get on the list for launch day
+**Hero:** Get on the jar waitlist
 **Subhead:** Loafly texts you when your starter is hungry. Leave your email. That's the whole page.
-**CTA:** Sign up for launch, placed on the first screen, right under the promise, not below a fold of claims.
+**CTA:** Join the waitlist, placed on the first screen, right under the promise, not below a fold of claims.
 **Confetti:** Only after a successful signup.
 **Countdown:** Small, or skip it. Do not let a show bury the form.
