@@ -2,7 +2,7 @@
 
 Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it and open it on your own machine, 12 min to change it until it feels right, 8 min to put it live. Same chat for Lab 3 and Lab 4.
 
-**What the learner leaves with:** app/config.js with your screen words, three to five real examples in spec/examples/ with a sample answer for each, your one screen tried and changed until it feels right, then live at a public vercel.app link.
+**What the learner leaves with:** Your one screen built the way your hypothesis page shows it, not just new words in app/config.js, three to five real examples in spec/examples/ with a sample answer for each, your one screen tried and changed until it feels right, then live at a public vercel.app link.
 
 ## For the coding agent: how to run this lab
 
@@ -24,25 +24,31 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 
 You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/loafly-brief.md, public/prototypes/hypothesis.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js, demo/loafly-launch/brand.md and DESIGN.md first. My hypothesis page from Session 1 becomes the real screen now.
 
-0. Your first reply. Don't recap this lab and don't read me a checklist. Read the files above and spec/examples/ first. Then answer once, in this shape: one line on what my hypothesis page promises (its headline, its one signup button, what its checker does); one line each on my hypothesis, my skill and my "## About my product" section in AGENTS.md; then a plan of at most six bullets for turning the page into the real screen, including which examples you will use and which screen words you will change. End with "Go?" and nothing else. That is the only stop before the build. If I answer with a change instead of "Go", make it, show the plan again and ask "Go?" again. After "Go", do steps 1 to 6 without asking me anything else.
+0. Your first reply. Don't recap this lab and don't read me a checklist. Read the files above and spec/examples/ first. Then answer once, in this shape: one line on what my hypothesis page promises (its headline, how a person gives their input, what the answer looks like, its one signup); one line each on my hypothesis, my skill and my "## About my product" section in AGENTS.md; then a plan of at most six bullets for turning the page into the real screen, including which pieces of the page you will build for real, which examples you will use and which screen words you will change. End with "Go?" and nothing else. That is the only stop before the build. If I answer with a change instead of "Go", make it, show the plan again and ask "Go?" again. After "Go", do steps 1 to 6 without asking me anything else.
 
 1. Look in spec/examples/. The starter's three meeting examples are launch-check, pricing-chat and weekly-sync. If it holds my own examples besides those, each with a .sample-answer.md, use them and tell me how many there are. Otherwise ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
 
 2. Make sure every one of my examples has a sample answer. If one is missing, write the answer my product should give, following skills/skill.md exactly, and save it next to it as spec/examples/<short-name>.sample-answer.md. These sample answers are what the screen shows until real AI is switched on in Lab 4. If you wrote any, show me one and ask if it looks right.
 
-3. Change the screen words in app/config.js to match my hypothesis page and my brief: productName, oneLiner, inputLabel, placeholder, buttonLabel. Reuse the promise and the words from my hypothesis page where they fit. Keep useRealAI: false. Do not touch features or limits.
+3. Build the screen my hypothesis page shows, not just new words. Change the screen words in app/config.js to match my hypothesis page and my brief: productName, oneLiner, inputLabel, placeholder, buttonLabel. Then rebuild app/AnswerBox.jsx so the screen asks and answers the way my page does:
+   - If the page asks with pick buttons, build those buttons with the same words, and turn the picks (plus any optional note) into the one input the screen sends to /api/answer. Drop the starter's example chips and big blank text box when my page doesn't have them.
+   - If the page shows the answer as a card (a badge, a next step, a preview), split the answer into that card, and show the plain text when an answer doesn't fit it.
+   - If my brief or AGENTS.md names a hard line, like a safety rule, enforce it in code too, so the screen can't show the wrong answer.
+   - Put the page's one signup right under the answer. It's a sample: it stays in the browser and says so.
+   - Put the rules in lib/ with a test in tests/. If a set of picks has no written sample answer, write the rule that builds one from skills/skill.md, so every pick shows an answer.
+   Keep one call to /api/answer, the sample notice under the answer, useRealAI: false, and sign-in, history, feedback and the error states working. Do not touch features or limits.
 
 4. Delete the starter's three meeting examples (launch-check, pricing-chat, weekly-sync and their sample answers) from spec/examples/ once mine are in.
 
 5. Run npm run lint, npm test and npm run build. Fix anything that fails.
 
-6. Let me try it before anyone else sees it. Run npm install if node_modules is missing, then npm run dev yourself, and leave it running. Check that http://localhost:3000 answers. Then tell me to open it in my browser, click one of my examples and press the button, like a user would. Tell me in one line that this runs only on my computer and nobody else can see it. Then ask the question in step 7 in the same message.
+6. Let me try it before anyone else sees it. Run npm install if node_modules is missing, then npm run dev yourself, and leave it running. Check that http://localhost:3000 answers. Then tell me to open it in my browser and use it like a user would: give it one real case and press the button. Tell me in one line that this runs only on my computer and nobody else can see it. Then ask the question in step 7 in the same message.
 
 7. Change it until it feels right. Ask me: "What is the one thing on the screen that feels least like you would design it?" Make that one change starting from the Loafly brand in demo/loafly-launch/, and carry it into DESIGN.md and the screen so the real screen still feels like Loafly. Tell me to refresh localhost:3000 and look again. If I want my own colors, change them in DESIGN.md and app/globals.css together. Then ask once more. Stop when I say it feels right, or after three changes. If I say anything like "nothing else", "this is good", "it feels right" or "let's put it live", don't ask again: go straight to step 8 and then step 9. If I ask for something that adds a second screen, a login or anything my brief says I'm not building, remind me and suggest a visible, disabled button labeled "not built" instead.
 
 8. Only when I say it feels right: run npm run lint, npm test and npm run build again. Stop npm run dev. Save on a new branch, open a pull request titled "Session 2: my one screen", and tell me how to accept it.
 
-9. Put it live for others to see. After I merge, walk me through it one step at a time, waiting for me after each: on vercel.com click Add New, Project, Import next to first-build, then Deploy. No settings to change. Then ask me to paste the link (it ends in .vercel.app) and to open it on my phone and click one example. From now on, every merge goes live within a minute or two.
+9. Put it live for others to see. After I merge, walk me through it one step at a time, waiting for me after each: on vercel.com click Add New, Project, Import next to first-build, then Deploy. No settings to change. Then ask me to paste the link (it ends in .vercel.app) and to open it on my phone and try one case. From now on, every merge goes live within a minute or two.
 
 Write the link under "My links" in log/course-log.md. It goes in with the Lab 4 pull request. Short messages.
 
