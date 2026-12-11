@@ -17,7 +17,7 @@ The values live in `app/globals.css`. This file says what each one is for. Chang
 | `--brand` | `#2b59ff` | The one accent: the main button, the AI badge, a chosen chip, the focus ring |
 | `--brand-ink` | `#1b3fcc` | The main button on hover |
 | `--brand-bg` | `#ecf0ff` | A chip on hover |
-| `--danger` | `#b42318` | Errors and warnings only |
+| `--danger` | `#b42318` | Errors and warnings only, never an answer or a verdict |
 | `--sans` | Inter | All text |
 | `--display` | Anton | The big title only, in capitals |
 | `--radius-card` | `24px` | Cards |

@@ -35,7 +35,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
    - If the page shows the answer as a card (a badge, a next step, a preview), split the answer into that card, and show the plain text when an answer doesn't fit it.
    - If my brief or AGENTS.md names a hard line, like a safety rule, enforce it in code too, so the screen can't show the wrong answer.
    - Put the page's one signup right under the answer. It's a sample: it stays in the browser and says so.
-   - Build exactly what the page shows on this first pass, nothing extra. In the Loafly screen, the "Toss it · Food safety" verdict is only a small red badge on the same neutral card as the other verdicts. Don't color or tint the whole card red yet.
+   - Build exactly what the page shows on this first pass, nothing extra. In the Loafly screen, "Toss it · Food safety" uses the same neutral cream card and warm wheat badge as "Rescue" on this first pass. No red anywhere yet: no red badge, no pink or red tint, no red border, even if another file suggests one.
    - Put the rules in lib/ with a test in tests/. If a set of picks has no written sample answer, write the rule that builds one from skills/skill.md, so every pick shows an answer.
    Keep one call to /api/answer, the sample notice under the answer, useRealAI: false, and sign-in, history, feedback and the error states working. Do not touch features or limits.
 
