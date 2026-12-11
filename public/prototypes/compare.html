@@ -57,7 +57,7 @@ nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
   var VOICES = ["marketing", "legal", "founder"];
 
   // Which files to look at. Lab 1 writes your voice into my-voice.js and deletes the other two
-  // voice pages, so those are never requested. With no voice set (a fresh copy, or the live demo),
+  // voice pages, so those are never requested. With no voice set (a fresh copy, or all three voices written),
   // every page is checked.
   function tabsToCheck(tabs, voice) {
     if (VOICES.indexOf(voice) === -1) return tabs;

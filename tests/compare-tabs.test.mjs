@@ -71,7 +71,7 @@ test("after Lab 2: a real hypothesis page adds the second tab", async () => {
   assert.deepEqual((await tabsFor(dir)).tabs, ["founder", "hypothesis"]);
 });
 
-test("the live demo: three real voice pages show three tabs", async () => {
+test("all three voices written: three real voice pages show three tabs", async () => {
   const dir = folder({ real: ["marketing.html", "legal.html", "founder.html"] });
   assert.deepEqual((await tabsFor(dir)).tabs, ["marketing", "legal", "founder"]);
 });

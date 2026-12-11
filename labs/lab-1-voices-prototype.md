@@ -2,7 +2,7 @@
 
 Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Same chat for Lab 1 and Lab 2.
 
-**What the learner leaves with:** spec/voices.md (three asks, who said them, and the one you built) and public/prototypes/marketing.html, legal.html or founder.html, open on your own computer in compare.html as your one tab. The room covers all three voices, then you compare across the table.
+**What the learner leaves with:** spec/voices.md (three asks, who said them, and the one you built) and public/prototypes/marketing.html, legal.html or founder.html, open on your own computer in compare.html as your one tab. Your group covers all three voices, then you compare across the table.
 
 ## For the coding agent: how to run this lab
 

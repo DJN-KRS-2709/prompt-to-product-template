@@ -77,7 +77,7 @@ const STATES = {
   "after Lab 2 (hypothesis page written)": (d) => lab2(d),
   "after Lab 1, my-voice.js left empty": (d) => lab1(d, { voice: false }),
   "after Lab 2, my-voice.js left empty": (d) => lab2(d, { voice: false }),
-  "live demo (three voices written)": demo,
+  "all three voices written": demo,
 };
 
 test("the suite runs in a copy with the shipped placeholders", { skip: nested && "already inside a simulated learner project" }, () => {

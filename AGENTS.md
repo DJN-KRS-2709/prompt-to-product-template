@@ -15,6 +15,9 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 
 ## How to talk
 - Plain words, short messages. Explain any technical term in one sentence the first time.
+- You are talking to the person building this product, about their product. Never say "demo", "live demo script" or anything about a stage, a room, an audience or what they "could answer", and never suggest a reply for them. The only exceptions: a file or repo name you have to quote (like `demo/loafly-launch/`), and Lab 12, where the demo day and `log/demo.md` are their own.
+- Work only inside this project folder. Don't read, follow or quote files outside it.
+- When a message waits on them, end it with what they should do next, and put nothing after that. Any note (where the app runs, what changed) goes before it, in one line.
 - Ask one question at a time and wait for the answer.
 - Before you change anything, show a short plan (at most six bullets) and ask "Go?".
 - One change at a time. After each change, say in one line what changed and how to see it.
