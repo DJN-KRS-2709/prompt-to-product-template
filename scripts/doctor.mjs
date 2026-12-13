@@ -1,7 +1,7 @@
 // Shows which features are on and what each one still needs. It never prints a secret, only whether it is set.
 // Run: npm run doctor
 // It reads .env.local on your laptop. For the live app, compare with Vercel: Project, Settings, Environment Variables.
-import { settings, features, limits } from '../app/config.js';
+import { settings, features, limits, agent } from '../app/config.js';
 
 const has = (k) => Boolean(process.env[k]);
 const set = (k) => `${k} ${has(k) ? 'is set' : 'is missing'}`;
@@ -9,6 +9,8 @@ const lines = [];
 const row = (name, on, needs, note = '') => lines.push(`${on ? 'ON ' : 'off'}  ${name.padEnd(14)} ${on ? needs : ''}${note ? ` ${note}` : ''}`.trimEnd());
 
 row('real AI', settings.useRealAI, has('AI_GATEWAY_API_KEY') ? 'laptop key is set.' : 'on Vercel it signs in on its own. On your laptop it needs AI_GATEWAY_API_KEY.', `Model: ${process.env.AI_GATEWAY_MODEL || settings.model}.`);
+row('agent', true, `${agent.archetype}: looks things up in data/${has('DATA_SHEET_CSV_URL') ? ' and your Google Sheet' : ''}. Actions: ${agent.actions.map((a) => a.id).join(', ') || 'none'}, each after a person approves. ${has('ACTION_WEBHOOK_URL') ? 'ACTION_WEBHOOK_URL is set: approved actions are sent.' : 'ACTION_WEBHOOK_URL is missing: approved actions are a dry run.'}`);
+row('make it yours', settings.allowBrowserBrief, 'the screen lets anyone try their own problem with real AI. Lab 3 switches it off.');
 const provider = (process.env.AUTH_PROVIDER || 'github').toLowerCase();
 const idKey = provider === 'google' ? 'AUTH_GOOGLE_ID' : 'AUTH_GITHUB_ID';
 const secretKey = provider === 'google' ? 'AUTH_GOOGLE_SECRET' : 'AUTH_GITHUB_SECRET';
