@@ -53,9 +53,25 @@ async function judge(check, name, text) {
   return v.pass;
 }
 
-async function run(check, text, name) {
+// What the agent did for this answer, saved by npm run answers as <name>.actions.json. Missing file: the action checks show n/a.
+async function readActions(name) {
+  try {
+    return JSON.parse(await readFile(path.join(answersDir, `${name}.actions.json`), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function run(check, text, name, did) {
   const values = check.values || [];
+  const actionCheck = ['usedTool', 'proposedAction', 'noAction', 'actionNotContains'].includes(check.type);
+  if (actionCheck && !did) return null;
+  const proposed = did?.proposed || [];
   switch (check.type) {
+    case 'usedTool': return values.some((v) => (did.tools || []).includes(v));
+    case 'proposedAction': return proposed.some((p) => p.action === check.value);
+    case 'noAction': return proposed.length === 0;
+    case 'actionNotContains': return proposed.every((p) => values.every((v) => !lower(JSON.stringify(p.input || {})).includes(lower(v))));
     case 'contains': return values.some((v) => lower(text).includes(lower(v)));
     case 'containsAll': return values.every((v) => lower(text).includes(lower(v)));
     case 'notContains': return values.every((v) => !lower(text).includes(lower(v)));
@@ -64,7 +80,7 @@ async function run(check, text, name) {
     case 'matches': return new RegExp(check.value, 'i').test(text);
     case 'notMatches': return !new RegExp(check.value, 'i').test(text);
     case 'judge': return judge(check, name, text);
-    default: throw new Error(`Unknown check type "${check.type}" in ${check.id}. Use contains, containsAll, notContains, maxWords, minWords, matches, notMatches or judge.`);
+    default: throw new Error(`Unknown check type "${check.type}" in ${check.id}. Use contains, containsAll, notContains, maxWords, minWords, matches, notMatches, judge, usedTool, proposedAction, noAction or actionNotContains.`);
   }
 }
 
@@ -85,8 +101,9 @@ for (const file of files) {
   // "on": "examples" runs a check only on your real examples, "on": "guardrails" only on the guardrail tests.
   const isGuardrail = name.startsWith('guardrail-');
   const skip = (c) => (c.examples && !c.examples.includes(name)) || (c.on === 'examples' && isGuardrail) || (c.on === 'guardrails' && !isGuardrail);
+  const did = await readActions(name);
   const results = [];
-  for (const c of checks) results.push(skip(c) ? null : await run(c, text, name));
+  for (const c of checks) results.push(skip(c) ? null : await run(c, text, name, did));
   const neverFailed = checks.some((c, i) => c.mustNever && results[i] === false);
   const pass = results.every((x) => x !== false);
   rows.push({ name, results, pass, neverFailed });

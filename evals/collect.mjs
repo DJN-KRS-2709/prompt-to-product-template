@@ -1,5 +1,7 @@
 // Sends every example in spec/examples/ and every guardrail test in evals/guardrails/ to your app,
 // and saves each answer in evals/answers/ (guardrail answers are named guardrail-<name>.md).
+// Next to each answer it saves what the agent did: <name>.actions.json (the tools it used, the action it proposed).
+// Nothing is approved here, so no action ever runs during an eval.
 // Run: npm run answers -- https://your-app.vercel.app
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
 // If sign-in or the rate limit is on, the live link needs OWNER_TOKEN: the same value on Vercel and in .env.local.
@@ -47,6 +49,8 @@ for (const { dir, file: name, out: file } of files) {
       continue;
     }
     await writeFile(path.join(answersDir, file), data.answer.trim() + '\n');
+    const did = { tools: (data.steps || []).map((s) => s.tool), proposed: (data.pending || []).map((p) => ({ action: p.action, input: p.input })) };
+    await writeFile(path.join(answersDir, file.replace(/\.md$/, '.actions.json')), JSON.stringify(did, null, 2) + '\n');
     if (data.usage) runs[file.replace(/\.md$/, '')] = { mode: data.mode, ...data.usage };
     console.log(`${file}: saved (${data.mode === 'ai' ? 'AI answer' : 'sample answer'})`);
   } catch (err) {
