@@ -1,6 +1,6 @@
 // Everything about your product that you are likely to change lives here.
-// Lab 3: your AI coding tool rewrites the screen words to match your brief.
-// Lab 4: you switch on real AI. Labs 6 to 9: you switch on the production features, one at a time.
+// Lab 0: you try your own problem live, from "Make it yours" on the screen. Lab 3: your coding agent writes the screen
+// words and the skill into the files. Lab 4: your data, your one action and its approval. Labs 6 to 9: production features.
 export const settings = {
   productName: 'Meeting Recap',
   oneLiner: 'Paste raw meeting notes. Get the decisions, the owners and the open questions.',
@@ -8,9 +8,13 @@ export const settings = {
   placeholder: 'Paste your meeting notes here. Remove names of customers first.',
   buttonLabel: 'Write the recap',
 
-  // false: the screen shows the sample answers in spec/examples (Lab 3).
-  // true: the screen asks a real AI model, using skills/skill.md as its instructions (Lab 4).
-  useRealAI: false,
+  // true: real AI whenever the app can reach the Vercel AI Gateway. On Vercel that is always: it signs in on its own,
+  // no key needed. On a laptop without AI_GATEWAY_API_KEY in .env.local, the screen falls back to the sample answers.
+  // false: sample answers only (the ones in spec/examples), for example to rehearse without spending anything.
+  useRealAI: true,
+  // true: "Make it yours" on the screen lets you type your own problem and try it with real AI before your files
+  // say it (Lab 0). It stays in your browser and in the share link. Lab 3 sets this to false once your files hold it.
+  allowBrowserBrief: true,
 
   // The AI model, through the Vercel AI Gateway. Checked Dec 13, 2026: on the free tier list and on no deprecation list.
   // Free tier list: https://vercel.com/ai-gateway/models?freeTier=true . Every model id: https://ai-gateway.vercel.sh/v1/models
@@ -24,6 +28,35 @@ export const settings = {
   maxInputChars: 4000,
   // The longest answer the AI may write, in tokens (a token is about three quarters of a word).
   maxOutputTokens: 1000,
+};
+
+// What kind of AI product this is, what data it reads and the one action it may take (Lab 0 and Lab 4).
+export const agent = {
+  // 'act': an agent that acts. It looks things up in your data, writes the answer, then proposes one action you approve.
+  // 'copilot': a copilot on your data. It answers from your data and names the record each fact came from.
+  // 'see': photo or voice in. People add a photo or speak instead of typing. Uses visionModel for photos.
+  archetype: 'act',
+  // The data connector: every file in data/ (CSV, Markdown, JSON, text). Set DATA_SHEET_CSV_URL on Vercel to add a
+  // Google Sheet published as CSV. See data/README.md.
+  // The one action the agent may take. It never runs on its own: the screen shows it and a person clicks Approve.
+  // Without ACTION_WEBHOOK_URL it is a dry run, logged in /insights. With it, the approved action is posted there as
+  // JSON (a Zapier, Make or Slack webhook that sends the email or creates the task).
+  actions: [
+    {
+      id: 'send_follow_up',
+      label: 'Send the follow-up',
+      description: 'Send the recap to the owners of the action items.',
+      fields: {
+        to: 'Who gets it: full names from data/team.csv, separated by commas',
+        subject: 'A one-line subject',
+        body: 'The message, under 150 words',
+      },
+    },
+  ],
+  // At most this many steps (a step is one model call, with the tools it used) per answer.
+  maxSteps: 5,
+  // The model for photos, when archetype is 'see'. It has to read images. Checked Dec 13, 2026 on ai-gateway.vercel.sh/v1/models.
+  visionModel: 'google/gemini-2.5-flash-lite',
 };
 
 // Production features. Every one is off until you switch it on in a lab.

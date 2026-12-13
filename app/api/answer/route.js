@@ -1,8 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
-import { generateText } from 'ai';
-import { settings, features, limits } from '../../config';
+import { settings, features, limits, agent } from '../../config';
 import { loadExamples } from '../../examples';
 import { userFromRequest } from '../../../lib/session.js';
 import { whoIsAsking, checkRateLimit, checkSpendCap, recordSpend } from '../../../lib/limits.js';
@@ -10,20 +9,21 @@ import { track } from '../../../lib/analytics.js';
 import { store } from '../../../lib/store.js';
 import { tokenAllowed } from '../../../lib/insights.js';
 import { costUsd, makeTrace, saveTrace } from '../../../lib/traces.js';
+import { loadRecords } from '../../../lib/agent/data.js';
+import { canReachAI } from '../../../lib/agent/gateway.js';
+import { instructionsFor, runAgent, sampleRun } from '../../../lib/agent/run.js';
 
 export const runtime = 'nodejs';
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 // On Vercel the AI SDK signs in to the AI Gateway on its own. On a laptop it needs AI_GATEWAY_API_KEY.
-function canReachAI() {
-  return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);
-}
 
-async function sampleAnswer(input) {
-  const examples = await loadExamples();
-  const match = examples.find((e) => e.input === input && e.sample);
-  if (match) return match.sample;
-  return 'Sample answer. There is no sample written for this input yet. Try one of the examples, or switch on real AI in app/config.js.';
+const NO_SAMPLE = 'Sample answer. There is no sample written for this input yet. Try one of the examples, or add AI_GATEWAY_API_KEY to .env.local for real AI.';
+
+// A photo from the screen: a small JPEG, PNG or WebP as a data URL, at most about 1.5 MB.
+function cleanImage(image) {
+  if (typeof image !== 'string' || image.length > 2_000_000) return null;
+  return /^data:image\/(jpeg|png|webp);base64,/.test(image) ? image : null;
 }
 
 function friendlyError(err) {
@@ -44,11 +44,14 @@ const fail = (status, code, error, extra = {}) => Response.json({ mode: 'error',
 
 export async function POST(request) {
   let input = '';
+  let body = {};
   try {
-    ({ input = '' } = await request.json());
+    body = await request.json();
+    input = body.input || '';
   } catch {}
   input = String(input).trim();
-  if (!input) return fail(400, 'empty', 'Paste something first.');
+  const image = agent.archetype === 'see' ? cleanImage(body.image) : null;
+  if (!input && !image) return fail(400, 'empty', 'Type, speak or add a photo first.');
 
   const user = features.accounts ? userFromRequest(request) : null;
   // `npm run answers` sends your OWNER_TOKEN, so your eval runs get past sign-in and the rate limit. The spend cap still counts them.
@@ -79,12 +82,17 @@ export async function POST(request) {
   const started = Date.now();
   let usage = null;
   let result;
+  const records = await loadRecords();
   if (!settings.useRealAI || !canReachAI()) {
+    const examples = await loadExamples();
+    const example = examples.find((e) => e.input === input);
+    const out = sampleRun({ input, example, records, actions: agent.actions });
     result = {
       mode: 'sample',
-      answer: await sampleAnswer(input),
+      ...out,
+      answer: out.answer || NO_SAMPLE,
       notice: !settings.useRealAI
-        ? 'This is a sample answer you wrote earlier. Real AI comes on in Lab 4.'
+        ? 'This is a sample answer you wrote earlier. Real AI is switched off in app/config.js.'
         : 'Sample answer. Real AI needs an AI Gateway key: on Vercel it works on its own, on your laptop copy .env.example to .env.local and add AI_GATEWAY_API_KEY.',
     };
   } else {
@@ -103,17 +111,12 @@ export async function POST(request) {
     }
     try {
       const skill = await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8');
-      const model = process.env.AI_GATEWAY_MODEL || settings.model;
-      const reply = await generateText({
-        model,
-        instructions: skill,
-        prompt: input,
-        maxOutputTokens: settings.maxOutputTokens,
-      });
-      const text = reply.text;
-      usage = reply.usage;
-      if (features.spendCap) await recordSpend(usage?.totalTokens ?? (usage?.inputTokens || 0) + (usage?.outputTokens || 0));
-      result = { mode: 'ai', answer: text.trim(), model };
+      const model = image ? agent.visionModel : process.env.AI_GATEWAY_MODEL || settings.model;
+      const instructions = instructionsFor({ skill, brief: settings.allowBrowserBrief ? body.brief : null, archetype: agent.archetype, actions: agent.actions });
+      const out = await runAgent({ input, image, model, instructions, records, actions: agent.actions, maxSteps: agent.maxSteps, maxOutputTokens: settings.maxOutputTokens });
+      usage = out.usage;
+      if (features.spendCap) await recordSpend(usage.totalTokens);
+      result = { mode: 'ai', ...out, model };
     } catch (err) {
       console.error('AI call failed:', err?.message || err);
       if (features.analytics) await track('answer_failed');
@@ -131,13 +134,14 @@ export async function POST(request) {
       await saveTrace(makeTrace({
         id, mode: result.mode, model: result.model || settings.model, inputChars: input.length, trimmed,
         skillWords: skillText.split(/\s+/).filter(Boolean).length, ms, usage, price: settings.price,
-        answerWords: String(result.answer).split(/\s+/).filter(Boolean).length, guard: result.guard,
+        answerWords: String(result.answer).split(/\s+/).filter(Boolean).length, guard: result.guard, toolSteps: result.steps,
       }));
     } catch (err) {
       console.error('Could not save the trace:', err?.message || err);
     }
   }
   delete result.guard;
+  delete result.executed;
   if (features.analytics) await track('answer_shown');
   if (features.accounts && features.saveHistory && user) {
     try {
