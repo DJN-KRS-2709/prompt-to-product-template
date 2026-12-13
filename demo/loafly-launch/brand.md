@@ -5,7 +5,7 @@ Use this file for every Loafly launch page in `public/prototypes/`. Do not use `
 ## Product
 **Name:** Loafly
 **What it is:** A sourdough starter jar with a sensor in the lid that texts you when your starter is hungry.
-**Product shot:** `assets/loafly-jar.png` in this folder. Also copied to `public/prototypes/assets/loafly-jar.png` so the pages can load it. No other logos.
+**Product shot:** `assets/loafly-jar.png` in this folder. No other logos.
 
 ## Tagline options
 - Loafly texts you when your starter is hungry. (the promise we can keep)

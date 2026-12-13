@@ -15,8 +15,8 @@ import { spawnSync } from "node:child_process";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FIXTURES = join(ROOT, "tests", "fixtures", "prototypes");
-const SHIPPED = ["marketing.html", "legal.html", "founder.html", "hypothesis.html", "my-voice.js"];
-const nested = process.env.LOAFLY_LEARNER_STATE === "1";
+const SHIPPED = ["voice.html", "hypothesis.html"];
+const nested = process.env.P2P_LEARNER_STATE === "1";
 // Never copied: installed packages, build output, git, Vercel settings and secrets files (.env.example has none).
 const skip = (entry) => ["node_modules", ".next", ".git", ".vercel"].includes(entry) || (entry.startsWith(".env") && entry !== ".env.example");
 const page = (name) => `<!doctype html><html><head><meta charset="utf-8"><title>${name}</title></head><body><h1>${name}</h1></body></html>`;
@@ -38,18 +38,16 @@ function copyProject() {
 }
 
 const proto = (dir, f) => join(dir, "public", "prototypes", f);
-function lab1(dir, { voice = true } = {}) {
-  writeFileSync(proto(dir, "legal.html"), page("Legal"));
-  rmSync(proto(dir, "marketing.html"), { force: true });
-  rmSync(proto(dir, "founder.html"), { force: true });
-  if (voice) writeFileSync(proto(dir, "my-voice.js"), 'window.LOAFLY_VOICE = "legal";\n');
+function lab1(dir) {
+  writeFileSync(proto(dir, "voice.html"), page("The page my team lead asked for"));
 }
-function lab2(dir, opts) {
-  lab1(dir, opts);
+function lab2(dir) {
+  lab1(dir);
   writeFileSync(proto(dir, "hypothesis.html"), page("My hypothesis page"));
 }
-function demo(dir) {
-  for (const f of ["marketing.html", "legal.html", "founder.html"]) writeFileSync(proto(dir, f), page(f));
+function onlyHypothesis(dir) {
+  rmSync(proto(dir, "voice.html"), { force: true });
+  writeFileSync(proto(dir, "hypothesis.html"), page("My hypothesis page"));
 }
 
 // Runs the whole suite in one state. Returns the failing test names, or throws if the run reported nothing.
@@ -59,7 +57,7 @@ function failures(apply) {
     apply(dir);
     const files = readdirSync(join(dir, "tests")).filter((f) => f.endsWith(".test.mjs")).map((f) => join("tests", f));
     // A fresh test run, not a child of this one: drop the variable node --test sets for its children.
-    const env = { ...process.env, LOAFLY_LEARNER_STATE: "1" };
+    const env = { ...process.env, P2P_LEARNER_STATE: "1" };
     delete env.NODE_TEST_CONTEXT;
     const run = spawnSync(process.execPath, ["--test", "--test-reporter=tap", ...files], { cwd: dir, encoding: "utf8", env });
     if (!/^# tests [1-9]/m.test(run.stdout)) throw new Error(`the test run in the copy reported no results:\n${run.stderr.slice(0, 2000)}`);
@@ -73,11 +71,9 @@ let baseline;
 const fresh = () => (baseline ??= failures(() => {}));
 
 const STATES = {
-  "after Lab 1 (legal written, the other two voices deleted, my-voice.js set)": (d) => lab1(d),
-  "after Lab 2 (hypothesis page written)": (d) => lab2(d),
-  "after Lab 1, my-voice.js left empty": (d) => lab1(d, { voice: false }),
-  "after Lab 2, my-voice.js left empty": (d) => lab2(d, { voice: false }),
-  "all three voices written": demo,
+  "after Lab 1 (voice page written)": lab1,
+  "after Lab 2 (hypothesis page written)": lab2,
+  "voice page deleted, hypothesis page written": onlyHypothesis,
 };
 
 test("the suite runs in a copy with the shipped placeholders", { skip: nested && "already inside a simulated learner project" }, () => {
