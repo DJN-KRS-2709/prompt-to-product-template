@@ -16,7 +16,7 @@ Session 2 · Module 2, Build the core AI feature · 20 min. Same chat as Lab 3.
 ## Before you start (for the learner)
 
 1. Accept Lab 3 first (Merge) and check your link works with sample answers.
-2. If Vercel asked for a payment method on your team in the pre-work, it needs to be there now. The models on the free tier list stay free.
+2. If Vercel asked for a payment method on your team in the pre-work, it needs to be there now. The model in app/config.js is on the AI Gateway free tier list.
 
 ## The steps
 
@@ -24,7 +24,7 @@ Keep being my builder. Follow AGENTS.md. Now the screen answers with real AI.
 
 1. In one short paragraph, explain what changes: today the screen shows the sample answers in spec/examples/. After this change, app/api/answer/route.js sends what people type to an AI model through the Vercel AI Gateway, with skills/skill.md as the instructions. Explain an environment variable in one sentence (a setting the app reads on the server, kept out of the code, like a password). On my computer the app needs my own key in .env.local, which we set up in step 3. On Vercel it signs in on its own.
 
-2. Set useRealAI: true in app/config.js. Keep the model as it is: it is on the AI Gateway free tier list. Run npm run lint, npm test and npm run build.
+2. Set useRealAI: true in app/config.js. Keep the model as it is: it is current and on the AI Gateway free tier list. If it ever stops working, pick a current one from ai-gateway.vercel.sh/v1/models and update price in app/config.js with it. Run npm run lint, npm test and npm run build.
 
 3. On my computer, real AI needs my own AI Gateway key in .env.local. Walk me through it one step at a time, waiting for me after each:
    a. Copy .env.example to .env.local. Check that .gitignore covers .env.local, so it is never committed.
@@ -39,6 +39,19 @@ Keep being my builder. Follow AGENTS.md. Now the screen answers with real AI.
 6. Add two more bullets under "Session 2": what I built, and the one thing I want to change about the answers. Open a pull request titled "Session 2: first real answers" and tell me how to accept it.
 
 Short messages. Never print or ask for keys.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] useRealAI is true in app/config.js.
+- [ ] npm run doctor says the laptop key is set, and git does not track .env.local.
+- [ ] The live link shows "AI answer" for a real example.
+- [ ] evals/answers/ has a saved answer for every example.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Put one real answer next to its sample answer: better, worse, or different in a way you care about?
 
 ## When it's done
 

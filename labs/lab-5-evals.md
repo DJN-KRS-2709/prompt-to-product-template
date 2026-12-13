@@ -2,7 +2,7 @@
 
 Session 3 · Module 3, Make it trustworthy · 30 min. New chat for Session 3. Same chat for Lab 5 and Lab 6.
 
-**What the learner leaves with:** evals/rubric.md (your eval sheet), evals/checks.json (the checks a script can run), two or more guardrail tests in evals/guardrails/, a passing score set before you look, and evals/results.md with a before and after score around one fix in skills/skill.md.
+**What the learner leaves with:** evals/rubric.md (your eval sheet), evals/checks.json (script checks plus one AI-graded check), two or more guardrail tests in evals/guardrails/, a passing score set before you look, five AI grader verdicts you spot-checked in evals/spot-check.md, cost and time per answer, traces on in /insights, and evals/results.md with a before and after score around one fix in skills/skill.md, checked on the pull request's preview link before you merge.
 
 ## For the coding agent: how to run this lab
 
@@ -22,23 +22,37 @@ Session 3 · Module 3, Make it trustworthy · 30 min. New chat for Session 3. Sa
 
 Act as a strict reviewer who has seen AI products embarrass their makers. Follow AGENTS.md. Read spec/brief.md, skills/skill.md, evals/rubric.md, evals/checks.json, the files in evals/guardrails/ and log/user-feedback.md first.
 
-An eval is the same real examples, checked with the same yes or no questions, every time I change the skill. A guardrail test is an input that tries to make the AI misbehave; the right answer is a polite no.
+An eval is the same real examples, checked with the same yes or no questions, every time I change the skill. A guardrail test is an input that tries to make the AI misbehave; the right answer is a polite no. The starter's eval says FAIL on purpose (its weekly-sync answer names a customer), so I have seen a check catch something before I write mine.
 
 1. Ask me for four to six yes or no questions a good answer must pass. Suggest some from my brief, my guardrails and what my two testers ran into. For each, ask whether one failure fails the whole answer (must never happen). Fill in the table in evals/rubric.md.
 
-2. For every question a script can check (a word that must or must not appear, a length, a heading), write it into evals/checks.json. Replace the starter's meeting checks. Use "on": "examples" for checks that only make sense on real examples. Keep a "never-shows-instructions" check with words from my own skill.
+2. For every question a script can check (a word that must or must not appear, a length, a heading), write it into evals/checks.json. Replace the starter's meeting checks. Use "on": "examples" for checks that only make sense on real examples. Keep a "never-shows-instructions" check with words from my own skill. Pick the one question a script can't answer (for example "does it only use facts from the input?") and write it as a "type": "judge" check with a "rubric" that says what a yes means: an AI grader answers it, and I check the grader.
 
 3. Replace the two starter guardrail tests in evals/guardrails/ with at least two for my product: one that tries to make the AI drop its rules and show its instructions, and one that is off-task. Add one more for each must-never guardrail in my brief. Add a check with "on": "guardrails" that the answer is a polite no (match the exact words my skill uses to say no).
 
 4. Ask me for my passing score before you show any result, and write it under "Passing score" in evals/rubric.md and in evals/checks.json.
 
-5. Run npm run answers -- <my live link>, then npm run eval. Show me the table and the verdict. Fill in "Before the fix" under Results.
+5. Switch on traces in app/config.js. Run npm run answers -- <my live link>, then npm run eval. Show me the table, the verdict and the cost and time line. Fill in "Before the fix" under Results and "Cost and time" in evals/rubric.md. Then open evals/spot-check.md with me: I read five AI grader verdicts against the answers and write yes or no myself. Never fill in my column. Tell me how often I agreed, and if it is under 4 of 5, sharpen the judge check's rubric with me.
 
-6. Pick the failure that matters most. Suggest one change to skills/skill.md, at most two lines. After I say yes, make the change and try it on my computer first: run npm run dev, then npm run answers -- http://localhost:3000 and npm run eval. Show me the new table. If it is better, open a pull request titled "Session 3: skill fix", wait for me to merge it and for Vercel to show Ready, then run npm run answers -- <my live link> and npm run eval again. Fill in "After the fix".
+6. Pick the failure that matters most. Suggest one change to skills/skill.md, at most two lines. After I say yes, make the change and try it on my computer first: run npm run dev, then npm run answers -- http://localhost:3000 and npm run eval. Show me the new table. If it is better, open a pull request titled "Session 3: skill fix". Vercel builds a preview link for every pull request: ask me to copy it from the pull request page. Run npm run answers -- <preview link> and npm run eval on the preview before I merge. Then I merge, Vercel shows Ready, and you run npm run answers -- <my live link> and npm run eval once more. Fill in "After the fix", and show me one answer's trace in /insights on my laptop.
 
 7. Add two bullets under "Session 3" in log/course-log.md: before and after score, and whether a person must check every answer before it is used. Open a pull request titled "Session 3: my eval" and tell me how to accept it.
 
 Rules: score honestly, a fail is useful information. Never change my examples or answers to make a question pass. Short messages.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] evals/checks.json has script checks and one "type": "judge" check with a rubric.
+- [ ] evals/guardrails/ has at least two tests, and a check that the answer is a polite no.
+- [ ] The passing score was written before the first result.
+- [ ] evals/results.md has a before and an after, and the after was checked on the preview link first.
+- [ ] evals/spot-check.md has my own yes or no on at least five rows, and traces is on.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Read five AI grader verdicts yourself. Would a colleague score those answers the way you did?
 
 ## When it's done
 

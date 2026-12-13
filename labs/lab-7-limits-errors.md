@@ -1,6 +1,6 @@
 # Lab 7 · Limits, spend cap and error states
 
-Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9. It starts with the launch gate: your eval must pass first.
+Before Session 4, on your own · Module 4, Learn from real users, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9. It starts with the launch gate: your eval must pass first.
 
 **What the learner leaves with:** Your eval passing the launch gate, then rateLimit and spendCap on in app/config.js with limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
 
@@ -33,11 +33,24 @@ The launch gate comes first. Run npm run dev, then npm run answers -- http://loc
 
 4. Run npm run lint, npm test, npm run build and npm run doctor. If doctor says the database is missing and saveHistory is off, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
 
-5. Under "What it costs" in spec/bet.md, add one line: my daily cap in answers and tokens, and that the AI model is on the free tier list.
+5. Under "What it costs" in spec/bet.md, add one line: my daily cap in answers and tokens, the average cost per answer from the last npm run eval, and what a full day at the cap would cost.
 
 6. Open a pull request titled "Limits and error states" and tell me how to accept it. After I merge, ask me to go over my own rate limit on the live link from my phone and tell you what I saw.
 
 Short messages. Never print or ask for keys.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] log/course-log.md says "Launch gate passed" with the score and date.
+- [ ] rateLimit and spendCap are on, and the test values are set back.
+- [ ] Every error message says what happened and what to do next.
+- [ ] spec/bet.md has the cost line.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Go over your own limit on your phone. Is the message clear to someone who isn't you?
 
 ## When it's done
 

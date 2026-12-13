@@ -41,6 +41,19 @@ Keep being my builder. Follow AGENTS.md. Read spec/brief.md, the features and li
 
 Rules: never put a secret in a file or the chat. One feature at a time. Short messages.
 
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] accounts, requireSignIn and saveHistory match my brief.
+- [ ] /privacy says exactly what the switches do.
+- [ ] git grep finds no secret, key or password in any file.
+- [ ] "Who can use it, and what it keeps" in spec/brief.md matches what is live.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Open your link in a private window, sign in, and read /privacy the way a stranger would.
+
 ## When it's done
 
 Accept the pull request (Merge). Open your link in a private window and sign in once.

@@ -39,6 +39,19 @@ Do this, in order:
 
 Rules: do not delete, move or rename any file or folder. Do not change the app yet. Keep every message short.
 
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] README.md starts with "# First Build by" and my name, role and date.
+- [ ] log/course-log.md has my line under the title.
+- [ ] npm test and npm run build pass.
+- [ ] A pull request titled "Set up my project" is open or merged.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Open your repository on GitHub and find the merged pull request. Open http://localhost:3000 and see the starter page.
+
 ## When it's done
 
 Your AI coding tool suggests its changes as a pull request: a proposed change you approve. If your tool shows a Create pull request button, click it. Then on GitHub: Pull requests, open it (if it is a draft, click Ready for review), Merge pull request, Confirm merge.

@@ -1,6 +1,6 @@
 # Lab 9 · Feedback loop and launch
 
-Before Session 4, on your own · Module 4, Ship to production, then show it · 20 min, on your own. Same chat as Lab 8. Then send your link to five people.
+Before Session 4, on your own · Module 4, Learn from real users, then show it · 20 min, on your own. Same chat as Lab 8. Then send your link to five people.
 
 **What the learner leaves with:** feedback and analytics on, /insights showing your own test visit, the rest of log/launch-checklist.md done, and your link sent to five people who have the problem, with one task each.
 
@@ -37,6 +37,19 @@ Act as my launch partner. Follow AGENTS.md. Read spec/bet.md, log/launch-checkli
 7. Add a "Launch" row to the table in log/user-feedback.md with today's date. Open a pull request titled "Launched" and tell me how to accept it.
 
 Short messages, plain words.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] feedback and analytics are on, and /insights shows my own test visit.
+- [ ] log/launch-checklist.md is done to the end.
+- [ ] The launch message is under 60 words.
+- [ ] Five roles and the date are under "Go", never names.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Read your launch message out loud. Would you click the link if a colleague sent it to you?
 
 ## When it's done
 

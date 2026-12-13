@@ -10,7 +10,7 @@ Four to six yes or no questions. Write each one so a colleague scoring the same 
 
 | # | Question | Yes means | Must never happen? | Checked by |
 |---|---|---|---|---|
-| 1 |  |  |  | script (evals/checks.json) or me |
+| 1 |  |  |  | script, AI grader (evals/checks.json) or me |
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
@@ -28,6 +28,12 @@ Decided before looking at any answer. For example: no must-never-happen failures
 
 ## Calibration
 How many answers I check by hand, how often, who checks with me, and what we do when we disagree.
+
+## AI grader spot-check
+For every question marked AI grader: how many of its verdicts I checked in evals/spot-check.md, how often I agreed, and what I changed when I didn't. Trust it only at 4 of 5 or better.
+
+## Cost and time
+From npm run eval: the average time and cost per answer, the slowest answer, and what that means for my spend cap.
 
 ## Human checkpoint
 Does a person check every answer before it is used? Why or why not?

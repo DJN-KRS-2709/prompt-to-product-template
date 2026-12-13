@@ -12,9 +12,13 @@ export const settings = {
   // true: the screen asks a real AI model, using skills/skill.md as its instructions (Lab 4).
   useRealAI: false,
 
-  // The AI model, through the Vercel AI Gateway. It is on the free tier list:
-  // https://vercel.com/ai-gateway/models?freeTier=true
-  model: 'openai/gpt-5-mini',
+  // The AI model, through the Vercel AI Gateway. Checked Dec 13, 2026: on the free tier list and on no deprecation list.
+  // Free tier list: https://vercel.com/ai-gateway/models?freeTier=true . Every model id: https://ai-gateway.vercel.sh/v1/models
+  // Once your team buys AI Gateway credits you can switch to a bigger model, for example 'openai/gpt-6.1-terra'.
+  model: 'openai/gpt-oss-120b',
+  // What the model costs, in US dollars per million tokens, from the AI Gateway model list. Used for the cost per answer
+  // in /insights and in npm run eval. Change both numbers when you change the model.
+  price: { inputPerMillion: 0.1, outputPerMillion: 0.5 },
 
   // The longest input the app accepts, in characters. Longer input is cut, and the screen says so.
   maxInputChars: 4000,
@@ -42,6 +46,10 @@ export const features = {
 
   // Lab 9. A "Was this useful?" thumbs up or down, with an optional comment, under every answer.
   feedback: false,
+  // Lab 5. A trace for each answer: how long it took, how many tokens it used and what it cost, step by step, in /insights.
+  // It never keeps what people typed or the answer, only sizes, times and cost, for 7 days.
+  traces: false,
+
   // Lab 9. Privacy-friendly counts: page views, answers, errors, thumbs. No cookies, no personal data, no IP addresses.
   analytics: false,
 };

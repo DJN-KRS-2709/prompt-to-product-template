@@ -9,6 +9,7 @@ import { whoIsAsking, checkRateLimit, checkSpendCap, recordSpend } from '../../.
 import { track } from '../../../lib/analytics.js';
 import { store } from '../../../lib/store.js';
 import { tokenAllowed } from '../../../lib/insights.js';
+import { costUsd, makeTrace, saveTrace } from '../../../lib/traces.js';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -30,7 +31,8 @@ function friendlyError(err) {
   if (/customer_verification_required|payment method/i.test(text)) {
     return 'The AI Gateway wants a payment method on your Vercel team before it uses the free credit. Add one in Vercel, then try again.';
   }
-  if (/free tier/i.test(text)) return 'This model is not on the free tier. Pick one from vercel.com/ai-gateway/models?freeTier=true and put it in app/config.js.';
+  if (/free tier/i.test(text)) return 'This model is not on the free tier. Pick one from vercel.com/ai-gateway/models?freeTier=true and put it in app/config.js, or buy AI Gateway credits.';
+  if (/not found|unknown model|deprecated|no longer available/i.test(text)) return 'The AI Gateway does not know this model any more. Pick a current one from ai-gateway.vercel.sh/v1/models and put it in app/config.js.';
   if (/429|rate limit/i.test(text)) return 'The AI service is busy right now. Wait a minute and try again.';
   if (/unauthorized|401|403|api key|authentication/i.test(text)) {
     return 'The AI Gateway did not accept the sign-in. On Vercel this works on its own. On your laptop, add AI_GATEWAY_API_KEY to .env.local.';
@@ -74,6 +76,8 @@ export async function POST(request) {
   const trimmed = input.length > settings.maxInputChars;
   if (trimmed) input = input.slice(0, settings.maxInputChars);
 
+  const started = Date.now();
+  let usage = null;
   let result;
   if (!settings.useRealAI || !canReachAI()) {
     result = {
@@ -100,12 +104,14 @@ export async function POST(request) {
     try {
       const skill = await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8');
       const model = process.env.AI_GATEWAY_MODEL || settings.model;
-      const { text, usage } = await generateText({
+      const reply = await generateText({
         model,
         instructions: skill,
         prompt: input,
         maxOutputTokens: settings.maxOutputTokens,
       });
+      const text = reply.text;
+      usage = reply.usage;
       if (features.spendCap) await recordSpend(usage?.totalTokens ?? (usage?.inputTokens || 0) + (usage?.outputTokens || 0));
       result = { mode: 'ai', answer: text.trim(), model };
     } catch (err) {
@@ -116,6 +122,22 @@ export async function POST(request) {
   }
 
   const id = randomUUID();
+  const ms = Date.now() - started;
+  // Cost and time for this one answer: the screen can ignore them, npm run answers saves them for the eval.
+  result.usage = { ms, inputTokens: usage?.inputTokens ?? 0, outputTokens: usage?.outputTokens ?? 0, cost: costUsd(usage, settings.price) };
+  if (features.traces) {
+    try {
+      const skillText = result.mode === 'ai' ? await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8') : '';
+      await saveTrace(makeTrace({
+        id, mode: result.mode, model: result.model || settings.model, inputChars: input.length, trimmed,
+        skillWords: skillText.split(/\s+/).filter(Boolean).length, ms, usage, price: settings.price,
+        answerWords: String(result.answer).split(/\s+/).filter(Boolean).length, guard: result.guard,
+      }));
+    } catch (err) {
+      console.error('Could not save the trace:', err?.message || err);
+    }
+  }
+  delete result.guard;
   if (features.analytics) await track('answer_shown');
   if (features.accounts && features.saveHistory && user) {
     try {

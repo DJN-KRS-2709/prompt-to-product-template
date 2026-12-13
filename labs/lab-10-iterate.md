@@ -1,6 +1,6 @@
 # Lab 10 · Iterate on real feedback
 
-Session 4 · Module 4, Ship to production, then show it · 30 min. New chat for Session 4. Same chat for Labs 10, 11 and 12.
+Session 4 · Module 4, Learn from real users, then show it · 30 min. New chat for Session 4. Same chat for Labs 10, 11 and 12.
 
 **What the learner leaves with:** log/user-feedback.md updated with what people did and what the numbers say, one change shipped because of it, and your eval run again before and after.
 
@@ -30,11 +30,26 @@ Act as my product coach on the day after launch. Follow AGENTS.md. Read spec/bet
 
 4. Run npm run answers -- <my live link> and npm run eval and note the score. Make the change. Run npm run dev and let me try it on my computer. Then run the gate: npm run answers -- http://localhost:3000 and npm run eval. If it doesn't say Overall: PASS, don't open the pull request: tell me which checks failed, and fix or undo the change. When it passes, run npm run lint, npm test and npm run build, open a pull request titled "Session 4: change from feedback", wait for me to merge and for Vercel to show Ready, then run npm run answers -- <my live link> and npm run eval again.
 
-5. Add a row to "Changes I made because of this" in log/user-feedback.md and "After real feedback (Lab 10)" under Results in evals/rubric.md: what I changed, why, eval before and after. If the score dropped, say so and ask whether to undo the change.
+5. The second pattern goes to a background agent. Write a short task for it (the pattern, the one change, "run npm run lint, npm test and npm run eval, then open a pull request"). Ask me to start it in my coding agent's background or cloud mode (for example Cursor's background agents, Claude Code on the web, Codex cloud or GitHub Copilot's coding agent), so it works on its own branch while I keep testing. When its pull request arrives, review it with me like a teammate's: read the summary, open its Vercel preview link and try it, and run npm run answers -- <its preview link> and npm run eval. I merge it only if the eval passes. If my tool has no background mode, skip this step and say so.
 
-6. Open a pull request titled "Session 4: feedback log" and tell me how to accept it.
+6. Add a row to "Changes I made because of this" in log/user-feedback.md and "After real feedback (Lab 10)" under Results in evals/rubric.md: what I changed, why, eval before and after. If the score dropped, say so and ask whether to undo the change.
+
+7. Open a pull request titled "Session 4: feedback log" and tell me how to accept it.
 
 Rules: what people did beats what they said. Never invent feedback. Short messages.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] log/user-feedback.md has one row per person, roles only.
+- [ ] There are three patterns at most, each held against my bet.
+- [ ] One change shipped, with the eval before and after.
+- [ ] The background agent's pull request was reviewed on its preview link with the eval, or the skip is written down.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Read your patterns against your bet. Would the people who used it agree with your summary?
 
 ## When it's done
 

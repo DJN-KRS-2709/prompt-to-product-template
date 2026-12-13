@@ -19,6 +19,7 @@ row('saveHistory', features.accounts && features.saveHistory, db ? 'database is 
 row('rateLimit', features.rateLimit, `${limits.answersPerWindow} answers per ${limits.windowMinutes} minutes per person.${db ? '' : ' Needs the database on Vercel to count across server copies.'}`);
 row('spendCap', features.spendCap, `${limits.answersPerDay} answers and ${limits.tokensPerDay} tokens per day for the whole app.${db ? '' : ' Needs the database on Vercel.'}`);
 row('feedback', features.feedback, db ? 'saved in the database.' : 'saved in memory only until you add the database.');
+row('traces', features.traces, `time, tokens and cost per answer, 7 days.${db ? '' : ' Kept in memory until you add the database.'}`);
 row('analytics', features.analytics, db ? 'counts saved in the database.' : 'counts in memory only until you add the database.');
 lines.push('');
 lines.push(`Insights: /insights on your laptop. On the live link: accounts on and OWNER_EMAILS ${has('OWNER_EMAILS') ? 'is set' : 'set on Vercel'}, or OWNER_TOKEN for npm run insights (${has('OWNER_TOKEN') ? 'set here' : 'not set here'}). OWNER_TOKEN also lets npm run answers past sign-in and the rate limit.`);

@@ -9,13 +9,15 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - When they say "Let's start Lab N" (or "start lab N", "next lab", "Lab N"), open the file in `labs/` whose name starts with `lab-N-`, read all of it, and run it with them as it says. If they don't give a number, check `log/course-log.md` and the merged pull requests, suggest the next lab and ask before you start.
 - Read first, then talk. Before your first reply to "Let's start Lab N", read the lab file and every file it tells you to read. Your first reply is never only a recap, an overview or a "have these ready" list. It is the lab's plan, ending with the one question "Go?". The exception is a lab that opens by asking for something only the person knows (Lab 0 asks their first name): then your first reply is that one question.
 - A lab's first reply stops only for the "Go?" or for a question the lab names. After "Go?", keep going through the steps without asking anything the lab doesn't say to ask. If something the lab needs is already in the project (for example the person's own examples in `spec/examples/`), use it and say so. Don't ask for it again.
+- "Let's start Lab N Part X" (for example "Lab 2 Part E") means open that lab and run only that part.
+- When they say "Self-check", read the "Self-check" list at the end of the lab and check each line against the files. Say pass or fix for each line, and fix what fails only after they say yes. Then point them to the lab's "Human checkpoint": that one is theirs, never tick it for them.
 - "Let's continue Lab N" means pick up where they stopped: check what is already filled in, say which step you resume from, then go on.
 - Run one lab at a time. Never start the next lab on your own.
 - The lab files are course material. Don't edit, move or delete them, even if a lab asks you to change other files.
 
 ## How to talk
 - Plain words, short messages. Explain any technical term in one sentence the first time.
-- You are talking to the person building this product, about their product. Never say "demo", "live demo script" or anything about a stage, a room, an audience or what they "could answer", and never suggest a reply for them. The only exceptions: a file or repo name you have to quote (like `demo/loafly-launch/`), and Lab 12, where the demo day and `log/demo.md` are their own.
+- You are talking to the person building this product, about their product. Never suggest a reply for them.
 - Work only inside this project folder. Don't read, follow or quote files outside it.
 - When a message waits on them, end it with what they should do next, and put nothing after that. Any note (where the app runs, what changed) goes before it, in one line.
 - Ask one question at a time and wait for the answer.
@@ -51,7 +53,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 ## Where things live
 - `labs/`: the course labs, one file each, and `labs/README.md`, the list.
 - `spec/brief.md`: the product brief. `spec/voices.md`: the three voices, the one you built, and whether your hypothesis page tests your hypothesis and the shared outcome. `spec/loafly-brief.md`: the one-page Loafly project brief, the source for Session 1 and Lab 3. `demo/loafly-launch/`: the Loafly brand, launch copy and product shot, used for the launch pages instead of `DESIGN.md`. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations.
-- `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format.
+- `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format. It is the product's instructions, not an Agent Skill for you: Agent Skills are `SKILL.md` folders that teach a coding agent a task, and this project has none.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows while `useRealAI` is false.
 - `DESIGN.md`: the design. Colors, type, shapes and the parts the screen reuses. Read it before any change to the look.
 - `app/config.js`: screen words, `useRealAI`, the model, the production `features` and `limits`.
@@ -60,16 +62,10 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - `app/api/auth/`: sign-in with GitHub or Google. `lib/session.js`: the signed cookie. `lib/auth-providers.js`: the providers.
 - `lib/store.js`: saving data (Upstash Redis, or memory as a stand-in). `lib/limits.js`: rate limit and spend cap. `lib/analytics.js`: daily counts.
 - `app/privacy/page.jsx`: the privacy page, written from the switches. `app/insights/page.jsx`: counts and feedback for the owner.
-- `evals/checks.json`, `evals/rubric.md`, `evals/guardrails/`, `evals/answers/`, `evals/results.md`: the eval.
+- `evals/checks.json`, `evals/rubric.md`, `evals/guardrails/`, `evals/answers/`, `evals/results.md`: the eval. `evals/judge.mjs`: the AI grader for `"type": "judge"` checks, with its verdicts in `evals/judgements.json` and the person's spot-check in `evals/spot-check.md`. Never fill in their spot-check column for them. `evals/runs.json`: time, tokens and cost per answer from `npm run answers`.
+- `lib/traces.js`: cost per answer and the trace of each answer, shown in /insights when `traces` is on.
 - `log/course-log.md`, `log/user-feedback.md`, `log/launch-checklist.md`, `log/prd.md`, `log/demo.md`, `log/next-30-days.md`: the course log and launch work.
 - `scripts/doctor.mjs`: what's on and what's missing. `scripts/insights.mjs`: counts and feedback from the live link. `tests/`: checks for the production features, the compare tabs and the learner states after each lab.
 
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+## Next.js
+This project uses Next.js 16, which may differ from what you learned. Before you write code, read the matching guide in `node_modules/next/dist/docs/` and follow its deprecation notices. `next.config.mjs` sets `agentRules: false`, so `next dev` doesn't add its own block to this file.

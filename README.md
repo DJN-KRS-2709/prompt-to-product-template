@@ -50,6 +50,12 @@ Open your AI coding tool inside this project and say **"Let's start Lab 0"** (th
 - **The AI part** is `app/api/answer/route.js`. It sends your input to an AI model through the Vercel AI Gateway, with `skills/skill.md` as the instructions.
 - **Before real AI is on** (`useRealAI: false` in `app/config.js`), the screen shows the sample answers from `spec/examples/`.
 - **On Vercel** the app signs in to the AI Gateway on its own. You don't copy any key.
+- **The model** is set in `app/config.js`: `openai/gpt-oss-120b`, on the AI Gateway free tier and on no deprecation list when this starter was last checked (Dec 13, 2026). Every current model id is at https://ai-gateway.vercel.sh/v1/models.
+- **Light and dark:** the screen follows your device setting, and the button in the footer switches it.
+
+## The starter eval fails on purpose
+
+Run `npm run eval` on a fresh copy and it says `Overall: FAIL`. That's on purpose: the saved answer for `weekly-sync` names a customer, Fernquill Foods, and the `no-customer-names` check is a must-never check. You see an eval catch a real problem before you write your own checks in Lab 5, where you replace these answers and checks with yours.
 
 ## Production switches
 
@@ -63,6 +69,7 @@ Every switch is in `app/config.js` and starts off. Each one works on your laptop
 | `rateLimit` | A number of answers per person per few minutes | The database, to count across server copies | Memory |
 | `spendCap` | A daily ceiling of answers and AI tokens for the whole app | The database | Memory |
 | `feedback` | "Was this useful?" with an optional comment | The database | Memory |
+| `traces` | Each answer step by step in `/insights`: time, tokens and cost. Never what people typed | The database | Memory |
 | `analytics` | Daily counts, no cookies, no personal data | The database | Memory |
 
 `/privacy` writes itself from these switches. `/insights` shows counts and feedback to you only (your email in `OWNER_EMAILS` on Vercel).
@@ -82,14 +89,14 @@ You rarely need these yourself. Your AI coding tool runs them for you.
 | `npm test` | Checks sign-in, saving, limits, counts and the compare tabs, without any account |
 | `npm run doctor` | Shows which switches are on and what each one still needs. Never prints a secret |
 | `npm run answers -- <your link>` | Sends every example and guardrail test to your app and saves the answers in `evals/answers/` |
-| `npm run eval` | Scores the saved answers with `evals/checks.json` and writes `evals/results.md` |
+| `npm run eval` | Scores the saved answers with `evals/checks.json`, adds cost and time per answer, and writes `evals/results.md`. Checks marked `"type": "judge"` ask an AI grader (needs `AI_GATEWAY_API_KEY` in `.env.local`); you spot-check its verdicts in `evals/spot-check.md` |
 | `npm run insights -- <your link>` | Prints your counts and feedback, ready for `log/user-feedback.md` |
 
 ## Rules for the whole course
 
 - Real problems, never real personal or customer data. Remove names, emails and customer details before anything goes in here. This project is public.
 - No keys or passwords in the project. On Vercel they go in Environment Variables. On your laptop they go in `.env.local`, which is never saved to GitHub (see `.env.example`). Never paste them into a chat.
-- Free tiers only. The spend cap keeps it that way.
+- Free tiers by default. The spend cap and the cost per answer in `npm run eval` keep you honest about the bill.
 - One change at a time. Look at the result before the next one.
 
 Made for Prompt to Production by Dejan Krstic.

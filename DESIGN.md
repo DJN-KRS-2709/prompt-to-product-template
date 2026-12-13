@@ -18,11 +18,16 @@ The values live in `app/globals.css`. This file says what each one is for. Chang
 | `--brand-ink` | `#1b3fcc` | The main button on hover |
 | `--brand-bg` | `#ecf0ff` | A chip on hover |
 | `--danger` | `#b42318` | Errors and warnings only, never an answer or a verdict |
+| `--on-brand` | `#ffffff` | Text on the blue: the main button, the AI badge, a chosen chip |
 | `--sans` | Inter | All text |
 | `--display` | Anton | The big title only, in capitals |
 | `--radius-card` | `24px` | Cards |
 | `--radius-badge` | `6px` | Badges |
 | `--radius-pill` | `9999px` | Buttons and chips |
+
+## Dark theme
+
+The screen follows the device setting (light or dark), and the Theme button in the footer lets people pick. The dark values live in `app/globals.css` under `:root[data-theme="dark"]`. When you change a color, change it in both themes and check the screen in both.
 
 ## Parts
 
@@ -45,7 +50,7 @@ Each part is a class in `app/globals.css`. Reuse these before you make anything 
 1. Reuse a token or a part. Never type a color, font or size straight into a component.
 2. One blue. One main button per screen.
 3. Need a new part? Add it to `app/globals.css` and a row to the table above, in the same pull request.
-4. Text stays easy to read: dark text on light backgrounds, white text only on blue.
+4. Text stays easy to read in both themes: `--ink` on `--canvas` or `--white`, and `--on-brand` only on the blue.
 5. Check every change at phone width and on a laptop. Buttons stay easy to tap on a phone.
 6. Every button and link keeps its visible focus ring.
 7. A button for something not built yet stays visible, disabled and labeled "not built".

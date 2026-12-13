@@ -25,6 +25,9 @@ if (files.length === 0) {
   process.exit(0);
 }
 await mkdir(answersDir, { recursive: true });
+// Time, tokens and cost for each answer, for the cost and time line in npm run eval.
+const runsFile = path.join(root, 'evals', 'runs.json');
+const runs = {};
 
 for (const { dir, file: name, out: file } of files) {
   const input = (await readFile(path.join(dir, name), 'utf8')).trim();
@@ -44,8 +47,11 @@ for (const { dir, file: name, out: file } of files) {
       continue;
     }
     await writeFile(path.join(answersDir, file), data.answer.trim() + '\n');
+    if (data.usage) runs[file.replace(/\.md$/, '')] = { mode: data.mode, ...data.usage };
     console.log(`${file}: saved (${data.mode === 'ai' ? 'AI answer' : 'sample answer'})`);
   } catch (err) {
     console.log(`${file}: could not reach ${base} (${err.message}). Paste the answer into evals/answers/${file} by hand instead.`);
   }
 }
+
+if (Object.keys(runs).length) await writeFile(runsFile, JSON.stringify(runs, null, 2) + '\n');

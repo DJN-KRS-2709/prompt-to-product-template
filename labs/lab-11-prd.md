@@ -1,6 +1,6 @@
 # Lab 11 · Extract your PRD
 
-Session 4 · Module 4, Ship to production, then show it · 12 min. Same chat as Lab 10. You read and correct, you don't write.
+Session 4 · Module 4, Learn from real users, then show it · 12 min. Same chat as Lab 10. You read and correct, you don't write.
 
 **What the learner leaves with:** log/prd.md: the product requirements of what you actually built, written by your AI coding tool from your project files, every claim pointing to its source, corrected by you.
 
@@ -31,6 +31,18 @@ Act as a senior product manager writing up a product that already exists. Follow
 4. Open a pull request titled "Session 4: PRD" and tell me how to accept it.
 
 Short messages.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] Every claim in log/prd.md ends with the file it came from.
+- [ ] There are no numbers, users or quotes that aren't in my files.
+- [ ] "Open questions and risks" is filled in.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Read the summary and "What real people did". Would you put your name on it?
 
 ## When it's done
 

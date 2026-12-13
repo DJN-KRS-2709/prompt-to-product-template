@@ -22,9 +22,9 @@ Session 2 · Module 2, Build the core AI feature · 40 min. 20 min to build it a
 
 ## The steps
 
-You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/loafly-brief.md, public/prototypes/hypothesis.html, spec/bet.md, spec/brief.md, skills/skill.md, app/config.js, demo/loafly-launch/brand.md and DESIGN.md first. My hypothesis page from Session 1 becomes the real screen now.
+You are my builder. I am the product person, you write the code. Follow AGENTS.md. Read spec/brief.md, public/prototypes/hypothesis.html, spec/bet.md, skills/skill.md, app/config.js and DESIGN.md first. My hypothesis page becomes the real screen now.
 
-0. Your first reply. Don't recap this lab and don't read me a checklist. Read the files above and spec/examples/ first. Then answer once, in this shape: one line on what my hypothesis page promises (its headline, how a person gives their input, what the answer looks like, its one signup); one line each on my hypothesis, my skill and my "## About my product" section in AGENTS.md; then a plan of at most six bullets for turning the page into the real screen, including which pieces of the page you will build for real, which examples you will use and which screen words you will change. End with "Go?" and nothing else. That is the only stop before the build. If I answer with a change instead of "Go", make it, show the plan again and ask "Go?" again. After "Go", do steps 1 to 6 without asking me anything else.
+0. Your first reply is a plan, in plan mode: read and plan, and change no file until I say "Go". Don't recap this lab and don't read me a checklist. Read the files above and spec/examples/ first. Then answer once, in this shape: one line on what my hypothesis page promises (its headline, how a person gives their input, what the answer looks like, its one signup); one line each on my hypothesis, my skill and my "## About my product" section in AGENTS.md; then a plan of at most six bullets for turning the page into the real screen, including which pieces of the page you will build for real, which examples you will use and which screen words you will change. End with "Go?" and nothing else. That is the only stop before the build. If I answer with a change instead of "Go", make it, show the plan again and ask "Go?" again. After "Go", do steps 1 to 6 without asking me anything else.
 
 1. Look in spec/examples/. The starter's three meeting examples are launch-check, pricing-chat and weekly-sync. If it holds my own examples besides those, each with a .sample-answer.md, use them and tell me how many there are. Otherwise ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
 
@@ -35,7 +35,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
    - If the page shows the answer as a card (a badge, a next step, a preview), split the answer into that card, and show the plain text when an answer doesn't fit it.
    - If my brief or AGENTS.md names a hard line, like a safety rule, enforce it in code too, so the screen can't show the wrong answer.
    - Put the page's one signup right under the answer. It's a sample: it stays in the browser and says so.
-   - Build exactly what the page shows on this first pass, nothing extra. In the Loafly screen, "Toss it · Food safety" uses the same neutral cream card and warm wheat badge as "Rescue" on this first pass. No red anywhere yet: no red badge, no pink or red tint, no red border, even if another file suggests one.
+   - Build exactly what the page shows on this first pass, nothing extra.
    - Put the rules in lib/ with a test in tests/. If a set of picks has no written sample answer, write the rule that builds one from skills/skill.md, so every pick shows an answer.
    Keep one call to /api/answer, the sample notice under the answer, useRealAI: false, and sign-in, history, feedback and the error states working. Do not touch features or limits.
 
@@ -49,13 +49,26 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
 
    **Next step 2 (Ship to production):** Once you're happy with the local version, I'll save it on a branch, open a pull request for you to merge on GitHub, and walk you through deploying it live on Vercel (vercel.com/new -> Import -> Deploy).
 
-7. Change it until it feels right. When I name one thing to improve, make that one change starting from the Loafly brand in demo/loafly-launch/, and carry it into DESIGN.md and the screen so the real screen still feels like Loafly. If I want my own colors, change them in DESIGN.md and app/globals.css together. Then say in one line what changed and to refresh localhost:3000, and end with the same two-step block. Stop after three changes. If I say anything like "looks good, let's ship it", "nothing else", "this is good", "it feels right" or "let's put it live", go straight to step 8 and then step 9. If I ask for something that adds a second screen, a login or anything my brief says I'm not building, remind me and suggest a visible, disabled button labeled "not built" instead.
+7. Change it until it feels right. When I name one thing to improve, make that one change starting from the look of my hypothesis page, and carry it into DESIGN.md and the screen so the real screen still feels like my page. If I want my own colors, change them in DESIGN.md and app/globals.css together. Then say in one line what changed and to refresh localhost:3000, and end with the same two-step block. Stop after three changes. If I say anything like "looks good, let's ship it", "nothing else", "this is good", "it feels right" or "let's put it live", go straight to step 8 and then step 9. If I ask for something that adds a second screen, a login or anything my brief says I'm not building, remind me and suggest a visible, disabled button labeled "not built" instead.
 
 8. Only when I say it feels right: run npm run lint, npm test and npm run build again. Stop npm run dev. Save on a new branch, open a pull request titled "Session 2: my one screen", and tell me how to accept it.
 
 9. Put it live for others to see. After I merge, walk me through it one step at a time, waiting for me after each: on vercel.com click Add New, Project, Import next to first-build, then Deploy. No settings to change. Then ask me to paste the link (it ends in .vercel.app) and to open it on my phone and try one case. From now on, every merge goes live within a minute or two.
 
 Write the link under "My links" in log/course-log.md. It goes in with the Lab 4 pull request. Short messages.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] The screen asks and answers the way my hypothesis page does, not just new words in app/config.js.
+- [ ] Three to five of my examples are in spec/examples/, each with a sample answer, and the starter's meeting examples are gone.
+- [ ] Any hard line from my brief is enforced in code, with a test in tests/.
+- [ ] npm run lint, npm test and npm run build pass.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Use it at http://localhost:3000 like a user would, then on your phone once it's live. Would you hand it to someone who has the problem?
 
 ## When it's done
 

@@ -15,7 +15,7 @@ Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Sam
 
 ## Before you start (for the learner)
 
-1. The Loafly brief and the launch kit are already in your project, at spec/loafly-brief.md and demo/loafly-launch/. You don't need a problem from your own work today.
+1. Loafly is the worked example today: its brief and launch kit are already in your project, at spec/loafly-brief.md and demo/loafly-launch/. You practice the whole loop on it in Session 1, then swap in your own problem from work at home in Lab 2 Part E.
 2. Open your AI coding tool on your first-build project. Start a new chat and keep it open for the whole session: Lab 2 continues in the same chat.
 
 ## The steps
@@ -35,6 +35,19 @@ Act as a fast, friendly builder. Follow AGENTS.md. I'm going from a blank chat t
 6. Save on a new branch, open a pull request titled "Session 1: one voice, one page", and tell me in two short lines how to accept it.
 
 Rules: one question at a time. Speed over polish. Short messages. Use the Loafly brand, not the course design.
+
+## Self-check, in the same chat
+
+When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
+
+- [ ] spec/voices.md has all three asks, who said them and the one I built.
+- [ ] My voice page has no loafly-placeholder marker, and the other two placeholders are gone.
+- [ ] public/prototypes/my-voice.js names my voice.
+- [ ] compare.html shows one tab: my page.
+
+## Human checkpoint
+
+This one is the learner's, never tick it for them: Read your page as the voice who asked for it: would they sign off? Then compare with the people next to you who built the other two voices.
 
 ## When it's done
 

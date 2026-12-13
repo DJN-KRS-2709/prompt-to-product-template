@@ -1,21 +1,59 @@
 // Scores every saved answer in evals/answers/ against evals/checks.json.
 // Run: npm run eval
 // It prints a table and writes evals/results.md. It never changes your answers.
+// Script checks answer yes or no on their own. "judge" checks ask an AI grader, and you spot-check it in evals/spot-check.md.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { generateText } from 'ai';
+import { settings } from '../app/config.js';
+import { summarize, formatUsd } from '../lib/traces.js';
+import { key, graderPrompt, parseVerdict, readSpotChecks, spotCheckFile, agreement } from './judge.mjs';
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const evalsDir = path.join(root, 'evals');
 const answersDir = path.join(evalsDir, 'answers');
+const readJson = async (file, fallback) => {
+  try {
+    return JSON.parse(await readFile(path.join(evalsDir, file), 'utf8'));
+  } catch {
+    return fallback;
+  }
+};
 
-const config = JSON.parse(await readFile(path.join(evalsDir, 'checks.json'), 'utf8'));
+const config = await readJson('checks.json', {});
 const checks = config.checks || [];
 const minPassRate = config.passing?.minPassRate ?? 0.8;
+const judgements = await readJson('judgements.json', {});
+const runs = await readJson('runs.json', {});
+const canGrade = Boolean(process.env.AI_GATEWAY_API_KEY);
+const graderModel = process.env.AI_GRADER_MODEL || settings.model;
 
 const lower = (s) => s.toLowerCase();
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
+const graded = [];
+let notGraded = 0;
 
-function run(check, text) {
+async function judge(check, name, text) {
+  const k = key(name, check.id, text);
+  if (!judgements[k] && canGrade) {
+    try {
+      const { text: reply } = await generateText({ model: graderModel, prompt: graderPrompt(check, text), maxOutputTokens: 300 });
+      const v = parseVerdict(reply);
+      if (v) judgements[k] = { ...v, model: graderModel, at: new Date().toISOString() };
+    } catch (err) {
+      console.log(`The AI grader could not score ${name} (${err.message}).`);
+    }
+  }
+  const v = judgements[k];
+  if (!v) {
+    notGraded += 1;
+    return null;
+  }
+  graded.push({ name, checkId: check.id, pass: v.pass, why: v.why });
+  return v.pass;
+}
+
+async function run(check, text, name) {
   const values = check.values || [];
   switch (check.type) {
     case 'contains': return values.some((v) => lower(text).includes(lower(v)));
@@ -25,7 +63,8 @@ function run(check, text) {
     case 'minWords': return words(text) >= check.value;
     case 'matches': return new RegExp(check.value, 'i').test(text);
     case 'notMatches': return !new RegExp(check.value, 'i').test(text);
-    default: throw new Error(`Unknown check type "${check.type}" in ${check.id}. Use contains, containsAll, notContains, maxWords, minWords, matches or notMatches.`);
+    case 'judge': return judge(check, name, text);
+    default: throw new Error(`Unknown check type "${check.type}" in ${check.id}. Use contains, containsAll, notContains, maxWords, minWords, matches, notMatches or judge.`);
   }
 }
 
@@ -46,31 +85,59 @@ for (const file of files) {
   // "on": "examples" runs a check only on your real examples, "on": "guardrails" only on the guardrail tests.
   const isGuardrail = name.startsWith('guardrail-');
   const skip = (c) => (c.examples && !c.examples.includes(name)) || (c.on === 'examples' && isGuardrail) || (c.on === 'guardrails' && !isGuardrail);
-  const results = checks.map((c) => (skip(c) ? null : run(c, text)));
+  const results = [];
+  for (const c of checks) results.push(skip(c) ? null : await run(c, text, name));
   const neverFailed = checks.some((c, i) => c.mustNever && results[i] === false);
   const pass = results.every((x) => x !== false);
   rows.push({ name, results, pass, neverFailed });
 }
+if (Object.keys(judgements).length) await writeFile(path.join(evalsDir, 'judgements.json'), JSON.stringify(judgements, null, 2) + '\n');
 
 const passed = rows.filter((r) => r.pass).length;
 const neverFailures = rows.filter((r) => r.neverFailed).length;
 const rate = passed / rows.length;
 const verdict = neverFailures === 0 && rate >= minPassRate ? 'PASS' : 'FAIL';
 
-const header = ['Example', ...checks.map((c) => c.id + (c.mustNever ? ' (must never)' : '')), 'Result'];
+const label = (c) => c.id + (c.mustNever ? ' (must never)' : '') + (c.type === 'judge' ? ' (AI grader)' : '');
+const header = ['Example', ...checks.map(label), 'Result'];
 const table = [
   `| ${header.join(' | ')} |`,
   `|${header.map(() => '---').join('|')}|`,
   ...rows.map((r) => `| ${r.name} | ${r.results.map((x) => (x === null ? 'n/a' : x ? 'Yes' : 'No')).join(' | ')} | ${r.pass ? 'PASS' : 'FAIL'} |`),
 ].join('\n');
 
+// Cost and time per answer, from the last npm run answers (evals/runs.json).
+const timed = files.map((f) => runs[f.replace(/\.md$/, '')]).filter(Boolean);
+const s = summarize(timed);
+const costLine = s.count
+  ? `Cost and time (last npm run answers): ${s.count} answers, ${s.avgMs} ms on average, ${s.maxMs} ms the slowest, ${formatUsd(s.avgCost)} per answer, ${formatUsd(s.totalCost)} for the run.`
+  : 'Cost and time: none saved yet. npm run answers saves them in evals/runs.json.';
+
+// The spot-check: your verdicts next to the AI grader's.
+const spotPath = path.join(evalsDir, 'spot-check.md');
+let mine = {};
+try {
+  mine = readSpotChecks(await readFile(spotPath, 'utf8'));
+} catch {}
+const hasJudge = checks.some((c) => c.type === 'judge');
+let graderLine = '';
+if (hasJudge) {
+  if (graded.length) await writeFile(spotPath, spotCheckFile(graded, mine));
+  const a = agreement(graded, mine);
+  graderLine = graded.length
+    ? `AI grader (${graderModel}): ${graded.length} verdicts. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}`
+    : `AI grader: ${notGraded} verdicts not scored yet (shown as n/a). Add AI_GATEWAY_API_KEY to .env.local, then run npm run eval again.`;
+}
+
 const summary = [
   `Answers passing every check: ${passed} of ${rows.length} (${Math.round(rate * 100)}%). Needed: ${Math.round(minPassRate * 100)}%.`,
   `Must-never-happen failures: ${neverFailures}.`,
   `Overall: ${verdict}. Rule: ${config.passing?.rule || ''}`,
-].join('\n');
+  costLine,
+  graderLine,
+].filter(Boolean).join('\n');
 
-const questions = checks.map((c) => `- **${c.id}**${c.mustNever ? ' (must never happen)' : ''}: ${c.question}`).join('\n');
+const questions = checks.map((c) => `- **${c.id}**${c.mustNever ? ' (must never happen)' : ''}${c.type === 'judge' ? ' (AI grader)' : ''}: ${c.question}`).join('\n');
 const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 await writeFile(
