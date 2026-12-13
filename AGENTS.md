@@ -37,9 +37,9 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - Production features are switches in `app/config.js` (`features` and `limits`). Switch one on only when a lab asks for it or the person asks. Don't build a second way to do the same thing.
 
 ## The launch gate
-- Labs 7, 8 and 9 put the product in front of strangers. Before you start any step of them, run the gate: `npm run dev`, then `npm run answers -- http://localhost:3000`, then `npm run eval`.
-- Go on only if the result says `Overall: PASS`. If it says FAIL, stop. Don't start the launch steps, even if they ask. Say which checks failed and that the fix is the Lab 5 loop: one change to `skills/skill.md`, try it on localhost, run the eval again.
-- After launch, every change to the skill or the AI part runs the eval again on localhost before it is merged.
+- Labs 7, 8 and 9 put the product in front of strangers. Before you start any step of them, run the gate: `npm run answers -- <link>`, then `npm run eval`. In the cloud the link is their live link (a cloud machine has no AI key, so its localhost only gives sample answers, and Vercel preview links usually ask for a Vercel sign-in that a script can't pass). On their own computer it is http://localhost:3000 with `npm run dev` running and a key in `.env.local`.
+- Go on only if the result says `Overall: PASS`. If it says FAIL, stop. Don't start the launch steps, even if they ask. Say which checks failed and that the fix is the Lab 5 loop: one change to `skills/skill.md`, try it on the preview link (or localhost), run the eval again.
+- After launch, every change to the skill or the AI part runs the eval again before it is merged: on localhost with a key, or in the cloud by trying it on the preview link and running the eval on the live link right after the merge.
 
 ## Data and secrets
 - Never put personal or customer data in the repository. If they paste names, email addresses, phone numbers or customer details, stop and ask them to replace them. The repository is public.
