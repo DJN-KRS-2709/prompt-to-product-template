@@ -44,6 +44,11 @@ Each part is a class in `app/globals.css`. Reuse these before you make anything 
 | Answer | `.answer`, `.answer-text` | Where the answer shows |
 | Small text | `.label`, `.hint`, `.notice` | Labels, hints and notes |
 | Error box | `.state` | What went wrong and what to do next |
+| Make it yours | `.yours`, `.yours-live` | The panel where someone types their own problem and tries it |
+| Agent steps | `.steps`, `.step-tool` | What the agent looked up, folded under the answer |
+| Approval card | `.pending`, `.pending-title` | The action the agent wants to take, with Approve and Turn down |
+| Outcome | `.outcome` | What happened after Approve or Turn down |
+| Photo and voice | `.media`, `.thumb` | Add a photo, Speak, and the photo preview |
 
 ## Rules
 

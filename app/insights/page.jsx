@@ -3,6 +3,7 @@ import { currentUser, isOwner } from '../../lib/session.js';
 import { EVENTS } from '../../lib/analytics.js';
 import { getInsights } from '../../lib/insights.js';
 import { summarize, formatUsd } from '../../lib/traces.js';
+import { listActions } from '../../lib/agent/actions.js';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: `Insights · ${settings.productName}`, robots: { index: false } };
@@ -35,6 +36,10 @@ export default async function Insights() {
   const { counts, feedback, cap } = data;
   const traces = data.traces || [];
   const sum = summarize(traces);
+  let actions = [];
+  try {
+    actions = await listActions(20);
+  } catch {}
 
   return (
     <main className="page prose wide">
@@ -82,6 +87,17 @@ export default async function Insights() {
             ))}
           </ol>
         </>
+      )}
+
+      <h2>Actions people approved</h2>
+      {actions.length === 0 ? (
+        <p>No approved actions yet. Which action ran and when shows here, never the message itself.</p>
+      ) : (
+        <ul className="feedback-list">
+          {actions.map((a, i) => (
+            <li key={i}><b>{a.action}</b> · {a.status === 'dry-run' ? 'dry run, nothing sent' : a.status} · {String(a.at).slice(0, 16).replace('T', ' ')} UTC</li>
+          ))}
+        </ul>
       )}
 
       <h2>Latest feedback</h2>

@@ -83,3 +83,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 .trace-list{padding-left:20px}
 .trace-list summary{cursor:pointer;overflow-wrap:anywhere}
 .trace-steps{margin:8px 0 12px;padding-left:20px;font-size:14px}
+/* Make it yours, the agent's steps and the approval card */
+.yours{margin-bottom:20px}
+.yours summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;list-style:none}
+.yours summary::-webkit-details-marker{display:none}
+.yours summary::before{content:"+";font:600 18px/1 var(--sans);color:var(--brand)}
+.yours details[open] summary::before{content:"−"}
+.yours-form{display:grid;gap:14px;margin-top:18px}
+.yours-field input{width:100%;min-height:44px;font:400 15px/1.4 var(--sans);color:var(--ink);background:var(--canvas);border:1px solid var(--ink-15);border-radius:12px;padding:10px 14px}
+.yours-live h2{font:400 clamp(1.6rem,5vw,2.4rem)/1 var(--display);text-transform:uppercase;margin:.3em 0 .2em}
+.yours-live .actions{flex-wrap:wrap}
+.steps{margin-top:16px}
+.steps summary{cursor:pointer}
+.steps ol{margin:10px 0 0;padding-left:20px;font-size:14px}
+.step-tool{font:600 13px/1.4 ui-monospace,Menlo,monospace}
+.pending{margin-top:18px;border:1px solid var(--ink-15);border-left:4px solid var(--brand);border-radius:16px;padding:16px 20px;background:var(--canvas)}
+.pending-title{font-weight:600;margin:6px 0 10px}
+.pending dl{margin:0 0 12px;display:grid;gap:8px}
+.pending dt{font:600 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-60)}
+.pending dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pending .actions{flex-wrap:wrap}
+.outcome{margin:14px 0 0;font-size:14px;border-radius:12px;background:var(--brand-bg);padding:10px 14px}
+.media{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--ink-15)}
+body[data-brief] .hero{display:none}
+body[data-brief] .yours-live h2{font-size:clamp(2.2rem,8vw,3.6rem)}
