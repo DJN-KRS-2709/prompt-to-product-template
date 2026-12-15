@@ -6,7 +6,7 @@
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
 // The A/B: npm run answers -- <link> --compare asks your compare model (app/config.js) instead, and saves in evals/answers-compare/.
 // If sign-in or the rate limit is on, the live link needs OWNER_TOKEN: the same value on Vercel and in .env.local.
-import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -31,6 +31,15 @@ if (files.length === 0) {
   process.exit(0);
 }
 await mkdir(answersDir, { recursive: true });
+// An answer whose example or guardrail test is gone (Lab 3 deletes the starter's examples) would still be scored. Remove it.
+const keep = new Set(files.map((f) => f.out));
+for (const f of await readdir(answersDir)) {
+  const md = f.replace(/\.actions\.json$/, '.md');
+  if (f !== 'README.md' && (f.endsWith('.md') || f.endsWith('.actions.json')) && !keep.has(md)) {
+    await unlink(path.join(answersDir, f));
+    console.log(`${f}: removed, its example is gone.`);
+  }
+}
 // Time, tokens and cost for each answer, for the cost and time line in npm run eval.
 const runsFile = path.join(root, 'evals', compare ? 'runs-compare.json' : 'runs.json');
 const runs = {};
