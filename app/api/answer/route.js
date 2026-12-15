@@ -12,6 +12,7 @@ import { costUsd, makeTrace, saveTrace } from '../../../lib/traces.js';
 import { loadRecords } from '../../../lib/agent/data.js';
 import { canReachAI } from '../../../lib/agent/gateway.js';
 import { instructionsFor, runAgent, sampleRun } from '../../../lib/agent/run.js';
+import { holdPending } from '../../../lib/agent/pending.js';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -145,6 +146,17 @@ export async function POST(request) {
   }
   delete result.guard;
   delete result.executed;
+  // Any proposed action stays on the server; the screen gets only an id to approve with (lib/agent/pending.js).
+  if (result.pending?.length) {
+    try {
+      result.pending = await holdPending(result, { brief: settings.allowBrowserBrief ? body.brief : null });
+    } catch (err) {
+      console.error('Could not hold the action:', err?.message || err);
+      result.pending = [];
+      result.notice = [result.notice, 'The proposed action could not be held for approval, so it was dropped.'].filter(Boolean).join(' ');
+    }
+  }
+  delete result.messages;
   if (features.analytics) await track('answer_shown');
   if (features.accounts && features.saveHistory && user) {
     try {

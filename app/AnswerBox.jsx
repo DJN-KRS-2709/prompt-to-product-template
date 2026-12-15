@@ -93,7 +93,8 @@ export default function AnswerBox({ settings, features, signedIn, examples, agen
     const res = await fetch('/api/actions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: result.mode, messages: result.messages, brief, decision: { approvalId: p.approvalId, approved, action: p.action, input: p.input } }),
+      // Only the id goes back. The server runs what it saved for that id, once (lib/agent/pending.js).
+      body: JSON.stringify({ decision: { approvalId: p.approvalId, approved } }),
     });
     let data;
     try {
