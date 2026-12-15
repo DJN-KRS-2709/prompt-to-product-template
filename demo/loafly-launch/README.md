@@ -1,7 +1,5 @@
 # Loafly launch kit
 
-Your coding agent reads this folder in Lab 1 and Lab 2, along with `spec/loafly-brief.md`.
+The worked example from the 5-minute Loafly demo at the start of Session 1: three people, three asks, three launch pages, in this brand. It sits here with `spec/loafly-brief.md` so you can see the shape of a good brief and launch kit.
 
-Use `brand.md`, `copy.md`, and `assets/loafly-jar.png` to build the launch pages in `public/prototypes/`. Use this brand, not `DESIGN.md`. The course design is for the app later, not for these pages.
-
-In Lab 1 you pick one voice (Marketing, Legal, or Founder) and build that page. In Lab 2 you look at all three voices in `spec/voices.md`, write a hypothesis, and build your hypothesis page.
+Your own labs never build Loafly. From Lab 1 on you work on your own problem, in your own words. Your coding agent reads this folder only when you ask it to compare your work with the example.

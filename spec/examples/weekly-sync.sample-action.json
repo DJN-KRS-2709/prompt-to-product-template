@@ -1,0 +1,8 @@
+{
+  "action": "send_follow_up",
+  "input": {
+    "to": "Tess Calloway, Otto Brimley, Wren Ashby",
+    "subject": "Recap: weekly sync",
+    "body": "Hi all. Decided: test shorter copy on onboarding step 3 before any engineering work. Tess: new copy, early next week. Otto: last month's numbers, no date given. Wren: did the spring A/B test already try this?"
+  }
+}

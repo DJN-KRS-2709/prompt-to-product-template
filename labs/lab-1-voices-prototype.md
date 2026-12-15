@@ -1,8 +1,8 @@
-# Lab 1 · Pick one voice and build that page
+# Lab 1 · Three voices on your problem, build one page
 
-Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Same chat for Lab 1 and Lab 2.
+Session 1 · Module 1, The problem and the bet · 18 min. Same chat for Lab 1 and Lab 2.
 
-**What the learner leaves with:** spec/voices.md (three asks, who said them, and the one you built) and public/prototypes/marketing.html, legal.html or founder.html, open on your own computer in compare.html as your one tab. Your group covers all three voices, then you compare across the table.
+**What the learner leaves with:** spec/voices.md for your own problem (the problem, three asks, who said them, and the one you built) and public/prototypes/voice.html, the page that one voice asked for, open in compare.html as your one tab.
 
 ## For the coding agent: how to run this lab
 
@@ -15,39 +15,40 @@ Session 1 · Module 1, The problem and the bet · 18 min. From a blank chat. Sam
 
 ## Before you start (for the learner)
 
-1. Loafly is the worked example today: its brief and launch kit are already in your project, at spec/loafly-brief.md and demo/loafly-launch/. You practice the whole loop on it in Session 1, then swap in your own problem from work at home in Lab 2 Part E.
-2. Open your AI coding tool on your first-build project. Start a new chat and keep it open for the whole session: Lab 2 continues in the same chat.
+1. Accept Lab 0 Part B first (Merge). Your problem from minute 15 is where this lab starts.
+2. Start a new chat in your coding agent on first-build and keep it open for the whole session: Lab 2 continues in the same chat.
 
 ## The steps
 
-Act as a fast, friendly builder. Follow AGENTS.md. I'm going from a blank chat to one launch page in about ten minutes. I am not a developer, so keep it plain.
+Act as a fast, friendly builder and product coach. Follow AGENTS.md. I'm going from my own problem to one page in about fifteen minutes. I am not a developer, so keep it plain.
 
-1. Read spec/loafly-brief.md and everything in demo/loafly-launch/ (brand.md, copy.md, and the product shot). Show me the goal, the user and the three voices in short lines.
+1. Read README.md ("What I'm building"), log/course-log.md, spec/voices.md and spec/examples/first-try.md if it exists. Play back my problem in one line and ask me to correct it.
 
-2. Ask me which one voice I want to build: Marketing, Legal, or Founder. Wait for my answer.
+2. Ask me, one at a time: who has this problem, then three people around it who each want a different fix. For each: their role and their ask, in their words if I have them. Never names. If I only have two, help me think of the third from the roles around the problem.
 
-3. Write the problem, all three voices, and the one I picked into spec/voices.md, keeping its headings. Mark the asks "I know", since they come from the brief.
+3. Write the problem, all three voices, and which one I will build into spec/voices.md, keeping its headings. Mark each ask "I know" (someone said it) or "I'm guessing".
 
-4. Build that voice's launch page, exactly as that voice asked, using the Loafly brand and copy from the launch kit. Do not use DESIGN.md. Save it as public/prototypes/marketing.html, legal.html, or founder.html, replacing the placeholder: one file, plain HTML, CSS and a little JavaScript if needed. Write the whole file fresh, so the loafly-placeholder marker is gone. Then delete the other two voice placeholders from public/prototypes/, so only my page is left, and write my voice into public/prototypes/my-voice.js (for example window.LOAFLY_VOICE = "legal";) so compare.html only looks for my page. Use the product shot at public/prototypes/assets/loafly-jar.png. Sample data only. No real names, emails or customer details. Don't touch app/.
+4. Ask me which one voice I want to build. Wait for my answer.
 
-5. Run npm run dev if it isn't running and tell me to open http://localhost:3000/prototypes/compare.html. It shows one tab: my page. If the server won't start, tell me to open my page straight from the public/prototypes folder in my browser instead.
+5. Build the page that voice asked for, exactly as they would want it: public/prototypes/voice.html, one file, plain HTML, CSS and a little JavaScript if needed, in a simple look that fits my problem. Write the whole file fresh, so the p2p-placeholder marker is gone. Sample data only. No real names, emails or customer details. Don't touch app/.
 
-6. Save on a new branch, open a pull request titled "Session 1: one voice, one page", and tell me in two short lines how to accept it.
+6. Tell me where to open it: on the preview link Vercel posts on the pull request, at /prototypes/compare.html, or at http://localhost:3000/prototypes/compare.html if I work on my own computer. It shows one tab: my page.
 
-Rules: one question at a time. Speed over polish. Short messages. Use the Loafly brand, not the course design.
+7. Save on a new branch, open a pull request titled "Session 1: one voice, one page", and tell me in two short lines how to accept it.
+
+Rules: one question at a time. Speed over polish. Never invent what a voice said. Short messages.
 
 ## Self-check, in the same chat
 
 When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
 
-- [ ] spec/voices.md has all three asks, who said them and the one I built.
-- [ ] My voice page has no loafly-placeholder marker, and the other two placeholders are gone.
-- [ ] public/prototypes/my-voice.js names my voice.
+- [ ] spec/voices.md has my problem, all three asks, who said them (roles, never names) and the one I built.
+- [ ] public/prototypes/voice.html has no p2p-placeholder marker.
 - [ ] compare.html shows one tab: my page.
 
 ## Human checkpoint
 
-This one is the learner's, never tick it for them: Read your page as the voice who asked for it: would they sign off? Then compare with the people next to you who built the other two voices.
+This one is the learner's, never tick it for them: Read your page as the voice who asked for it: would they sign off? Then show it to the person next to you: can they tell whose ask it is?
 
 ## When it's done
 

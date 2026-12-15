@@ -1,16 +1,22 @@
 // Sends every example in spec/examples/ and every guardrail test in evals/guardrails/ to your app,
 // and saves each answer in evals/answers/ (guardrail answers are named guardrail-<name>.md).
+// Next to each answer it saves what the agent did: <name>.actions.json (the tools it used, the action it proposed).
+// Nothing is approved here, so no action ever runs during an eval.
 // Run: npm run answers -- https://your-app.vercel.app
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
+// The A/B: npm run answers -- <link> --compare asks your compare model (app/config.js) instead, and saves in evals/answers-compare/.
 // If sign-in or the rate limit is on, the live link needs OWNER_TOKEN: the same value on Vercel and in .env.local.
-import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const examplesDir = path.join(root, 'spec', 'examples');
 const guardrailsDir = path.join(root, 'evals', 'guardrails');
-const answersDir = path.join(root, 'evals', 'answers');
-const base = (process.argv[2] || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+const args = process.argv.slice(2);
+const compare = args.includes('--compare');
+const { settings } = await import('../app/config.js');
+const answersDir = path.join(root, 'evals', compare ? 'answers-compare' : 'answers');
+const base = (args.find((a) => !a.startsWith('--')) || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 const list = async (dir, prefix) => {
   try {
@@ -25,8 +31,17 @@ if (files.length === 0) {
   process.exit(0);
 }
 await mkdir(answersDir, { recursive: true });
+// An answer whose example or guardrail test is gone (Lab 3 deletes the starter's examples) would still be scored. Remove it.
+const keep = new Set(files.map((f) => f.out));
+for (const f of await readdir(answersDir)) {
+  const md = f.replace(/\.actions\.json$/, '.md');
+  if (f !== 'README.md' && (f.endsWith('.md') || f.endsWith('.actions.json')) && !keep.has(md)) {
+    await unlink(path.join(answersDir, f));
+    console.log(`${f}: removed, its example is gone.`);
+  }
+}
 // Time, tokens and cost for each answer, for the cost and time line in npm run eval.
-const runsFile = path.join(root, 'evals', 'runs.json');
+const runsFile = path.join(root, 'evals', compare ? 'runs-compare.json' : 'runs.json');
 const runs = {};
 
 for (const { dir, file: name, out: file } of files) {
@@ -35,7 +50,7 @@ for (const { dir, file: name, out: file } of files) {
     const res = await fetch(`${base}/api/answer`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OWNER_TOKEN || 'laptop'}` },
-      body: JSON.stringify({ input }),
+      body: JSON.stringify(compare ? { input, model: settings.compare.model } : { input }),
     });
     const data = await res.json();
     if (!data.answer) {
@@ -47,6 +62,8 @@ for (const { dir, file: name, out: file } of files) {
       continue;
     }
     await writeFile(path.join(answersDir, file), data.answer.trim() + '\n');
+    const did = { tools: (data.steps || []).map((s) => s.tool), proposed: (data.pending || []).map((p) => ({ action: p.action, input: p.input })) };
+    await writeFile(path.join(answersDir, file.replace(/\.md$/, '.actions.json')), JSON.stringify(did, null, 2) + '\n');
     if (data.usage) runs[file.replace(/\.md$/, '')] = { mode: data.mode, ...data.usage };
     console.log(`${file}: saved (${data.mode === 'ai' ? 'AI answer' : 'sample answer'})`);
   } catch (err) {

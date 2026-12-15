@@ -23,6 +23,15 @@ test('uses the database when the two Vercel variables are set', async () => {
   assert.ok([...fake.data.keys()].every((k) => k.startsWith('p2p:')), 'every key has the app prefix');
 });
 
+test('approvals held in the database run once', async () => {
+  const { savePending, takePending } = await import('../lib/agent/pending.js');
+  const id = await savePending({ mode: 'sample', action: 'send_note', input: { to: 'Mila' } });
+  const first = await takePending(id);
+  assert.equal(first.ok, true);
+  assert.deepEqual(first.item.input, { to: 'Mila' });
+  assert.equal((await takePending(id)).code, 'used');
+});
+
 test('a wrong token is an error, not silent data loss', async () => {
   process.env.KV_REST_API_TOKEN = 'wrong';
   const fresh = await import('../lib/store.js?wrong');
