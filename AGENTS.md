@@ -12,6 +12,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - "Let's start Lab N Part X" (for example "Lab 0 Part B") means open that lab and run only that part.
 - When they say "Self-check", read the "Self-check" list at the end of the lab and check each line against the files. Say pass or fix for each line, and fix what fails only after they say yes. Then point them to the lab's "Human checkpoint": that one is theirs, never tick it for them.
 - "Let's continue Lab N" means pick up where they stopped: check what is already filled in, say which step you resume from, then go on.
+- When they say "Coach", read `.agents/skills/coach/SKILL.md` and follow it: score the project against `spec/rubric.md`, reply with the three-line verdict and add a row to `log/coach.md`.
 - Run one lab at a time. Never start the next lab on your own.
 - The lab files are course material. Don't edit, move or delete them, even if a lab asks you to change other files.
 
@@ -54,7 +55,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 ## Where things live
 - `labs/`: the course labs, one file each, and `labs/README.md`, the list.
 - `spec/brief.md`: the product brief. `spec/voices.md`: the three voices around their problem, the one they built, and whether the hypothesis page tests the hypothesis and the shared outcome. `spec/loafly-brief.md` and `demo/loafly-launch/`: the worked example from the Session 1 demo. Read them only when the person asks to compare with the example; never build Loafly. `spec/outcome-map.md`: the outcome map (what each voice needs, the shared outcome, the opportunities). `spec/bet.md`: the bet, written as a hypothesis. `spec/interviews.md`: notes from conversations.
-- `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format. It is the product's instructions, not an Agent Skill for you: Agent Skills are `SKILL.md` folders that teach a coding agent a task, and this project has none.
+- `skills/skill.md`: the AI skill, sent as the instructions with every request. Keep the headings Role, Task, Rules, Format. It is the product's instructions, not an Agent Skill for you. Agent Skills are `SKILL.md` folders that teach a coding agent a task: this project has one, `.agents/skills/coach/SKILL.md`.
 - `spec/examples/<name>.md`: real examples. `<name>.sample-answer.md`: the sample answer the screen shows when real AI is off or out of reach (a laptop without a key).
 - `DESIGN.md`: the design. Colors, type, shapes and the parts the screen reuses. Read it before any change to the look.
 - `app/config.js`: screen words, `useRealAI`, `allowBrowserBrief` (the Make it yours panel), the model, the `agent` (archetype, actions, steps, vision model), the production `features` and `limits`.
@@ -68,6 +69,10 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - `evals/checks.json`, `evals/rubric.md`, `evals/guardrails/`, `evals/answers/`, `evals/results.md`: the eval. `evals/judge.mjs`: the AI grader for `"type": "judge"` checks, with its verdicts in `evals/judgements.json` and the person's spot-check in `evals/spot-check.md`. Never fill in their spot-check column for them. `evals/runs.json`: time, tokens and cost per answer from `npm run answers`. `evals/answers/<name>.actions.json`: what the agent did for each answer (the tools it used, the action it proposed), scored by the action checks (`usedTool`, `proposedAction`, `noAction`, `actionNotContains`).
 - `lib/traces.js`: cost per answer and the trace of each answer, shown in /insights when `traces` is on.
 - `log/course-log.md`, `log/user-feedback.md`, `log/launch-checklist.md`, `log/prd.md`, `log/demo.md`, `log/next-30-days.md`: the course log and launch work.
+- `app/done/page.jsx`: the completion page (also the certificate), from `showcase` in `app/config.js` and `evals/score.json`. Private until `showcase.public` is true. `log/demo-video.md`: the 90-second demo video script.
+- `evals/ab.mjs`: the A/B against `settings.compare.model` (`npm run answers -- <link> --compare`, `npm run eval -- --compare`, `npm run ab`), written to `evals/ab.md`. `evals/score.json`: the numbers of the last `npm run eval`.
+- `.agents/skills/coach/SKILL.md`, `scripts/coach.mjs` (`npm run coach`), `spec/rubric.md` and `log/coach.md`: the course coach and its daily score. `log/ship-log.md`: one line a day of what shipped.
+- `.github/workflows/checks.yml`: lint, tests, build, the eval and the coach evidence on every pull request.
 - `scripts/doctor.mjs`: what's on and what's missing. `scripts/insights.mjs`: counts and feedback from the live link. `tests/`: checks for the production features, the compare tabs and the learner states after each lab.
 
 ## Next.js

@@ -1,0 +1,32 @@
+# Runs on every pull request: lint, tests, build, then your eval on the saved answers and the coach's evidence.
+# The eval step reports and never blocks, until you launch: in Lab 7 you change `continue-on-error: true` to false
+# on the eval step, so a failing eval stops the merge. It needs no key: AI grader checks show n/a here.
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Eval on the saved answers
+        continue-on-error: true
+        run: |
+          npm run eval | tee eval.txt
+          { echo '## Eval'; echo; cat evals/results.md; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q 'Overall: PASS' eval.txt
+      - name: Coach evidence
+        run: |
+          { echo '## Coach evidence'; echo; npm run --silent coach; } >> "$GITHUB_STEP_SUMMARY"
