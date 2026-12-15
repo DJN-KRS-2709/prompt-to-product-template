@@ -1,5 +1,7 @@
 // The agent template: the data connector, the one action and its approval, and the sample run.
 // The approval test runs the real AI SDK agent loop against a scripted mock model: no network, no key.
+// These tests use their own action and the data in tests/fixtures/data/, never your app/config.js or your data/,
+// so they keep passing after Lab 4 replaces the meeting example with your own data and action.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -9,9 +11,18 @@ import { MockLanguageModelV4 } from 'ai/test';
 import { parseCsv, toRecords, loadRecords, search } from '../lib/agent/data.js';
 import { validateAction, executeAction } from '../lib/agent/actions.js';
 import { runAgent, continueAgent, sampleRun, instructionsFor, briefSkill } from '../lib/agent/run.js';
-import { agent } from '../app/config.js';
+import { fileURLToPath } from 'node:url';
 
-const ACTIONS = agent.actions;
+const FIXTURE_DATA = fileURLToPath(new URL('./fixtures/data', import.meta.url));
+const ACTIONS = [
+  {
+    id: 'send_follow_up',
+    label: 'Send the follow-up',
+    description: 'Send the recap to the owners of the action items.',
+    fields: { to: 'Who gets it', subject: 'A one-line subject', body: 'The message' },
+  },
+];
+const fixtureRecords = () => loadRecords({ folder: FIXTURE_DATA, fresh: true, sheetCsvUrl: '' });
 const usage = { inputTokens: { total: 10, noCache: 10, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } };
 const call = (id, toolName, input) => ({ type: 'tool-call', toolCallId: id, toolName, input: JSON.stringify(input) });
 const reply = (content, unified = 'tool-calls') => ({ content, finishReason: { unified, raw: unified }, usage, warnings: [] });
@@ -39,8 +50,8 @@ test('CSV, Markdown and JSON become searchable records', () => {
   assert.equal(search([...csv, ...md], 'otto engineer')[0].id, 'team.csv#1');
 });
 
-test('the shipped data folder loads, and data/README.md is not data', async () => {
-  const records = await loadRecords({ fresh: true, sheetCsvUrl: '' });
+test('a data folder loads, and its README.md is not data', async () => {
+  const records = await fixtureRecords();
   assert.ok(records.some((r) => r.id.startsWith('team.csv')));
   assert.ok(!records.some((r) => r.id.startsWith('README')));
 });
@@ -70,7 +81,7 @@ test('an action needs every field, and without a webhook it is a dry run', async
 
 test('the agent proposes the action and it runs only after a person approves', async () => {
   const model = scriptedModel();
-  const opts = { model, instructions: 'Test.', records: await loadRecords({ fresh: true, sheetCsvUrl: '' }), actions: ACTIONS, maxSteps: 5 };
+  const opts = { model, instructions: 'Test.', records: await fixtureRecords(), actions: ACTIONS, maxSteps: 5 };
   const first = await runAgent({ input: 'Otto fixes the Android bug.', ...opts });
   assert.equal(first.pending.length, 1);
   assert.equal(first.pending[0].action, 'send_follow_up');
@@ -98,7 +109,7 @@ test('an approval for a call that was never proposed is refused', async () => {
 });
 
 test('sample mode has the same shape: steps, then the action waiting for approval', async () => {
-  const records = await loadRecords({ fresh: true, sheetCsvUrl: '' });
+  const records = await fixtureRecords();
   const example = { name: 'launch-check', sample: 'Recap.', action: { action: 'send_follow_up', input: { to: 'Otto Brimley', subject: 'Recap', body: 'Fix it.' } } };
   const out = sampleRun({ input: 'Otto and Ines talked about the launch.', example, records, actions: ACTIONS });
   assert.equal(out.answer, 'Recap.');
