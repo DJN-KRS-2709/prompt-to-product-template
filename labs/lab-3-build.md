@@ -25,7 +25,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
 
 0. Your first reply is a plan, in plan mode: read and plan, and change no file until I say "Go". Don't recap this lab and don't read me a checklist. Read the files above and spec/examples/ first. Then answer once, in this shape: one line on what my hypothesis page promises (its headline, how a person gives their input, what the answer looks like, its one signup); one line each on my hypothesis, my skill and my "## About my product" section in AGENTS.md; then a plan of at most six bullets for turning the page into the real screen, including which pieces of the page you will build for real, which examples you will use and which screen words you will change. End with "Go?" and nothing else. That is the only stop before the build. If I answer with a change instead of "Go", make it, show the plan again and ask "Go?" again. After "Go", do steps 1 to 6 without asking me anything else.
 
-1. Look in spec/examples/. The starter's three meeting examples are launch-check, pricing-chat and weekly-sync. If it holds my own examples besides those, each with a .sample-answer.md, use them and tell me how many there are. Otherwise ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
+1. Look in spec/examples/. The starter's three launch sync examples are launch-check, pricing-chat and weekly-sync. If it holds my own examples besides those, each with a .sample-answer.md, use them and tell me how many there are. Otherwise ask me for my real examples one at a time (three to five). If one contains names, email addresses, phone numbers or customer details, stop and ask me to replace them. Save each as spec/examples/<short-name>.md.
 
 2. Make sure every one of my examples has a sample answer. If one is missing, write the answer my product should give, following skills/skill.md exactly, and save it next to it as spec/examples/<short-name>.sample-answer.md. These sample answers are the screen's fallback when real AI is out of reach, and the baseline your eval compares against. If you wrote any, show me one and ask if it looks right.
 
@@ -38,7 +38,7 @@ You are my builder. I am the product person, you write the code. Follow AGENTS.m
    - Put the rules in lib/ with a test in tests/. If a set of picks has no written sample answer, write the rule that builds one from skills/skill.md, so every pick shows an answer.
    Keep one call to /api/answer, the agent's steps and the approval card under the answer (lib/agent/ stays as it is), the sample notice, useRealAI, and sign-in, history, feedback and the error states working. Set allowBrowserBrief: false in app/config.js: my brief now lives in my files. Do not touch features, limits or the agent block (Lab 4 does).
 
-4. Delete the starter's three meeting examples (launch-check, pricing-chat, weekly-sync and their sample answers) from spec/examples/ once mine are in.
+4. Delete the starter's three launch sync examples (launch-check, pricing-chat, weekly-sync, with their .sample-answer.md and .sample-action.json files) from spec/examples/ once mine are in. My examples have no sample action yet, so the approval card stays hidden until Lab 4 gives my product its action.
 
 5. Run npm run lint, npm test and npm run build. Fix anything that fails.
 
@@ -59,9 +59,9 @@ Short messages.
 When the learner says "Self-check", check each line against the files and say pass or fix. Fix what fails only after they say yes.
 
 - [ ] The screen asks and answers the way my hypothesis page does, not just new words in app/config.js.
-- [ ] Three to five of my examples are in spec/examples/, each with a sample answer, and the starter's meeting examples are gone.
+- [ ] Three to five of my examples are in spec/examples/, each with a sample answer, and the starter's launch sync examples are gone.
 - [ ] Any hard line from my brief is enforced in code, with a test in tests/.
-- [ ] allowBrowserBrief is false in app/config.js, and the approval card still shows under the answer.
+- [ ] allowBrowserBrief is false in app/config.js, and the approval card code is still under the answer in app/AnswerBox.jsx (it shows again when Lab 4 adds my action).
 - [ ] npm run lint, npm test and npm run build pass.
 
 ## Human checkpoint
