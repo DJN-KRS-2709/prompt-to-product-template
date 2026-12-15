@@ -11,7 +11,9 @@ import { key, graderPrompt, parseVerdict, readSpotChecks, spotCheckFile, agreeme
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const evalsDir = path.join(root, 'evals');
-const answersDir = path.join(evalsDir, 'answers');
+// npm run eval -- --compare scores evals/answers-compare/ (the A/B) into evals/results-compare.md and score-compare.json.
+const compareRun = process.argv.includes('--compare');
+const answersDir = path.join(evalsDir, compareRun ? 'answers-compare' : 'answers');
 const readJson = async (file, fallback) => {
   try {
     return JSON.parse(await readFile(path.join(evalsDir, file), 'utf8'));
@@ -24,7 +26,7 @@ const config = await readJson('checks.json', {});
 const checks = config.checks || [];
 const minPassRate = config.passing?.minPassRate ?? 0.8;
 const judgements = await readJson('judgements.json', {});
-const runs = await readJson('runs.json', {});
+const runs = await readJson(compareRun ? 'runs-compare.json' : 'runs.json', {});
 const canGrade = Boolean(process.env.AI_GATEWAY_API_KEY);
 const graderModel = process.env.AI_GRADER_MODEL || settings.model;
 
@@ -157,12 +159,18 @@ const summary = [
 const questions = checks.map((c) => `- **${c.id}**${c.mustNever ? ' (must never happen)' : ''}${c.type === 'judge' ? ' (AI grader)' : ''}: ${c.question}`).join('\n');
 const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
+// The numbers your completion page (/done) and npm run ab read.
+await writeFile(path.join(evalsDir, compareRun ? 'score-compare.json' : 'score.json'), JSON.stringify({
+  passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict,
+  avgCost: s.count ? s.avgCost : null, avgMs: s.count ? s.avgMs : null, model: compareRun ? settings.compare?.model : settings.model, scoredAt: new Date().toISOString(),
+}, null, 2) + '\n');
+
 await writeFile(
-  path.join(evalsDir, 'results.md'),
+  path.join(evalsDir, compareRun ? 'results-compare.md' : 'results.md'),
   `# Eval results\n\nScored ${stamp} UTC by evals/score.mjs.\n\n${questions}\n\n${table}\n\n${summary.replace(/\n/g, '\n\n')}\n`,
 );
 
 console.log(table);
 console.log('');
 console.log(summary);
-console.log('\nSaved to evals/results.md');
+console.log(`\nSaved to evals/${compareRun ? 'results-compare.md' : 'results.md'}`);

@@ -12,7 +12,9 @@
     "doctor": "node --env-file-if-exists=.env.local scripts/doctor.mjs",
     "answers": "node --env-file-if-exists=.env.local evals/collect.mjs",
     "eval": "node --env-file-if-exists=.env.local evals/score.mjs",
-    "insights": "node --env-file-if-exists=.env.local scripts/insights.mjs"
+    "insights": "node --env-file-if-exists=.env.local scripts/insights.mjs",
+    "ab": "node evals/ab.mjs",
+    "coach": "node scripts/coach.mjs"
   },
   "engines": {
     "node": ">=22"

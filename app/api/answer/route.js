@@ -111,7 +111,9 @@ export async function POST(request) {
     }
     try {
       const skill = await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8');
-      const model = image ? agent.visionModel : process.env.AI_GATEWAY_MODEL || settings.model;
+      // The A/B (npm run ab): only your eval script, with OWNER_TOKEN, may ask for the compare model. Nobody else can.
+      const compare = ownerScript && body.model && body.model === settings.compare?.model;
+      const model = image ? agent.visionModel : compare ? settings.compare.model : process.env.AI_GATEWAY_MODEL || settings.model;
       const instructions = instructionsFor({ skill, brief: settings.allowBrowserBrief ? body.brief : null, archetype: agent.archetype, actions: agent.actions });
       const out = await runAgent({ input, image, model, instructions, records, actions: agent.actions, maxSteps: agent.maxSteps, maxOutputTokens: settings.maxOutputTokens });
       usage = out.usage;
@@ -127,7 +129,8 @@ export async function POST(request) {
   const id = randomUUID();
   const ms = Date.now() - started;
   // Cost and time for this one answer: the screen can ignore them, npm run answers saves them for the eval.
-  result.usage = { ms, inputTokens: usage?.inputTokens ?? 0, outputTokens: usage?.outputTokens ?? 0, cost: costUsd(usage, settings.price) };
+  const price = result.model && result.model === settings.compare?.model ? settings.compare.price : settings.price;
+  result.usage = { ms, inputTokens: usage?.inputTokens ?? 0, outputTokens: usage?.outputTokens ?? 0, cost: costUsd(usage, price) };
   if (features.traces) {
     try {
       const skillText = result.mode === 'ai' ? await readFile(path.join(process.cwd(), 'skills', 'skill.md'), 'utf8') : '';

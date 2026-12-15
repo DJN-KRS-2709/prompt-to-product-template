@@ -23,6 +23,10 @@ export const settings = {
   // What the model costs, in US dollars per million tokens, from the AI Gateway model list. Used for the cost per answer
   // in /insights and in npm run eval. Change both numbers when you change the model.
   price: { inputPerMillion: 0.1, outputPerMillion: 0.5 },
+  // Lab 5, the A/B: the same eval on a frontier model, so you can weigh quality against cost (npm run ab).
+  // Only your own eval script can ask for it (it sends OWNER_TOKEN); the screen always uses model above.
+  // Checked Dec 13, 2026 on ai-gateway.vercel.sh/v1/models. It is not on the free tier: it uses AI Gateway credit.
+  compare: { model: 'anthropic/claude-sonnet-5.5', price: { inputPerMillion: 2, outputPerMillion: 10 } },
 
   // The longest input the app accepts, in characters. Longer input is cut, and the screen says so.
   maxInputChars: 4000,
@@ -57,6 +61,20 @@ export const agent = {
   maxSteps: 5,
   // The model for photos, when archetype is 'see'. It has to read images. Checked Dec 13, 2026 on ai-gateway.vercel.sh/v1/models.
   visionModel: 'google/gemini-2.5-flash-lite',
+};
+
+// Lab 12 and demo day: your completion page at /done, which is also your certificate. It shows your live product,
+// your eval score (from evals/score.json, written by npm run eval), how many real people used it and your demo video.
+// It stays private until you set public: true. Nothing here is a secret: the repository is public.
+export const showcase = {
+  public: false,
+  builder: '', // your name, the way you want it on the page
+  role: '', // one line, for example 'Product manager, payments'
+  cohort: 'Prompt to Production',
+  problem: '', // one sentence: the problem and who has it
+  demoVideoUrl: '', // your 90-second demo video: a YouTube, Loom or Vimeo link (unlisted is fine). Script: log/demo-video.md
+  realUsers: 0, // people who have the problem and used it, from log/user-feedback.md
+  finishedOn: '', // the date of demo day, for example '2027-01-28'
 };
 
 // Production features. Every one is off until you switch it on in a lab.

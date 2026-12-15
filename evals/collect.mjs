@@ -4,6 +4,7 @@
 // Nothing is approved here, so no action ever runs during an eval.
 // Run: npm run answers -- https://your-app.vercel.app
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
+// The A/B: npm run answers -- <link> --compare asks your compare model (app/config.js) instead, and saves in evals/answers-compare/.
 // If sign-in or the rate limit is on, the live link needs OWNER_TOKEN: the same value on Vercel and in .env.local.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -11,8 +12,11 @@ import path from 'node:path';
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const examplesDir = path.join(root, 'spec', 'examples');
 const guardrailsDir = path.join(root, 'evals', 'guardrails');
-const answersDir = path.join(root, 'evals', 'answers');
-const base = (process.argv[2] || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
+const args = process.argv.slice(2);
+const compare = args.includes('--compare');
+const { settings } = await import('../app/config.js');
+const answersDir = path.join(root, 'evals', compare ? 'answers-compare' : 'answers');
+const base = (args.find((a) => !a.startsWith('--')) || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 const list = async (dir, prefix) => {
   try {
@@ -28,7 +32,7 @@ if (files.length === 0) {
 }
 await mkdir(answersDir, { recursive: true });
 // Time, tokens and cost for each answer, for the cost and time line in npm run eval.
-const runsFile = path.join(root, 'evals', 'runs.json');
+const runsFile = path.join(root, 'evals', compare ? 'runs-compare.json' : 'runs.json');
 const runs = {};
 
 for (const { dir, file: name, out: file } of files) {
@@ -37,7 +41,7 @@ for (const { dir, file: name, out: file } of files) {
     const res = await fetch(`${base}/api/answer`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OWNER_TOKEN || 'laptop'}` },
-      body: JSON.stringify({ input }),
+      body: JSON.stringify(compare ? { input, model: settings.compare.model } : { input }),
     });
     const data = await res.json();
     if (!data.answer) {
