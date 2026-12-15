@@ -33,7 +33,7 @@ The launch gate comes first, as AGENTS.md says: npm run answers -- <my live link
 
 4. A browser agent tests it like a stranger. Use your browser tool (Claude in Chrome, the Codex or Cursor browser). If you have none, add the Playwright MCP server (npx @playwright/mcp@latest in your MCP settings) and use that. Open the preview link yourself and do three things: one real example start to finish including Approve, an empty input, and the limit. Tell me what broke, with a screenshot of each. Fix what broke before step 5.
 
-5. From now on a failing eval stops a merge: in .github/workflows/checks.yml, change continue-on-error: true to false on the "Eval on the saved answers" step. Run npm run lint, npm test, npm run build and npm run doctor. If doctor says the database is missing and saveHistory is off, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
+5. From now on a failing eval stops a merge: in .github/workflows/checks.yml, change continue-on-error: true to false on the "Eval on the saved answers" step. Run npm run lint, npm test, npm run build and npm run doctor. If my live link shows the "No database connected yet" warning, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
 
 6. Under "What it costs" in spec/bet.md, add one line: my daily cap in answers and tokens, the average cost per answer from the last npm run eval, and what a full day at the cap would cost.
 

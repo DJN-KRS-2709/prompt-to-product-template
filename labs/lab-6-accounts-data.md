@@ -23,7 +23,7 @@ Session 3 · Module 3, Make it trustworthy · 30 min. 15 min to decide and switc
 
 Keep being my builder. Follow AGENTS.md. Read spec/brief.md, the features and limits in app/config.js, and README.md (Production switches) first.
 
-1. Explain in four short lines: sign-in (an account proves who someone is, through GitHub or Google, so I never store passwords), the signed cookie that remembers them, the database (where saved answers live: a free Upstash Redis database that Vercel connects for me) and what each switch in app/config.js does: accounts, requireSignIn, saveHistory.
+1. Explain in four short lines: sign-in (an account proves who someone is, through GitHub or Google, so I never store passwords), the signed cookie that remembers them, the database (the free Upstash Redis database connected since Lab 0, which already holds approvals and limits, now holds saved answers too) and what each switch in app/config.js does: accounts, requireSignIn, saveHistory.
 
 2. Ask me, one at a time: who should be able to use my product (anyone with the link, or signed-in people only)? Should people see their last answers again? Use my brief's "Who can use it, and what it keeps" section as the starting point. If I say nobody needs to sign in and nothing needs to be kept, skip to step 7.
 
@@ -31,7 +31,7 @@ Keep being my builder. Follow AGENTS.md. Read spec/brief.md, the features and li
 
 4. Sign-in on the live link. Ask which provider fits my users: GitHub (quickest) or Google (most people have it). Walk me through creating the OAuth app, one step at a time, waiting for me after each. The callback URL is <my link>/api/auth/callback. Then tell me which names to add on Vercel (Project, Settings, Environment Variables, Production): AUTH_PROVIDER, the client ID and secret names from .env.example, AUTH_SECRET (tell me how to make one: openssl rand -hex 32 in a terminal, or any password manager's 64-character generator) and OWNER_EMAILS (my own sign-in email). I paste the values there myself. Never ask me for them.
 
-5. The database (only if saveHistory is on): walk me through Vercel, my project, Storage, Upstash for Redis, free plan, Connect Project. Vercel sets KV_REST_API_URL and KV_REST_API_TOKEN itself.
+5. The database (only if saveHistory is on): check log/course-log.md says "Database: connected" and my live link shows no "No database connected yet" warning. If it does, walk me through Vercel, my project, Storage, Upstash for Redis, free plan, Connect Project. Vercel sets KV_REST_API_URL and KV_REST_API_TOKEN itself.
 
 6. Open a pull request titled "Session 3: accounts and saved data". After I merge it, ask me to open my link in a private window, sign in, ask once, reload, and check the answer is still under "Your last answers". If sign-in fails, use the message on the screen and the Vercel logs to find the one missing setting.
 

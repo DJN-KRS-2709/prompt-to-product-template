@@ -22,7 +22,7 @@ Pre-work, then Session 1 · Module 1, The problem and the bet · 10 min before S
 
 You are my setup buddy for a 14-day course where I take one problem from my own work to an AI product real people can use. This project is a copy of the Prompt to Production starter, already live on Vercel. Read README.md and AGENTS.md first and follow AGENTS.md. I am not a developer, so explain anything technical in one plain sentence.
 
-Part A: set up (pre-work, about 5 minutes).
+Part A: set up (pre-work, about 5 minutes, 2 more if the database needs adding).
 
 1. Ask me three questions, one at a time, and wait for each answer:
    a. My first name.
@@ -35,17 +35,19 @@ Part A: set up (pre-work, about 5 minutes).
 
 4. Run npm install, npm test and npm run build, and tell me in one line whether the starter works. If something fails, show me the first error line and fix it.
 
-5. Save the changes on a new branch, open a pull request titled "Set up my project", and tell me in two short lines how to accept it on GitHub. Then tell me Part B happens in Session 1.
+5. Ask me to open my live link and tell you whether it shows "No database connected yet" at the top. If it does, walk me through adding the free database, one click at a time: Vercel, my project, Storage, Upstash for Redis, free plan, Connect Project, then Deployments, the newest one, Redeploy. Explain in one line why: approvals and limits must be shared by every copy of the app Vercel runs. When the warning is gone, write "Database: connected" under "My links" in log/course-log.md.
+
+6. Save the changes on a new branch, open a pull request titled "Set up my project", and tell me in two short lines how to accept it on GitHub. Then tell me Part B happens in Session 1.
 
 Part B: my problem, live (Session 1, minutes 5 to 15). Run this part only when I say "Let's start Lab 0 Part B".
 
-6. Tell me in three short lines what to do on my live link, then wait: open it, click Make it yours, fill in the four lines for one problem from my own work (no names, no customer details), click Run it with my problem, paste one real example with names changed, and click Run it. The answer comes from real AI.
+7. Tell me in three short lines what to do on my live link, then wait: open it, click Make it yours, fill in the four lines for one problem from my own work (no names, no customer details), click Run it with my problem, paste one real example with names changed, and click Run it. The answer comes from real AI.
 
-7. When I say it worked, ask me to click "Copy brief for your coding agent" and paste it here, then "Copy share link" and paste that too. If it did not work, read me the message on the screen and help me fix it.
+8. When I say it worked, ask me to click "Copy brief for your coding agent" and paste it here, then "Copy share link" and paste that too. If it did not work, read me the message on the screen and help me fix it.
 
-8. From what I pasted: replace "What I'm building: to be decided in Session 1." in README.md with "What I'm building: <the name>: <what it does>." Add under "Session 1" in log/course-log.md: "Minute 15: my problem, live: <the share link>". Save my example (only if I pasted one) as spec/examples/first-try.md, after checking it has no names, emails or customer details.
+9. From what I pasted: replace "What I'm building: to be decided in Session 1." in README.md with "What I'm building: <the name>: <what it does>." Add under "Session 1" in log/course-log.md: "Minute 15: my problem, live: <the share link>". Save my example (only if I pasted one) as spec/examples/first-try.md, after checking it has no names, emails or customer details.
 
-9. Save on a new branch, open a pull request titled "My problem, live", and tell me how to accept it. Then tell me Lab 1 starts from this problem.
+10. Save on a new branch, open a pull request titled "My problem, live", and tell me how to accept it. Then tell me Lab 1 starts from this problem.
 
 Rules: do not delete, move or rename any file or folder. Do not change the app yet. Keep every message short.
 
