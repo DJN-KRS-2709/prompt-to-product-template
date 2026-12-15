@@ -80,6 +80,8 @@ Every switch is in `app/config.js` and starts off. Each one works on your laptop
 
 Your own scripts on the live link (`npm run answers`, `npm run insights`) need `OWNER_TOKEN`: one long random value, set on Vercel and in your `.env.local`. It gets your eval runs past sign-in and the rate limit. The spend cap still counts them.
 
+The rate limit counts each visitor by the address Vercel gives it. Off Vercel, a visitor could fake that address, so the app counts everyone as one visitor there, unless you set `TRUST_PROXY=1` behind your own proxy.
+
 ## Commands
 
 You rarely need these yourself. Your AI coding tool runs them for you.
