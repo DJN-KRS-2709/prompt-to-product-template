@@ -2,7 +2,7 @@
 
 Before Session 4, on your own · Module 4, Learn from real users, then show it · 20 min, on your own. On your own after Session 3. New chat for Labs 7, 8 and 9. It starts with the launch gate: your eval must pass first.
 
-**What the learner leaves with:** Your eval passing the launch gate, then rateLimit and spendCap on in app/config.js with limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
+**What the learner leaves with:** Your eval passing the launch gate, then rateLimit and spendCap (on since Lab 0) set to limits that fit your users, every error state tried and worded with a next step, and a cost line in spec/bet.md.
 
 ## For the coding agent: how to run this lab
 
@@ -27,11 +27,11 @@ The launch gate comes first, as AGENTS.md says: npm run answers -- <my live link
 
 1. Explain in three short lines: a rate limit (each person gets a number of answers per few minutes, so one person or script can't use it all), a spend cap (a daily ceiling for the whole app, so a busy day or misuse can't run up the AI bill), and why both are counted in the database on Vercel.
 
-2. Ask me how many answers one real person needs in ten minutes, and how many people I expect on a busy day. Suggest numbers for limits in app/config.js: answersPerWindow, windowMinutes, answersPerDay, tokensPerDay. Explain tokensPerDay in one line (a token is about three quarters of a word; each answer uses the skill, the input and the answer). Switch on rateLimit and spendCap.
+2. Ask me how many answers one real person needs in ten minutes, and how many people I expect on a busy day. Suggest numbers for limits in app/config.js: answersPerWindow, windowMinutes, answersPerDay, tokensPerDay. Explain tokensPerDay in one line (a token is about three quarters of a word; each answer uses the skill, the input and the answer). rateLimit and spendCap are on from the start with small numbers, because your link is public from minute 15. Set the numbers that fit my users.
 
 3. Open a draft pull request and walk me through every error state on its preview link (on my own computer: npm run dev and localhost), one at a time, and show me what the screen says: empty input, an input longer than settings.maxInputChars, going over the rate limit (set answersPerWindow to 2 for the test, then back), and the spend cap (set answersPerDay to 1 for the test, then back). For each, ask me: does the message say what happened and what to do next, in words my users use? Reword any that don't, in app/api/answer/route.js or app/AnswerBox.jsx, without changing how the limits work.
 
-4. A second pair of eyes. If you have a browser (a browser tool, Claude in Chrome, the Codex or Cursor browser, or the Playwright MCP server), open the preview link yourself and test it like a stranger: one real example start to finish, an empty input, the limit. Tell me what broke, with a screenshot. If you have no browser, say so in one line and go on.
+4. A browser agent tests it like a stranger. Use your browser tool (Claude in Chrome, the Codex or Cursor browser). If you have none, add the Playwright MCP server (npx @playwright/mcp@latest in your MCP settings) and use that. Open the preview link yourself and do three things: one real example start to finish including Approve, an empty input, and the limit. Tell me what broke, with a screenshot of each. Fix what broke before step 5.
 
 5. From now on a failing eval stops a merge: in .github/workflows/checks.yml, change continue-on-error: true to false on the "Eval on the saved answers" step. Run npm run lint, npm test, npm run build and npm run doctor. If doctor says the database is missing and saveHistory is off, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
 

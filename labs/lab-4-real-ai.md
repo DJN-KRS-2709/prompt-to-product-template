@@ -22,7 +22,7 @@ Session 2 · Module 2, Build the core AI feature · 20 min. Same chat as Lab 3. 
 
 Keep being my builder. Follow AGENTS.md. Read app/config.js (the agent block), lib/agent/, data/README.md, spec/brief.md and skills/skill.md first. Real AI is already on. Now my product gets my data and one action.
 
-1. In one short paragraph, explain what changes: today the AI answers from what people type. After this lab it can look things up in my data with a tool, and propose one action. The action never runs on its own: the screen shows it and a person clicks Approve or Turn down. Explain a tool in one sentence (something the AI can ask the app to do, like search a list).
+1. In one short paragraph, explain what changes: today the AI answers from what people type. After this lab it can look things up in my data with a tool, and propose one action. The action never runs on its own: the screen shows it and a person clicks Approve or Turn down. Approve sends back only an id; the server keeps what the agent proposed and runs exactly that, once (lib/agent/pending.js), so nobody can edit or replay an approval. Never change that. Explain a tool in one sentence (something the AI can ask the app to do, like search a list).
 
 2. Ask me which kind of product mine is, and explain each in one line: an agent that acts (it answers, then proposes the action), a copilot on my data (it answers from my data and names where each fact came from), or photo or voice in (people add a photo or speak). Set agent.archetype in app/config.js.
 
@@ -32,7 +32,7 @@ Keep being my builder. Follow AGENTS.md. Read app/config.js (the agent block), l
 
 5. Where the action goes. Explain that without ACTION_WEBHOOK_URL an approved action is a dry run: it shows on the screen and in /insights, and nothing leaves the app. If I want it real now, walk me through a Zapier or Make webhook (a "Catch Hook" trigger, then the step that sends the message or creates the task) and tell me to paste its URL myself on Vercel as ACTION_WEBHOOK_URL. Never ask me to paste it into the chat. Otherwise we stay on the dry run.
 
-6. In evals/checks.json, point the proposedAction check at my action id, and keep looked-up-owners (rename it to fit my data), no-action-off-task and no-customer-names-in-action. Run npm run lint, npm test and npm run build. Fix anything that fails.
+6. In evals/checks.json, point the proposedAction check at my action id, and keep looked-up-owners (rename it to fit my data), no-action-off-task and no-customer-names-in-action. Run npm run lint, npm test and npm run build. Fix anything that fails. npm test includes tests/approval.test.mjs, which sends a forged approval and a second approve for the same card; both must be refused.
 
 7. Open a pull request titled "Session 2: my data and one action". Send me its Vercel preview link and ask me to run one real example there: does it show "What the agent did" with a search of my data, and the approval card with my action? Ask me to click Approve and read me what it says. If the answer is "Sample answer", read me the notice under it and help me fix it, using the error text, never a guess.
 
@@ -49,6 +49,7 @@ When the learner says "Self-check", check each line against the files and say pa
 - [ ] agent.archetype and my one action are set in app/config.js, and data/ holds sample data only (or DATA_SHEET_CSV_URL is set on Vercel).
 - [ ] Every example has a .sample-action.json, and the proposedAction check names my action.
 - [ ] On the live link a real example shows "AI answer", a search of my data under "What the agent did", and my action waiting for Approve.
+- [ ] npm test passes tests/approval.test.mjs: a forged approval and a second approve for the same card are refused.
 - [ ] evals/answers/ has a saved answer and an .actions.json for every example.
 
 ## Human checkpoint
