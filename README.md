@@ -37,10 +37,10 @@ If a step fails, message your instructor before Session 1 with the step, what yo
 | `lib/` | Sign-in, saving, limits and counts. You switch them on, you don't edit them | Session 3 on |
 | `evals/` | Your eval sheet, your checks, your guardrail tests and the script that scores answers | Session 3 on |
 | `log/` | Course log, feedback log, launch checklist, PRD, demo script, next 30 days | Every session |
-| `demo/meeting-notes.md` | Sample meeting notes for the worked example, the meeting recap tool | Until Lab 3 |
+| `demo/meeting-notes.md` | Sample launch sync notes for the worked example, the launch sync follow-up | Until Lab 3 |
 | `AGENTS.md` | The rules your AI coding tool follows in this project, and where it finds each lab (`CLAUDE.md` points to it) | Always. Your agent drafts a short "About my product" in Lab 2 and you check it in Lab 3 |
 
-Right now the project is a working example: a meeting follow-up agent. Paste messy meeting notes. It looks the owners up in `data/team.csv`, writes the decisions, owners and open questions, then proposes the follow-up message. Nothing is sent until you click **Approve**. You replace it piece by piece with your own product, starting with **Make it yours** on your live link.
+Right now the project is a working example: a launch sync follow-up agent. Paste the messy notes from a launch sync. It looks the owners up in `data/team.csv`, writes the decisions, owners and open questions, then proposes the follow-up message. Nothing is sent until you click **Approve**. You replace it piece by piece with your own product, starting with **Make it yours** on your live link.
 
 ## How the labs work
 

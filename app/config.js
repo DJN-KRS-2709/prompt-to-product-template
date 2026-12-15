@@ -2,11 +2,11 @@
 // Lab 0: you try your own problem live, from "Make it yours" on the screen. Lab 3: your coding agent writes the screen
 // words and the skill into the files. Lab 4: your data, your one action and its approval. Labs 6 to 9: production features.
 export const settings = {
-  productName: 'Meeting Recap',
-  oneLiner: 'Paste raw meeting notes. Get the decisions, the owners and the open questions.',
-  inputLabel: 'Meeting notes',
-  placeholder: 'Paste your meeting notes here. Remove names of customers first.',
-  buttonLabel: 'Write the recap',
+  productName: 'Launch Sync Follow-up',
+  oneLiner: 'Paste your launch sync notes. Get who owns what by when, what blocks the launch, and a follow-up to approve.',
+  inputLabel: 'Launch sync notes',
+  placeholder: 'Paste the notes from your launch sync here. Remove names of customers first.',
+  buttonLabel: 'Find owners and blockers',
 
   // true: real AI whenever the app can reach the Vercel AI Gateway. On Vercel that is always: it signs in on its own,
   // no key needed. On a laptop without AI_GATEWAY_API_KEY in .env.local, the screen falls back to the sample answers.
@@ -49,7 +49,7 @@ export const agent = {
     {
       id: 'send_follow_up',
       label: 'Send the follow-up',
-      description: 'Send the recap to the owners of the action items.',
+      description: 'Send the follow-up to the owners of the action items.',
       fields: {
         to: 'Who gets it: full names from data/team.csv, separated by commas',
         subject: 'A one-line subject',
