@@ -90,10 +90,12 @@ export const features = {
   // Uses the database (KV_REST_API_URL and KV_REST_API_TOKEN). Without one it keeps them in memory, which empties on every restart.
   saveHistory: false,
 
-  // Lab 7. A limit on how many answers one person (or one network, when nobody is signed in) gets in a time window.
-  rateLimit: false,
-  // Lab 7. A daily ceiling for the whole app, so a busy day or a misuse can't run up your AI bill.
-  spendCap: false,
+  // On from the start, with small numbers (see limits below), because your link is public from minute 15.
+  // A limit on how many answers one person (or one network, when nobody is signed in) gets in a time window.
+  // It also covers Approve. Lab 7 sets your own numbers.
+  rateLimit: true,
+  // A daily ceiling for the whole app, so a shared link or a misuse can't run up your AI bill. Lab 7 sets your own.
+  spendCap: true,
 
   // Lab 9. A "Was this useful?" thumbs up or down, with an optional comment, under every answer.
   feedback: false,
@@ -110,8 +112,8 @@ export const limits = {
   answersPerWindow: 10,
   windowMinutes: 10,
   // spendCap: answers and AI tokens for the whole app per day (days reset at midnight UTC).
-  answersPerDay: 200,
-  tokensPerDay: 400000,
+  answersPerDay: 100,
+  tokensPerDay: 200000,
   // saveHistory: how many answers to keep per person, and for how many days.
   historyItems: 10,
   keepDays: 30,
