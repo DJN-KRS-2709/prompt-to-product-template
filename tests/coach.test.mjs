@@ -12,3 +12,13 @@ test('the coach finds the live link in the course log', () => {
   assert.equal(liveLink('## My links\n- Live link: https://loafly.vercel.app\n'), 'https://loafly.vercel.app');
   assert.equal(liveLink('- Live link:\n'), '');
 });
+
+test('CI gets a three-line verdict that names the next step', async () => {
+  const { verdict } = await import('../scripts/coach.mjs');
+  const empty = verdict({ liveLink: '', eval: 'not scored yet', realUsers: 0, changesFromFeedback: 0, prdWritten: false, demoScript: false, demoVideo: '' });
+  assert.equal(empty.length, 3);
+  assert.match(empty[0], /0 of 6/);
+  assert.match(empty[2], /live link/);
+  const full = verdict({ liveLink: 'https://x.vercel.app', eval: 'PASS: 5 of 5', realUsers: 3, changesFromFeedback: 1, prdWritten: true, demoScript: true, demoVideo: 'https://v' });
+  assert.match(full[0], /6 of 6/);
+});

@@ -29,4 +29,4 @@ jobs:
           grep -q 'Overall: PASS' eval.txt
       - name: Coach evidence
         run: |
-          { echo '## Coach evidence'; echo; npm run --silent coach; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '## Coach'; echo; npm run --silent coach -- --verdict; echo; npm run --silent coach; } >> "$GITHUB_STEP_SUMMARY"

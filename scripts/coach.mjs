@@ -49,8 +49,32 @@ export async function evidence() {
   };
 }
 
+// Three lines for every pull request (CI puts them on top of the summary): how far along, what is shown, what is next.
+// The full score against spec/rubric.md still comes from the coach skill ("Coach").
+export function verdict(e) {
+  const checks = [
+    ['a live link', Boolean(e.liveLink), 'put your live link in log/course-log.md (Live link: https://...)'],
+    ['the eval passes', /^PASS/.test(e.eval), 'run npm run eval until it passes, then commit evals/score.json'],
+    ['real people used it', e.realUsers >= 2, 'watch two people use it and log it in log/user-feedback.md'],
+    ['a change from feedback', e.changesFromFeedback >= 1, 'make one change because of what people did, and log it'],
+    ['a PRD', e.prdWritten, 'ask your coding agent for Lab 11 to extract log/prd.md'],
+    ['a demo script and video', e.demoScript && Boolean(e.demoVideo), 'write log/demo.md and add the 90-second video link'],
+  ];
+  const done = checks.filter((c) => c[1]);
+  const next = checks.find((c) => !c[1]);
+  return [
+    `Coach verdict: ${done.length} of ${checks.length} demo-day checks shown.`,
+    `Shown: ${done.map((c) => c[0]).join(', ') || 'nothing yet'}.`,
+    next ? `Next: ${next[2]}.` : 'Next: rehearse the 3-minute demo once, out loud, with a timer.',
+  ];
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const e = await evidence();
+  if (process.argv.includes('--verdict')) {
+    console.log(verdict(e).join('\n'));
+    process.exit(0);
+  }
   const rows = Object.entries(e).map(([k, v]) => `| ${k} | ${Array.isArray(v) ? v.join(', ') || 'none' : v === '' ? 'missing' : v} |`);
   console.log(['| Evidence | Value |', '|---|---|', ...rows].join('\n'));
   console.log('\nThe coach scores this against spec/rubric.md. Say "Coach" to your coding agent.');
