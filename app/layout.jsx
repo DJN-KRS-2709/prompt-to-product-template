@@ -18,10 +18,10 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
       </head>
       <body>
+        <div className="topbar"><ThemeToggle /></div>
         {children}
         <footer className="footer">
           <Link href="/privacy">Privacy</Link>
-          <ThemeToggle />
         </footer>
       </body>
     </html>
