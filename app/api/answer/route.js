@@ -14,6 +14,7 @@ import { canReachAI } from '../../../lib/agent/gateway.js';
 import { instructionsFor, runAgent, sampleRun } from '../../../lib/agent/run.js';
 import { holdPending } from '../../../lib/agent/pending.js';
 import { friendly } from '../../../lib/friendly.js';
+import { aiErrorMessage } from '../../../lib/ai-errors.js';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -26,20 +27,6 @@ const NO_SAMPLE = 'Sample answer. There is no sample written for this input yet.
 function cleanImage(image) {
   if (typeof image !== 'string' || image.length > 2_000_000) return null;
   return /^data:image\/(jpeg|png|webp);base64,/.test(image) ? image : null;
-}
-
-function friendlyError(err) {
-  const text = String(err?.message || err);
-  if (/customer_verification_required|payment method/i.test(text)) {
-    return 'The AI Gateway wants a payment method on your Vercel team before it uses the free credit. Add one in Vercel, then try again.';
-  }
-  if (/free tier/i.test(text)) return 'This model is not on the free tier. Pick one from vercel.com/ai-gateway/models?freeTier=true and put it in app/config.js, or buy AI Gateway credits.';
-  if (/not found|unknown model|deprecated|no longer available/i.test(text)) return 'The AI Gateway does not know this model any more. Pick a current one from ai-gateway.vercel.sh/v1/models and put it in app/config.js.';
-  if (/429|rate limit/i.test(text)) return 'The AI service is busy right now. Wait a minute and try again.';
-  if (/unauthorized|401|403|api key|authentication/i.test(text)) {
-    return 'The AI Gateway did not accept the sign-in. On Vercel this works on its own. On your laptop, add AI_GATEWAY_API_KEY to .env.local.';
-  }
-  return 'The AI did not answer this time. Try again in a moment.';
 }
 
 const fail = (status, code, error, extra = {}) => Response.json({ mode: 'error', code, error, ...extra }, { status });
@@ -124,7 +111,7 @@ async function answer(request) {
     } catch (err) {
       console.error('AI call failed:', err?.message || err);
       if (features.analytics) await track('answer_failed');
-      return fail(502, 'ai_failed', friendlyError(err));
+      return fail(502, 'ai_failed', aiErrorMessage(err));
     }
   }
 
