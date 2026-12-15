@@ -1,6 +1,8 @@
 // Prints your app's counts and latest feedback, ready to paste into log/user-feedback.md.
 // Run: npm run insights -- https://your-app.vercel.app
 // The live link needs OWNER_TOKEN: the same long random value on Vercel and in .env.local. Your laptop needs none.
+import { numbers } from '../lib/analytics.js';
+
 const base = (process.argv[2] || process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
 const headers = process.env.OWNER_TOKEN ? { Authorization: `Bearer ${process.env.OWNER_TOKEN}` } : {};
 
@@ -18,6 +20,8 @@ try {
 console.log(`# Insights from ${base}\n`);
 console.log(`Saved in: ${data.store === 'database' ? 'the database' : 'memory (resets on restart)'}\n`);
 if (data.counts.length) {
+  const n = numbers(data.counts);
+  console.log(`Your numbers, last ${data.counts.length} days: ${n.visits} visits, ${n.answers} answers, ${n.upRate === null ? 'no thumbs yet' : `${n.upRate}% thumbs up (of ${n.votes})`}, ${n.returns} came back.\n`);
   const keys = Object.keys(data.counts[0]).filter((k) => k !== 'day');
   console.log(`| Day | ${keys.join(' | ')} |`);
   console.log(`|---|${keys.map(() => '---').join('|')}|`);

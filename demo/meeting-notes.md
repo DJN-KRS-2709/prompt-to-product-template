@@ -1,6 +1,6 @@
 # Sample meeting notes for the worked example
 
-Sample notes for the meeting recap tool that ships in the project. No real people or companies appear here. Paste one set of notes (or all three) into a chat AI, first with "Write up these meeting notes.", then with the meeting recap skill, to see what a skill changes.
+Sample launch sync notes for the follow-up agent that ships in the project. No real people or companies appear here. Paste one set of notes (or all three) into a chat AI, first with "Write up these meeting notes.", then with the launch sync skill, to see what a skill changes.
 
 ---
 

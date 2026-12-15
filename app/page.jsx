@@ -1,8 +1,12 @@
-import { settings, features } from './config';
+import { settings, features, agent } from './config';
 import { loadExamples } from './examples';
 import { currentUser } from '../lib/session.js';
 import { activeProvider } from '../lib/auth-providers.js';
 import AnswerBox from './AnswerBox';
+import { canReachAI } from '../lib/agent/gateway.js';
+import { storeWarning } from '../lib/store.js';
+
+const ARCHETYPES = { act: 'An agent that acts', copilot: 'A copilot on your data', see: 'Photo or voice in' };
 
 const AUTH_MESSAGES = {
   not_ready: 'Sign-in is not set up yet. The app owner needs to add the sign-in keys on Vercel (Lab 6).',
@@ -31,8 +35,9 @@ export default async function Home({ searchParams }) {
         </div>
       )}
       {authMessage && <p className="error" role="alert">{authMessage}</p>}
+      {storeWarning() && <p className="store-warning" role="status">{storeWarning()}</p>}
       <header className="hero">
-        <p className="label">{settings.useRealAI ? 'Live with real AI' : 'Prototype with sample answers'}</p>
+        <p className="label">{ARCHETYPES[agent.archetype] || ARCHETYPES.act}{settings.useRealAI && canReachAI() ? ' · real AI' : ' · sample answers'}</p>
         <h1>{settings.productName}</h1>
         <p className="lead">{settings.oneLiner}</p>
       </header>
@@ -41,6 +46,7 @@ export default async function Home({ searchParams }) {
         features={features}
         signedIn={Boolean(user)}
         examples={examples.map(({ name, input }) => ({ name, input }))}
+        agent={{ archetype: agent.archetype }}
       />
     </main>
   );

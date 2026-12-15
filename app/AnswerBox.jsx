@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import MakeItYours, { readBrief } from './MakeItYours';
+import { AgentSteps, PendingAction, PhotoAndVoice } from './AgentParts';
 
 // What the screen says for each kind of problem. Every error has a next step.
 const STATES = {
@@ -13,18 +15,30 @@ const STATES = {
   empty: { title: 'Nothing to work on', action: null },
 };
 
-export default function AnswerBox({ settings, features, signedIn, examples }) {
+export default function AnswerBox({ settings, features, signedIn, examples, agent }) {
   const [input, setInput] = useState('');
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [history, setHistory] = useState([]);
+  const [image, setImage] = useState(null);
+  const [brief, setBrief] = useState(null);
 
   useEffect(() => {
     if (features.analytics) {
-      fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'page_view' }), keepalive: true }).catch(() => {});
+      const send = (event) => fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event }), keepalive: true }).catch(() => {});
+      send('page_view');
+      // A return visit: this browser opened the product on an earlier day. Only the date is kept, in this browser.
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        const last = localStorage.getItem('p2p-last-visit');
+        if (last && last !== today) send('return_visit');
+        localStorage.setItem('p2p-last-visit', today);
+      } catch {}
     }
     if (features.accounts && features.saveHistory && signedIn) loadHistory();
+    // After the first paint: the brief lives in this browser, so the server cannot render it.
+    if (settings.allowBrowserBrief) Promise.resolve().then(() => applyBrief(readBrief()));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -44,7 +58,7 @@ export default function AnswerBox({ settings, features, signedIn, examples }) {
       const res = await fetch('/api/answer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ input }),
+        body: JSON.stringify({ input, image, brief }),
       });
       let data;
       try {
@@ -68,13 +82,42 @@ export default function AnswerBox({ settings, features, signedIn, examples }) {
     } catch {}
   }
 
+  function applyBrief(b) {
+    setBrief(b);
+    setResult(null);
+    if (b?.example) setInput(b.example);
+  }
+
+  // The person approved or turned down the action the agent proposed. Only now does it run.
+  async function decide(p, approved) {
+    const res = await fetch('/api/actions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // Only the id goes back. The server runs what it saved for that id, once (lib/agent/pending.js).
+      body: JSON.stringify({ decision: { approvalId: p.approvalId, approved } }),
+    });
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      data = { error: 'Could not reach the app. Nothing was sent.' };
+    }
+    setResult((r) => ({
+      ...r,
+      pending: [],
+      steps: [...(r.steps || []).filter((s) => s.summary !== 'waiting for your approval'), ...(data.steps || [])],
+      outcome: data.error || data.outcome?.error || data.answer || data.outcome?.note || (approved ? 'Done.' : 'Turned down. Nothing was done.'),
+    }));
+  }
+
   const state = result?.error ? STATES[result.code] || STATES.ai_failed : null;
   const tooLong = input.length > settings.maxInputChars;
 
   return (
     <>
+      {settings.allowBrowserBrief && <MakeItYours brief={brief} onChange={applyBrief} />}
       <section className="card">
-        {examples.length > 0 && (
+        {examples.length > 0 && !brief && (
           <div className="examples">
             <span className="label">Try an example</span>
             <div className="chips">
@@ -87,17 +130,18 @@ export default function AnswerBox({ settings, features, signedIn, examples }) {
           </div>
         )}
 
-        <label htmlFor="input" className="field-label">{settings.inputLabel}</label>
+        <label htmlFor="input" className="field-label">{brief ? `What ${brief.name} gets from you` : settings.inputLabel}</label>
         <textarea
           id="input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={settings.placeholder}
+          placeholder={brief ? 'Paste or type one real example. Change any names first.' : settings.placeholder}
           rows={9}
         />
+        {agent.archetype === 'see' && <PhotoAndVoice image={image} onImage={setImage} onText={(t) => setInput((v) => (v ? `${v} ${t}` : t))} />}
         <div className="actions">
-          <button type="button" className="btn brand" onClick={ask} disabled={busy || !input.trim()}>
-            {busy ? 'Working on it' : settings.buttonLabel}
+          <button type="button" className="btn brand" onClick={ask} disabled={busy || (!input.trim() && !image)}>
+            {busy ? 'Working on it' : brief ? 'Run it' : settings.buttonLabel}
           </button>
           <span className={tooLong ? 'hint warn' : 'hint'}>
             {input.length} / {settings.maxInputChars} characters{tooLong ? '. Only the first part will be used.' : ''}
@@ -130,6 +174,9 @@ export default function AnswerBox({ settings, features, signedIn, examples }) {
               </button>
             </div>
             <div className="answer-text">{result.answer}</div>
+            <AgentSteps steps={result.steps} />
+            {(result.pending || []).map((p) => <PendingAction key={p.approvalId} pending={p} onDecide={decide} />)}
+            {result.outcome && <p className="outcome" role="status">{result.outcome}</p>}
             {result.notice && <p className="notice">{result.notice}</p>}
             {result.trimmed && <p className="notice">Your input was longer than {settings.maxInputChars} characters, so only the first part was used.</p>}
             {features.feedback && <Feedback key={result.id} id={result.id} mode={result.mode} />}

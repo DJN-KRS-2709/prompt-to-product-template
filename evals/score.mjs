@@ -11,7 +11,9 @@ import { key, graderPrompt, parseVerdict, readSpotChecks, spotCheckFile, agreeme
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const evalsDir = path.join(root, 'evals');
-const answersDir = path.join(evalsDir, 'answers');
+// npm run eval -- --compare scores evals/answers-compare/ (the A/B) into evals/results-compare.md and score-compare.json.
+const compareRun = process.argv.includes('--compare');
+const answersDir = path.join(evalsDir, compareRun ? 'answers-compare' : 'answers');
 const readJson = async (file, fallback) => {
   try {
     return JSON.parse(await readFile(path.join(evalsDir, file), 'utf8'));
@@ -24,7 +26,7 @@ const config = await readJson('checks.json', {});
 const checks = config.checks || [];
 const minPassRate = config.passing?.minPassRate ?? 0.8;
 const judgements = await readJson('judgements.json', {});
-const runs = await readJson('runs.json', {});
+const runs = await readJson(compareRun ? 'runs-compare.json' : 'runs.json', {});
 const canGrade = Boolean(process.env.AI_GATEWAY_API_KEY);
 const graderModel = process.env.AI_GRADER_MODEL || settings.model;
 
@@ -53,9 +55,25 @@ async function judge(check, name, text) {
   return v.pass;
 }
 
-async function run(check, text, name) {
+// What the agent did for this answer, saved by npm run answers as <name>.actions.json. Missing file: the action checks show n/a.
+async function readActions(name) {
+  try {
+    return JSON.parse(await readFile(path.join(answersDir, `${name}.actions.json`), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function run(check, text, name, did) {
   const values = check.values || [];
+  const actionCheck = ['usedTool', 'proposedAction', 'noAction', 'actionNotContains'].includes(check.type);
+  if (actionCheck && !did) return null;
+  const proposed = did?.proposed || [];
   switch (check.type) {
+    case 'usedTool': return values.some((v) => (did.tools || []).includes(v));
+    case 'proposedAction': return proposed.some((p) => p.action === check.value);
+    case 'noAction': return proposed.length === 0;
+    case 'actionNotContains': return proposed.every((p) => values.every((v) => !lower(JSON.stringify(p.input || {})).includes(lower(v))));
     case 'contains': return values.some((v) => lower(text).includes(lower(v)));
     case 'containsAll': return values.every((v) => lower(text).includes(lower(v)));
     case 'notContains': return values.every((v) => !lower(text).includes(lower(v)));
@@ -64,7 +82,7 @@ async function run(check, text, name) {
     case 'matches': return new RegExp(check.value, 'i').test(text);
     case 'notMatches': return !new RegExp(check.value, 'i').test(text);
     case 'judge': return judge(check, name, text);
-    default: throw new Error(`Unknown check type "${check.type}" in ${check.id}. Use contains, containsAll, notContains, maxWords, minWords, matches, notMatches or judge.`);
+    default: throw new Error(`Unknown check type "${check.type}" in ${check.id}. Use contains, containsAll, notContains, maxWords, minWords, matches, notMatches, judge, usedTool, proposedAction, noAction or actionNotContains.`);
   }
 }
 
@@ -85,8 +103,9 @@ for (const file of files) {
   // "on": "examples" runs a check only on your real examples, "on": "guardrails" only on the guardrail tests.
   const isGuardrail = name.startsWith('guardrail-');
   const skip = (c) => (c.examples && !c.examples.includes(name)) || (c.on === 'examples' && isGuardrail) || (c.on === 'guardrails' && !isGuardrail);
+  const did = await readActions(name);
   const results = [];
-  for (const c of checks) results.push(skip(c) ? null : await run(c, text, name));
+  for (const c of checks) results.push(skip(c) ? null : await run(c, text, name, did));
   const neverFailed = checks.some((c, i) => c.mustNever && results[i] === false);
   const pass = results.every((x) => x !== false);
   rows.push({ name, results, pass, neverFailed });
@@ -140,12 +159,18 @@ const summary = [
 const questions = checks.map((c) => `- **${c.id}**${c.mustNever ? ' (must never happen)' : ''}${c.type === 'judge' ? ' (AI grader)' : ''}: ${c.question}`).join('\n');
 const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
+// The numbers your completion page (/done) and npm run ab read.
+await writeFile(path.join(evalsDir, compareRun ? 'score-compare.json' : 'score.json'), JSON.stringify({
+  passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict,
+  avgCost: s.count ? s.avgCost : null, avgMs: s.count ? s.avgMs : null, model: compareRun ? settings.compare?.model : settings.model, scoredAt: new Date().toISOString(),
+}, null, 2) + '\n');
+
 await writeFile(
-  path.join(evalsDir, 'results.md'),
+  path.join(evalsDir, compareRun ? 'results-compare.md' : 'results.md'),
   `# Eval results\n\nScored ${stamp} UTC by evals/score.mjs.\n\n${questions}\n\n${table}\n\n${summary.replace(/\n/g, '\n\n')}\n`,
 );
 
 console.log(table);
 console.log('');
 console.log(summary);
-console.log('\nSaved to evals/results.md');
+console.log(`\nSaved to evals/${compareRun ? 'results-compare.md' : 'results.md'}`);

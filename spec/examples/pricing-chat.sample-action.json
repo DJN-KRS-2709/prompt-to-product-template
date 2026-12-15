@@ -1,0 +1,8 @@
+{
+  "action": "send_follow_up",
+  "input": {
+    "to": "Mira Halloway, Ines Marlow, Otto Brimley",
+    "subject": "Recap: pricing chat",
+    "body": "Hi all. Decided: the annual discount stays at 15% for now. Not decided: free plan limit, 3 or 5 projects. Mira: ask the support lead how many people hit the limit, before the offsite. Open: do we tell existing users before we change anything? No owner yet."
+  }
+}

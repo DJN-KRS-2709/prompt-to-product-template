@@ -1,0 +1,52 @@
+# Runs on every pull request: lint, tests, build, then your eval on the saved answers and the coach's evidence.
+# The coach's verdict is also posted as one comment on the pull request.
+# The eval step reports and never blocks, until you launch: in Lab 7 you change `continue-on-error: true` to false
+# on the eval step, so a failing eval stops the merge. It needs no key: AI grader checks show n/a here.
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Eval on the saved answers
+        continue-on-error: true
+        run: |
+          npm run eval | tee eval.txt
+          { echo '## Eval'; echo; cat evals/results.md; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q 'Overall: PASS' eval.txt
+      - name: Coach evidence
+        run: |
+          npm run --silent coach -- --verdict > coach-verdict.txt
+          { echo '## Coach'; echo; cat coach-verdict.txt; echo; npm run --silent coach; } >> "$GITHUB_STEP_SUMMARY"
+      # The coach verdict as one comment on the pull request, updated on every push instead of adding a new one.
+      # A pull request from a fork can't write comments, so this step never fails the checks.
+      - name: Coach comment on the pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- coach-verdict -->';
+            const body = `${marker}\n**Coach**\n\n${fs.readFileSync('coach-verdict.txt', 'utf8').trim().split('\n').join('  \n')}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find((c) => c.body && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });

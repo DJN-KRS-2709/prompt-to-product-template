@@ -1,0 +1,8 @@
+{
+  "action": "send_follow_up",
+  "input": {
+    "to": "Otto Brimley, Ines Marlow, Mira Halloway",
+    "subject": "Recap: launch check",
+    "body": "Hi all, quick recap. The launch moves from Thursday to \"sometime next week\", depending on the blocker fix. Otto: fix reminders firing twice on Android. Ines: write the release note once the date is firm. Mira: who gets the launch email, all users or the beta group? Nobody owns that yet."
+  }
+}

@@ -11,6 +11,7 @@ export function startFakeUpstash(token, port = 0) {
         return v;
       }
       case 'EXPIRE': return 1;
+      case 'SET': data.set(key, args[0]); return 'OK';
       case 'GET': return data.has(key) ? data.get(key) : null;
       case 'LPUSH': {
         const l = data.get(key) || [];
