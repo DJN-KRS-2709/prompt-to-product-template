@@ -1,6 +1,6 @@
 import { settings, features } from '../config';
 import { currentUser, isOwner } from '../../lib/session.js';
-import { EVENTS } from '../../lib/analytics.js';
+import { EVENTS, numbers } from '../../lib/analytics.js';
 import { getInsights } from '../../lib/insights.js';
 import { summarize, formatUsd } from '../../lib/traces.js';
 import { listActions } from '../../lib/agent/actions.js';
@@ -9,8 +9,8 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: `Insights · ${settings.productName}`, robots: { index: false } };
 
 const NAMES = {
-  page_view: 'Visits', answer_asked: 'Asked', answer_shown: 'Answers', answer_failed: 'AI errors', rate_limited: 'Slowed down',
-  cap_reached: 'Cap hit', feedback_up: 'Useful', feedback_down: 'Not useful', signed_in: 'Sign-ins',
+  page_view: 'Visits', return_visit: 'Came back', answer_asked: 'Asked', answer_shown: 'Answers', answer_failed: 'AI errors', rate_limited: 'Slowed down',
+  cap_reached: 'Cap hit', feedback_up: 'Useful', feedback_down: 'Not useful', signed_in: 'Sign-ins', action_approved: 'Approved', action_declined: 'Turned down',
 };
 
 // Lab 9 and Lab 10. Only you can open this page on the live link: sign in with an email listed in OWNER_EMAILS on Vercel.
@@ -46,6 +46,21 @@ export default async function Insights() {
       <p className="label">Insights · saved in {data.store === 'database' ? 'the database' : 'memory (resets on restart)'}</p>
       <h1 className="title">{"How it's going"}</h1>
       {problem && <p className="error">{problem}</p>}
+
+      {features.analytics && (() => {
+        const n = numbers(counts);
+        return (
+          <section aria-label="Your numbers, last 7 days">
+            <h2>Your numbers, last 7 days</h2>
+            <div className="numbers">
+              <div><b>{n.visits}</b><small>Visits</small></div>
+              <div><b>{n.answers}</b><small>Answers</small></div>
+              <div><b>{n.upRate === null ? 'None yet' : `${n.upRate}%`}</b><small>Thumbs up{n.votes ? ` of ${n.votes}` : ''}</small></div>
+              <div><b>{n.returns}</b><small>Came back</small></div>
+            </div>
+          </section>
+        );
+      })()}
 
       <h2>Last 7 days</h2>
       {!features.analytics ? (

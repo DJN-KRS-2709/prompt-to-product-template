@@ -26,7 +26,15 @@ export default function AnswerBox({ settings, features, signedIn, examples, agen
 
   useEffect(() => {
     if (features.analytics) {
-      fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'page_view' }), keepalive: true }).catch(() => {});
+      const send = (event) => fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event }), keepalive: true }).catch(() => {});
+      send('page_view');
+      // A return visit: this browser opened the product on an earlier day. Only the date is kept, in this browser.
+      try {
+        const today = new Date().toISOString().slice(0, 10);
+        const last = localStorage.getItem('p2p-last-visit');
+        if (last && last !== today) send('return_visit');
+        localStorage.setItem('p2p-last-visit', today);
+      } catch {}
     }
     if (features.accounts && features.saveHistory && signedIn) loadHistory();
     // After the first paint: the brief lives in this browser, so the server cannot render it.
