@@ -66,7 +66,7 @@ test('the screen gets a server id, and what runs is what the agent proposed, wha
 
 test('the approve route reads only the id from the browser', () => {
   const src = readFileSync(new URL('../app/api/actions/route.js', import.meta.url), 'utf8');
-  assert.match(src, /takePending\(decision\.approvalId\)/);
+  assert.match(src, /decideApproval\(decision\.approvalId\)/);
   for (const bad of ['decision.action', 'decision.input', 'body.messages', 'body.brief', 'body.mode']) assert.ok(!src.includes(bad), `route must not read ${bad}`);
   const box = readFileSync(new URL('../app/AnswerBox.jsx', import.meta.url), 'utf8');
   assert.match(box, /JSON\.stringify\(\{ decision: \{ approvalId: p\.approvalId, approved \} \}\)/);

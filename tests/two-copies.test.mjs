@@ -49,15 +49,30 @@ test('with the database: no warning', async () => {
   assert.deepEqual(await copy(withDb, 'warn'), { kind: 'database', warning: '' });
 });
 
-test('without a database on Vercel: the other copy refuses the approval as expired (410), and the app warns', async () => {
+test('without a database on Vercel: approvals fail closed (no Approve offered, Approve answers 503), and the app warns', async () => {
+  const hold = await copy(noDb, 'hold');
+  assert.equal(hold.held, 0, 'the proposal is not held for approval');
+  assert.match(hold.notice, /approvals are off until this app has a database/);
   const { id } = await copy(noDb, 'save');
-  const onB = await copy(noDb, 'take', id);
-  assert.equal(onB.ok, false);
-  assert.equal(onB.status, 410);
+  const decide = await copy(noDb, 'decide', id);
+  assert.deepEqual([decide.ok, decide.status, decide.code], [false, 503, 'no_database']);
+  assert.match(decide.error, /Nothing was done/);
   const w = await copy(noDb, 'warn');
   assert.equal(w.kind, 'memory');
   assert.match(w.warning, /No database connected yet/);
   assert.match(w.warning, /Upstash Redis/);
+});
+
+test('database set but down: Approve answers 503 with a plain message, nothing runs, nothing throws', async () => {
+  const deadDb = { ...clean, KV_REST_API_URL: 'http://127.0.0.1:9', KV_REST_API_TOKEN: 'x', VERCEL: '1' };
+  const decide = await copy(deadDb, 'decide', 'act_' + 'a'.repeat(32));
+  assert.deepEqual([decide.ok, decide.status, decide.code], [false, 503, 'store_down']);
+  assert.match(decide.error, /can't reach its database/);
+});
+
+test('on a laptop without a database: approvals work (one copy, memory is fine)', async () => {
+  const hold = await copy(clean, 'hold');
+  assert.equal(hold.held, 1);
 });
 
 test('without a database on a laptop: no warning (one copy, memory is fine)', async () => {

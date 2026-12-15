@@ -1,10 +1,11 @@
 import { features, limits } from '../../config';
 import { userFromRequest } from '../../../lib/session.js';
 import { store } from '../../../lib/store.js';
+import { friendly } from '../../../lib/friendly.js';
 
 export const runtime = 'nodejs';
 
-export async function GET(request) {
+async function handleGET(request) {
   if (!features.accounts || !features.saveHistory) return Response.json({ items: [] });
   const user = userFromRequest(request);
   if (!user) return Response.json({ error: 'Sign in to see your answers.' }, { status: 401 });
@@ -17,9 +18,13 @@ export async function GET(request) {
 }
 
 // "Delete my answers": people can remove everything the app saved about them.
-export async function DELETE(request) {
+async function handleDELETE(request) {
   const user = userFromRequest(request);
   if (!user) return Response.json({ error: 'Sign in first.' }, { status: 401 });
   await store.del(`history:${user.id}`);
   return Response.json({ ok: true });
 }
+
+export const GET = friendly(handleGET);
+
+export const DELETE = friendly(handleDELETE);

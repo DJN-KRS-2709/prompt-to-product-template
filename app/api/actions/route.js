@@ -12,7 +12,8 @@ import { track } from '../../../lib/analytics.js';
 import { whoIsAsking, checkRateLimit } from '../../../lib/limits.js';
 import { loadRecords } from '../../../lib/agent/data.js';
 import { executeAction } from '../../../lib/agent/actions.js';
-import { takePending, refusalStatus } from '../../../lib/agent/pending.js';
+import { decideApproval } from '../../../lib/agent/pending.js';
+import { friendly } from '../../../lib/friendly.js';
 import { instructionsFor, continueAgent } from '../../../lib/agent/run.js';
 
 export const runtime = 'nodejs';
@@ -20,7 +21,7 @@ export const maxDuration = 60;
 
 const fail = (status, code, error) => Response.json({ mode: 'error', code, error }, { status });
 
-export async function POST(request) {
+async function approve(request) {
   let body = {};
   try {
     body = await request.json();
@@ -39,8 +40,8 @@ export async function POST(request) {
     }
   }
 
-  const held = await takePending(decision.approvalId);
-  if (!held.ok) return fail(refusalStatus(held.code), held.code, held.error);
+  const held = await decideApproval(decision.approvalId);
+  if (!held.ok) return fail(held.status, held.code, held.error);
   const item = held.item;
   if (features.analytics) await track(decision.approved ? 'action_approved' : 'action_declined');
 
@@ -71,3 +72,5 @@ export async function POST(request) {
     return fail(502, 'ai_failed', 'The action did not go through this time. Nothing was sent. Ask again for a fresh approval.');
   }
 }
+
+export const POST = friendly(approve);

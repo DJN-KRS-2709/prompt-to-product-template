@@ -13,6 +13,7 @@ import { loadRecords } from '../../../lib/agent/data.js';
 import { canReachAI } from '../../../lib/agent/gateway.js';
 import { instructionsFor, runAgent, sampleRun } from '../../../lib/agent/run.js';
 import { holdPending } from '../../../lib/agent/pending.js';
+import { friendly } from '../../../lib/friendly.js';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -43,7 +44,7 @@ function friendlyError(err) {
 
 const fail = (status, code, error, extra = {}) => Response.json({ mode: 'error', code, error, ...extra }, { status });
 
-export async function POST(request) {
+async function answer(request) {
   let input = '';
   let body = {};
   try {
@@ -153,7 +154,7 @@ export async function POST(request) {
     } catch (err) {
       console.error('Could not hold the action:', err?.message || err);
       result.pending = [];
-      result.notice = [result.notice, 'The proposed action could not be held for approval, so it was dropped.'].filter(Boolean).join(' ');
+      result.notice = [result.notice, err?.notice || "The proposed action could not be held for approval (the app can't reach its database), so it was dropped. Nothing was sent."].filter(Boolean).join(' ');
     }
   }
   delete result.messages;
@@ -168,3 +169,5 @@ export async function POST(request) {
   }
   return Response.json({ ...result, id, trimmed });
 }
+
+export const POST = friendly(answer);

@@ -1,12 +1,13 @@
 import { features, limits } from '../../config';
 import { track } from '../../../lib/analytics.js';
 import { store } from '../../../lib/store.js';
+import { friendly } from '../../../lib/friendly.js';
 
 export const runtime = 'nodejs';
 
 // Saves a thumbs up or down and an optional comment. No name, no email, no IP address.
 // A comment arrives as a second entry (followUp), so the thumbs are only counted once.
-export async function POST(request) {
+async function handlePOST(request) {
   if (!features.feedback) return Response.json({ error: 'Feedback is off.' }, { status: 404 });
   let body = {};
   try {
@@ -30,3 +31,5 @@ export async function POST(request) {
     return Response.json({ error: 'Thanks. Your feedback could not be saved right now.' }, { status: 503 });
   }
 }
+
+export const POST = friendly(handlePOST);
