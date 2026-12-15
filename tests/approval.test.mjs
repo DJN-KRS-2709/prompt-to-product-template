@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { _resetMemory } from '../lib/store.js';
-import { savePending, takePending, holdPending, PENDING_SECONDS } from '../lib/agent/pending.js';
+import { savePending, takePending, holdPending, PENDING_SECONDS, refusalStatus } from '../lib/agent/pending.js';
 import { executeAction } from '../lib/agent/actions.js';
 
 const ACTIONS = [{ id: 'send_note', label: 'Send the note', description: 'Sends a note', fields: { to: 'Who', body: 'What' } }];
@@ -14,7 +14,9 @@ test('a made-up approval id is refused and runs nothing', async () => {
     const r = await takePending(id);
     assert.equal(r.ok, false);
     assert.ok(['unknown', 'expired'].includes(r.code), String(id));
+    assert.equal(refusalStatus(r.code), 410, `${String(id)} answers 410, the same as an expired one`);
   }
+  assert.equal(refusalStatus('used'), 409);
 });
 
 test('an approval runs once: a second approve with the same id is refused', async () => {

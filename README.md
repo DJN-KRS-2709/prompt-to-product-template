@@ -6,10 +6,10 @@ You don't need to write code. Your AI coding tool (Claude Code, ChatGPT Codex, C
 
 ## Set up once, before Session 1: about 10 minutes, all in the browser
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDJN-KRS-2709%2Fprompt-to-product-template&project-name=first-build&repository-name=first-build)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDJN-KRS-2709%2Fprompt-to-product-template&project-name=first-build&repository-name=first-build&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 1. Free accounts on [GitHub](https://github.com/signup) and [Vercel](https://vercel.com/signup) (sign up to Vercel with GitHub).
-2. Click **Deploy** above. Vercel copies this project into your GitHub as `first-build` and puts it live at a link. Real AI is on from the first minute: on Vercel the app signs in to the AI Gateway on its own, no key to copy.
+2. Click **Deploy** above. Vercel copies this project into your GitHub as `first-build`, asks you to add a free **Upstash for Redis** database (keep the free plan and click through), and puts it live at a link. Real AI is on from the first minute: on Vercel the app signs in to the AI Gateway on its own, no key to copy. The database is where approvals and limits live, so every copy of your app on Vercel agrees. If your live link shows a "No database connected yet" warning, Lab 0 adds it.
 3. Open your link. Click **Make it yours**, type your own problem, and run one example. That is your product, live, with real AI.
 4. Connect a coding agent that works on your GitHub repository from the browser: Cursor (cursor.com/agents), Claude Code on the web, ChatGPT Codex or the GitHub Copilot coding agent. Give it access to `first-build`.
 5. Say **"Let's start Lab 0"** and merge its pull request.

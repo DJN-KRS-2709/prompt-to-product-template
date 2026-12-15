@@ -8,6 +8,8 @@ const set = (k) => `${k} ${has(k) ? 'is set' : 'is missing'}`;
 const lines = [];
 const row = (name, on, needs, note = '') => lines.push(`${on ? 'ON ' : 'off'}  ${name.padEnd(14)} ${on ? needs : ''}${note ? ` ${note}` : ''}`.trimEnd());
 
+const db = has('KV_REST_API_URL') || has('UPSTASH_REDIS_REST_URL');
+row('database', true, db ? 'connected: every server copy shares approvals, limits and saved answers.' : 'not set here. Fine on a laptop. On your live link, a warning at the top means it is missing: Vercel, your project, Storage, Upstash for Redis, free plan, Connect Project (Lab 0).');
 row('real AI', settings.useRealAI, has('AI_GATEWAY_API_KEY') ? 'laptop key is set.' : 'on Vercel it signs in on its own. On your laptop it needs AI_GATEWAY_API_KEY.', `Model: ${process.env.AI_GATEWAY_MODEL || settings.model}.`);
 row('agent', true, `${agent.archetype}: looks things up in data/${has('DATA_SHEET_CSV_URL') ? ' and your Google Sheet' : ''}. Actions: ${agent.actions.map((a) => a.id).join(', ') || 'none'}, each after a person approves. ${has('ACTION_WEBHOOK_URL') ? 'ACTION_WEBHOOK_URL is set: approved actions are sent.' : 'ACTION_WEBHOOK_URL is missing: approved actions are a dry run.'}`);
 row('make it yours', settings.allowBrowserBrief, 'the screen lets anyone try their own problem with real AI. Lab 3 switches it off.');
@@ -16,7 +18,6 @@ const idKey = provider === 'google' ? 'AUTH_GOOGLE_ID' : 'AUTH_GITHUB_ID';
 const secretKey = provider === 'google' ? 'AUTH_GOOGLE_SECRET' : 'AUTH_GITHUB_SECRET';
 row('accounts', features.accounts, `provider ${provider}. ${set(idKey)}, ${set(secretKey)}, ${set('AUTH_SECRET')}. Without them, your laptop uses a test sign-in and the live link refuses sign-in.`);
 row('requireSignIn', features.accounts && features.requireSignIn, 'only signed-in people get answers.');
-const db = has('KV_REST_API_URL') || has('UPSTASH_REDIS_REST_URL');
 row('saveHistory', features.accounts && features.saveHistory, db ? 'database is set.' : 'no database: kept in memory, lost on restart. Add Upstash Redis in Vercel, Storage.', `Keeps ${limits.historyItems} answers for ${limits.keepDays} days.`);
 row('rateLimit', features.rateLimit, `${limits.answersPerWindow} answers per ${limits.windowMinutes} minutes per person.${db ? '' : ' Needs the database on Vercel to count across server copies.'}`);
 row('spendCap', features.spendCap, `${limits.answersPerDay} answers and ${limits.tokensPerDay} tokens per day for the whole app.${db ? '' : ' Needs the database on Vercel.'}`);

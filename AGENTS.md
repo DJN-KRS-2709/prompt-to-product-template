@@ -64,7 +64,7 @@ The course runs in labs. Each one is a file in `labs/`, one per lab: `labs/lab-0
 - `app/page.jsx`, `app/AnswerBox.jsx`, `app/globals.css`: the screen, including error states, feedback and saved answers.
 - `app/api/answer/route.js`: the AI part, with sign-in check, rate limit, spend cap and saving. It must never send the skill text back to the screen.
 - `app/api/auth/`: sign-in with GitHub or Google. `lib/session.js`: the signed cookie. `lib/auth-providers.js`: the providers.
-- `lib/store.js`: saving data (Upstash Redis, or memory as a stand-in). `lib/limits.js`: rate limit and spend cap. `lib/analytics.js`: daily counts.
+- `lib/store.js`: saving data (Upstash Redis from the Deploy button or Lab 0, shared by every server copy; memory as a stand-in on a laptop, with a warning on Vercel). `lib/limits.js`: rate limit and spend cap. `lib/analytics.js`: daily counts.
 - `app/privacy/page.jsx`: the privacy page, written from the switches. `app/insights/page.jsx`: counts and feedback for the owner.
 - `evals/checks.json`, `evals/rubric.md`, `evals/guardrails/`, `evals/answers/`, `evals/results.md`: the eval. `evals/judge.mjs`: the AI grader for `"type": "judge"` checks, with its verdicts in `evals/judgements.json` and the person's spot-check in `evals/spot-check.md`. Never fill in their spot-check column for them. `evals/runs.json`: time, tokens and cost per answer from `npm run answers`. `evals/answers/<name>.actions.json`: what the agent did for each answer (the tools it used, the action it proposed), scored by the action checks (`usedTool`, `proposedAction`, `noAction`, `actionNotContains`).
 - `lib/traces.js`: cost per answer and the trace of each answer, shown in /insights when `traces` is on.

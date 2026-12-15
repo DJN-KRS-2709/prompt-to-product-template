@@ -4,6 +4,7 @@ import { currentUser } from '../lib/session.js';
 import { activeProvider } from '../lib/auth-providers.js';
 import AnswerBox from './AnswerBox';
 import { canReachAI } from '../lib/agent/gateway.js';
+import { storeWarning } from '../lib/store.js';
 
 const ARCHETYPES = { act: 'An agent that acts', copilot: 'A copilot on your data', see: 'Photo or voice in' };
 
@@ -34,6 +35,7 @@ export default async function Home({ searchParams }) {
         </div>
       )}
       {authMessage && <p className="error" role="alert">{authMessage}</p>}
+      {storeWarning() && <p className="store-warning" role="status">{storeWarning()}</p>}
       <header className="hero">
         <p className="label">{ARCHETYPES[agent.archetype] || ARCHETYPES.act}{settings.useRealAI && canReachAI() ? ' · real AI' : ' · sample answers'}</p>
         <h1>{settings.productName}</h1>

@@ -12,7 +12,7 @@ import { track } from '../../../lib/analytics.js';
 import { whoIsAsking, checkRateLimit } from '../../../lib/limits.js';
 import { loadRecords } from '../../../lib/agent/data.js';
 import { executeAction } from '../../../lib/agent/actions.js';
-import { takePending } from '../../../lib/agent/pending.js';
+import { takePending, refusalStatus } from '../../../lib/agent/pending.js';
 import { instructionsFor, continueAgent } from '../../../lib/agent/run.js';
 
 export const runtime = 'nodejs';
@@ -40,7 +40,7 @@ export async function POST(request) {
   }
 
   const held = await takePending(decision.approvalId);
-  if (!held.ok) return fail(held.code === 'used' ? 409 : held.code === 'expired' ? 410 : 403, held.code, held.error);
+  if (!held.ok) return fail(refusalStatus(held.code), held.code, held.error);
   const item = held.item;
   if (features.analytics) await track(decision.approved ? 'action_approved' : 'action_declined');
 
