@@ -31,11 +31,11 @@ Part A: set up (pre-work, about 5 minutes, 2 more if the database needs adding).
 
 2. In README.md, replace the first line "# Prompt to Production starter" with "# First Build by <my first name>" and add two lines under it: my role and today's date, then "What I'm building: to be decided in Session 1." Keep everything else in README.md as it is.
 
-3. In log/course-log.md, add a line under the title: "<my first name>, <my role>, started <today's date>." Ask me for my live link (it ends in .vercel.app) and write it under "My links".
+3. In log/course-log.md, add a line under the title: "<my first name>, <my role>, started <today's date>." Ask me for my live link (it ends in .vercel.app) and write it after "Live link:" under "My links".
 
 4. Run npm install, npm test and npm run build, and tell me in one line whether the starter works. If something fails, show me the first error line and fix it.
 
-5. Ask me to open my live link and tell you whether it shows "No database connected yet" at the top. If it does, walk me through adding the free database, one click at a time: Vercel, my project, Storage, Upstash for Redis, free plan, Connect Project, then Deployments, the newest one, Redeploy. Explain in one line why: approvals and limits must be shared by every copy of the app Vercel runs. When the warning is gone, write "Database: connected" under "My links" in log/course-log.md.
+5. Check my live link yourself: run npm run doctor. Its "live link" line opens the link from log/course-log.md and says whether the page shows "No database connected yet". If it can't open the link, ask me to open it and tell you. If the warning shows, walk me through adding the free database, one click at a time: Vercel, my project, Storage, Upstash for Redis, free plan, Connect Project, then Deployments, the newest one, Redeploy. Explain in one line why: approvals and limits must be shared by every copy of the app Vercel runs, and Approve stays off until then. Run npm run doctor again. Write "Database: connected" under "My links" in log/course-log.md only when it says the warning is gone.
 
 6. Save the changes on a new branch, open a pull request titled "Set up my project", and tell me in two short lines how to accept it on GitHub. Then tell me Part B happens in Session 1.
 
