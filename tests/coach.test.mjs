@@ -22,3 +22,9 @@ test('CI gets a three-line verdict that names the next step', async () => {
   const full = verdict({ liveLink: 'https://x.vercel.app', eval: 'PASS: 5 of 5', realUsers: 3, changesFromFeedback: 1, prdWritten: true, demoScript: true, demoVideo: 'https://v' });
   assert.match(full[0], /6 of 6/);
 });
+
+test('the PR comment adds a rubric line for the cards a file can prove', async () => {
+  const { rubricLine } = await import('../scripts/coach.mjs');
+  assert.match(rubricLine({ liveLink: '', eval: 'not scored yet', realUsers: 0, changesFromFeedback: 0, actions: [] }), /Live and working 0\/4, Trust 0\/4, Real users 0\/4/);
+  assert.match(rubricLine({ liveLink: 'https://x.vercel.app', eval: 'PASS: 5 of 5', realUsers: 5, changesFromFeedback: 1, actions: ['send'] }), /Live and working 3\/4, Trust 3\/4, Real users 4\/4/);
+});

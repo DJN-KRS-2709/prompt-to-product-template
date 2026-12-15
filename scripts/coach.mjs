@@ -69,10 +69,19 @@ export function verdict(e) {
   ];
 }
 
+// A rubric line from the files alone, for the three cards a file can prove (spec/rubric.md, 0 to 4 each).
+// Problem and Bet need a person to judge them: the coach skill scores all five.
+export function rubricLine(e) {
+  const live = e.liveLink ? (e.actions?.length ? 3 : 2) : 0;
+  const trust = /^PASS/.test(e.eval) ? 3 : /^FAIL/.test(e.eval) ? 1 : 0;
+  const users = e.realUsers >= 5 && e.changesFromFeedback >= 1 ? 4 : e.realUsers >= 2 ? (e.changesFromFeedback >= 1 ? 3 : 2) : e.realUsers >= 1 ? 1 : 0;
+  return `Rubric from your files: Live and working ${live}/4, Trust ${trust}/4, Real users ${users}/4. Problem and Bet: say "Coach" for the full score.`;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const e = await evidence();
   if (process.argv.includes('--verdict')) {
-    console.log(verdict(e).join('\n'));
+    console.log([...verdict(e), rubricLine(e)].join('\n'));
     process.exit(0);
   }
   const rows = Object.entries(e).map(([k, v]) => `| ${k} | ${Array.isArray(v) ? v.join(', ') || 'none' : v === '' ? 'missing' : v} |`);
