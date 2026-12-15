@@ -1,6 +1,6 @@
 # Lab 6 · Accounts and saved data
 
-Session 3 · Module 3, Make it trustworthy · 30 min. 15 min on your laptop's stand-ins, 15 min to set it up on Vercel. Same chat as Lab 5.
+Session 3 · Module 3, Make it trustworthy · 30 min. 15 min to decide and switch it on, 15 min to set it up on Vercel. Same chat as Lab 5.
 
 **What the learner leaves with:** accounts, requireSignIn and saveHistory set in app/config.js to match your brief, sign-in and a free Upstash Redis database working on your live link (or a written decision to stay open and keep nothing), and /privacy telling the truth about it.
 
@@ -27,7 +27,7 @@ Keep being my builder. Follow AGENTS.md. Read spec/brief.md, the features and li
 
 2. Ask me, one at a time: who should be able to use my product (anyone with the link, or signed-in people only)? Should people see their last answers again? Use my brief's "Who can use it, and what it keeps" section as the starting point. If I say nobody needs to sign in and nothing needs to be kept, skip to step 7.
 
-3. Switch on what I chose in app/config.js. Run npm run dev, and walk me through trying it on my laptop with the stand-ins: the "Sign in as test user" button, one answer, the "Your last answers" list, "Delete my answers", sign out. Run npm test and npm run doctor and read me what doctor says, line by line, in plain words.
+3. Switch on what I chose in app/config.js. Run npm test and npm run doctor and read me what doctor says, line by line, in plain words. In the cloud, the stand-ins only run on a laptop, so we try sign-in for real on the live link in step 6. On my own computer, run npm run dev and walk me through the stand-ins first: the "Sign in as test user" button, one answer, the "Your last answers" list, "Delete my answers", sign out.
 
 4. Sign-in on the live link. Ask which provider fits my users: GitHub (quickest) or Google (most people have it). Walk me through creating the OAuth app, one step at a time, waiting for me after each. The callback URL is <my link>/api/auth/callback. Then tell me which names to add on Vercel (Project, Settings, Environment Variables, Production): AUTH_PROVIDER, the client ID and secret names from .env.example, AUTH_SECRET (tell me how to make one: openssl rand -hex 32 in a terminal, or any password manager's 64-character generator) and OWNER_EMAILS (my own sign-in email). I paste the values there myself. Never ask me for them.
 

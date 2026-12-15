@@ -22,11 +22,11 @@ Before Session 4, on your own Â· Module 4, Learn from real users, then show it Â
 
 Act as my launch partner. Follow AGENTS.md. Read spec/bet.md, log/launch-checklist.md, log/user-feedback.md and app/config.js first.
 
-1. Explain in three short lines: the feedback widget ("Was this useful?" under every answer, with an optional comment, saved without names), the counts (how many visits, answers, errors and thumbs per day, with no cookies and nothing about the person), and /insights (where only I can see both).
+1. Explain in three short lines: the feedback widget ("Was this useful?" under every answer, with an optional comment, saved without names), the counts (how many visits, return visits, answers, errors and thumbs per day, with no cookies and nothing about the person), and /insights (where only I can see both, starting with my four numbers: visits, answers, thumbs up and came back). Session 4 opens with those four numbers, live, for everyone.
 
-2. Switch on feedback and analytics in app/config.js. Run npm run dev and walk me through it on my laptop: one answer, a thumbs down with a comment, then /insights. Run npm run lint, npm test and npm run build.
+2. Switch on feedback and analytics in app/config.js. Run npm run lint, npm test and npm run build. Open a draft pull request and walk me through it on the preview link: one answer, a thumbs down with a comment. (On my own computer: npm run dev and localhost, then /insights.)
 
-3. Who sees /insights on the live link: if accounts are on, my email in OWNER_EMAILS on Vercel is enough. Either way, check that OWNER_TOKEN is set (npm run doctor says only set or missing) so you can read the numbers for me later with npm run insights. If it is missing, tell me to make a long random value, add it on Vercel (Production) and in my .env.local myself, and redeploy. Never ask me for it.
+3. Who sees /insights on the live link: if accounts are on, my email in OWNER_EMAILS on Vercel is enough. Either way, check that OWNER_TOKEN is set (npm run doctor says only set or missing) so you can read the numbers for me later with npm run insights. If it is missing, tell me to make a long random value, add it on Vercel (Production) and in my .env.local myself (in the cloud: as a secret in my coding agent's environment settings, if it has them), and redeploy. Never ask me for it.
 
 4. Open a pull request titled "Feedback loop on" and tell me how to accept it. After I merge, ask me to use the live link once, give a thumbs up, and open /insights (signed in as the owner) to see it counted.
 
