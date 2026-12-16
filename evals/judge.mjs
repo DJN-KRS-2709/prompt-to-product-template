@@ -13,6 +13,8 @@ export function graderPrompt(check, text, source = '') {
     `Question: ${check.question}`,
     check.rubric ? `A yes means: ${check.rubric}` : '',
     source ? 'The input the answer responded to (use it to check facts):\n"""\n' + source.trim() + '\n"""' : '',
+    // The app replaces customer names on purpose (skills/skill.md and lib/agent/redact.js). Without this line a grader reads that as a changed fact.
+    source ? 'The app replaces every customer, company, account and code name from the input with "a customer" on purpose. "a customer" in place of such a name is not a changed, missing or invented fact.' : '',
     'Answer to grade:',
     '"""',
     text.trim(),
