@@ -28,7 +28,10 @@ const minPassRate = config.passing?.minPassRate ?? 0.8;
 const judgements = await readJson('judgements.json', {});
 const runs = await readJson(compareRun ? 'runs-compare.json' : 'runs.json', {});
 const canGrade = Boolean(process.env.AI_GATEWAY_API_KEY);
-const graderModel = process.env.AI_GRADER_MODEL || settings.model;
+// Two graders on different models: a judge check passes only when every grader says Yes. The answering model grades too (it knows the
+// skill), and a second model from another family catches what it lets through. AI_GRADER_MODEL="a,b" overrides the list.
+const graderModels = (process.env.AI_GRADER_MODEL ? process.env.AI_GRADER_MODEL.split(',') : settings.graders?.length ? settings.graders : [settings.model]).map((m) => m.trim()).filter(Boolean);
+let disagreements = 0;
 
 const lower = (s) => s.toLowerCase();
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
@@ -45,37 +48,48 @@ async function sourceOf(name) {
   }
 }
 
-async function judge(check, name, text) {
-  const source = await sourceOf(name);
-  // The key covers the question and the rubric too, so a changed rubric grades the saved answers again.
-  const k = key(name, check.id, text, `${source}\n${check.question || ''}\n${check.rubric || ''}`);
-  if (!judgements[k] && canGrade) {
+// One grader's verdict for one answer: saved ones are reused, so running npm run eval again costs nothing unless an answer changed.
+async function verdictFrom(model, k, check, name, text, source) {
+  const id = `${k}@${model}`;
+  if (!judgements[id] && canGrade) {
     // A free model route allows only a few requests a minute: when the grader is told to slow down, wait and ask again.
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       try {
-        const { text: reply } = await generateText({ model: graderModel, prompt: graderPrompt(check, text, source), maxOutputTokens: 1500 });
+        const { text: reply } = await generateText({ model, prompt: graderPrompt(check, text, source), maxOutputTokens: 1500 });
         const v = parseVerdict(reply);
-        if (v) judgements[k] = { ...v, model: graderModel, at: new Date().toISOString() };
-        else console.log(`The AI grader's reply for ${name} had no "Verdict: Yes or No" line, so it is not scored.`);
+        if (v) judgements[id] = { ...v, model, at: new Date().toISOString() };
+        else console.log(`The AI grader ${model} gave no "Verdict: Yes or No" line for ${name}, so it is not scored.`);
         break;
       } catch (err) {
-        if (attempt < 3 && /rate limit|429|too many/i.test(err.message)) {
-          console.log(`The AI grader was told to slow down. Waiting 30 seconds, then trying ${name} again.`);
+        if (attempt < 3 && /rate limit|429|too many|busy/i.test(err.message)) {
+          console.log(`The AI grader ${model} was told to slow down. Waiting 30 seconds, then trying ${name} again.`);
           await new Promise((r) => setTimeout(r, 30000));
           continue;
         }
-        console.log(`The AI grader could not score ${name} (${err.message}).`);
+        console.log(`The AI grader ${model} could not score ${name} (${err.message}).`);
         break;
       }
     }
   }
-  const v = judgements[k];
-  if (!v) {
+  return judgements[id] || null;
+}
+
+async function judge(check, name, text) {
+  const source = await sourceOf(name);
+  // The key covers the input, the question and the rubric, so a changed rubric grades the saved answers again.
+  const k = key(name, check.id, text, `${source}\n${check.question || ''}\n${check.rubric || ''}`);
+  const verdicts = [];
+  for (const model of graderModels) verdicts.push({ model, v: await verdictFrom(model, k, check, name, text, source) });
+  // A grader that could not answer leaves the check unscored (n/a): it never counts as a pass.
+  if (verdicts.some((x) => !x.v)) {
     notGraded += 1;
     return null;
   }
-  graded.push({ name, checkId: check.id, pass: v.pass, why: v.why });
-  return v.pass;
+  const pass = verdicts.every((x) => x.v.pass);
+  if (!pass && verdicts.some((x) => x.v.pass)) disagreements += 1;
+  const why = pass ? verdicts[0].v.why : verdicts.filter((x) => !x.v.pass).map((x) => `${x.model.split('/').pop()} said No: ${x.v.why}`).join(' | ');
+  graded.push({ name, checkId: check.id, pass, why });
+  return pass;
 }
 
 // What the agent did for this answer, saved by npm run answers as <name>.actions.json. Missing file: the action checks show n/a.
@@ -176,7 +190,7 @@ if (hasJudge) {
   if (graded.length) await writeFile(spotPath, spotCheckFile(graded, mine));
   const a = agreement(graded, mine);
   graderLine = graded.length
-    ? `AI grader (${graderModel}): ${graded.length} verdicts. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}`
+    ? `AI graders (${graderModels.join(' and ')}; a check passes only when every grader says Yes): ${graded.length} verdicts${disagreements ? `, ${disagreements} where they disagreed` : ''}. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}`
     : `AI grader: ${notGraded} verdicts not scored yet (shown as n/a). Add AI_GATEWAY_API_KEY to .env.local, then run npm run eval again.`;
 }
 
