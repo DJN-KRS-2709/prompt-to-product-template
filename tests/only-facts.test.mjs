@@ -12,8 +12,11 @@ test('the starter skill forbids owners, questions and next steps the notes do no
   assert.match(skill, /Never both\./);
   assert.match(skill, /is not a new action item/);
   assert.match(skill, /Never pick an owner from the data/);
-  assert.match(skill, /Never write a new question or a next step of your own/);
+  assert.match(skill, /never write a question or a next step of your own/);
   assert.match(skill, /None in the notes\./);
+  assert.match(skill, /only when the notes have nothing at all for it/);
+  assert.match(skill, /just noting it/);
+  assert.match(skill, /"done" stays "done"/);
 });
 
 test('the app tells the model the data checks names, it never adds an owner or a task', () => {
