@@ -1,7 +1,7 @@
 // The AI grader helpers, the spot-check file and the cost per answer. No network: the grader itself is never called here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseVerdict, readSpotChecks, spotCheckFile, agreement, key } from '../evals/judge.mjs';
+import { parseVerdict, readSpotChecks, spotCheckFile, agreement, key, graderPrompt } from '../evals/judge.mjs';
 import { costUsd, formatUsd, makeTrace, summarize } from '../lib/traces.js';
 
 test('the grader verdict is read from its two lines', () => {
@@ -22,6 +22,14 @@ test('your spot-check column survives a rewrite and counts agreement', () => {
 
 test('a changed answer gets a new grader key', () => {
   assert.notEqual(key('a', 'c', 'one answer'), key('a', 'c', 'another answer'));
+});
+
+test('the AI grader sees the input the answer responded to, and a changed input gets a new key', () => {
+  const check = { question: 'Only facts?', rubric: 'Every owner appears in the notes.' };
+  assert.match(graderPrompt(check, 'Tess writes copy.', 'tess writes new copy'), /tess writes new copy/);
+  assert.ok(!graderPrompt(check, 'Tess writes copy.').includes('The input the answer responded to'));
+  assert.notEqual(key('a', 'c', 'x', 'notes one'), key('a', 'c', 'x', 'notes two'));
+  assert.equal(key('a', 'c', 'x'), key('a', 'c', 'x', ''));
 });
 
 test('cost per answer comes from tokens and the price in app/config.js', () => {

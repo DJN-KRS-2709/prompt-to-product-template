@@ -17,23 +17,23 @@ Before Session 4, on your own Â· Module 4, Learn from real users, then show it Â
 
 1. Start a new chat in your AI coding tool on first-build. Keep it open for Labs 7, 8 and 9.
 2. Have your live link open on your phone.
-3. Your eval from Lab 5 must pass. If it doesn't, your coding agent stops at the gate and helps you fix the skill first.
+3. Your eval from Lab 5 must pass on real AI answers from your live link (a laptop with no AI key gives sample answers, which can't pass). If it doesn't pass, your coding agent stops at the gate and helps you fix the skill first.
 
 ## The steps
 
 Act as the engineer who gets paged at 3 a.m. when an app breaks or runs up a bill. Follow AGENTS.md. Read spec/brief.md, spec/bet.md, evals/rubric.md, app/config.js and app/AnswerBox.jsx first.
 
-The launch gate comes first, as AGENTS.md says: npm run answers -- <my live link> (on my own computer: http://localhost:3000 with npm run dev and a key), then npm run eval, and show me the table. Go on only if it says Overall: PASS. If it says FAIL, stop here: don't start any step below, even if I ask. Tell me which checks failed and that the fix is the Lab 5 loop: one change to skills/skill.md, try it on the preview link, run the eval again. When it passes, add a bullet under "Session 3" in log/course-log.md with "Launch gate passed", the score and the date. Then go on.
+The launch gate comes first, as AGENTS.md says: npm run answers -- <my live link>, then npm run eval, and show me the table. The live link has real AI, so this works from my own computer too (localhost counts only with npm run dev and a key in .env.local). If it says NOT SCORED, no model was called: run it again against my live link. Go on only if it says Overall: PASS. If it lands within one answer of my passing score, run it two more times first, because a run can land on either side of the line. If it says FAIL, stop here: don't start any step below, even if I ask. Tell me which checks failed and that the fix is the Lab 5 loop: one change to skills/skill.md, try it on the preview link, run the eval again. When it passes, add a bullet under "Session 3" in log/course-log.md with "Launch gate passed", the score and the date. Then go on.
 
 1. Explain in three short lines: a rate limit (each person gets a number of answers per few minutes, so one person or script can't use it all), a spend cap (a daily ceiling for the whole app, so a busy day or misuse can't run up the AI bill), and why both are counted in the database on Vercel.
 
 2. Ask me how many answers one real person needs in ten minutes, and how many people I expect on a busy day. Suggest numbers for limits in app/config.js: answersPerWindow, windowMinutes, answersPerDay, tokensPerDay. Explain tokensPerDay in one line (a token is about three quarters of a word; each answer uses the skill, the input and the answer). rateLimit and spendCap are on from the start with small numbers, because your link is public from minute 15. Set the numbers that fit my users.
 
-3. Open a draft pull request and walk me through every error state on its preview link (on my own computer: npm run dev and localhost), one at a time, and show me what the screen says: empty input, an input longer than settings.maxInputChars, going over the rate limit (set answersPerWindow to 2 for the test, then back), and the spend cap (set answersPerDay to 1 for the test, then back; it counts only real AI answers, so on my own computer it needs my key in .env.local). For each, ask me: does the message say what happened and what to do next, in words my users use? Reword any that don't, in app/api/answer/route.js or app/AnswerBox.jsx, without changing how the limits work.
+3. Open a draft pull request and walk me through every error state on its preview link (on my own computer: npm run dev and localhost), one at a time, and show me what the screen says: empty input, an input longer than settings.maxInputChars, going over the rate limit (set answersPerWindow to 2 for the test, then back; the count lasts until the window ends, so I may wait up to windowMinutes before I can ask again), and the spend cap (set answersPerDay to 1 for the test, then back; it counts only real AI answers, so on my own computer it needs my key in .env.local). For each, ask me: does the message say what happened and what to do next, in words my users use? Reword any that don't, in app/api/answer/route.js or app/AnswerBox.jsx, without changing how the limits work.
 
 4. A browser agent tests it like a stranger. Use your browser tool (Claude in Chrome, the Codex or Cursor browser). If you have none, add the Playwright MCP server (npx @playwright/mcp@latest in your MCP settings) and use that. Open the preview link yourself and do three things: one real example start to finish including Approve, an empty input, and the limit. Tell me what broke, with a screenshot of each. Fix what broke before step 5.
 
-5. From now on a failing eval stops a merge: in .github/workflows/checks.yml, change continue-on-error: true to false on the "Eval on the saved answers" step. Run npm run lint, npm test, npm run build and npm run doctor. If my live link shows the "No database connected yet" warning, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
+5. From now on a failing eval stops a merge: in .github/workflows/checks.yml, change continue-on-error: true to false on the "Eval on the saved answers" step only. The file has a second continue-on-error: true on the coach comment step: leave that one as it is. Run npm run lint, npm test, npm run build and npm run doctor. If my live link shows the "No database connected yet" warning, walk me through adding the free Upstash Redis database in Vercel (Storage, Upstash for Redis, free plan, Connect Project) so the limits count across server copies.
 
 6. Under "What it costs" in spec/bet.md, add one line: my daily cap in answers and tokens, the average cost per answer from the last npm run eval, and what a full day at the cap would cost.
 
@@ -49,7 +49,7 @@ When the learner says "Self-check", check each line against the files and say pa
 - [ ] rateLimit and spendCap are on, and the test values are set back.
 - [ ] Every error message says what happened and what to do next.
 - [ ] spec/bet.md has the cost line.
-- [ ] The eval step in .github/workflows/checks.yml blocks a merge (continue-on-error is false).
+- [ ] The "Eval on the saved answers" step in .github/workflows/checks.yml has continue-on-error: false, and the coach comment step still has true.
 
 ## Human checkpoint
 

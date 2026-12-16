@@ -25,3 +25,8 @@ test('the A/B reads quality against cost', () => {
   assert.match(c.read, /20 points more, at about 20 times the cost/);
   assert.match(compareRuns(a, { ...a, model: 'same' }).read, /keep your model/);
 });
+
+test('the A/B says so when the compare model is as good and cheaper', () => {
+  const a = { model: 'mine', rate: 80, passed: 4, total: 5, mustNeverFailures: 0, avgCost: 0.0002, avgMs: 900 };
+  assert.match(compareRuns(a, { ...a, model: 'cheaper', avgCost: 0.0001 }).read, /compare model costs less/);
+});

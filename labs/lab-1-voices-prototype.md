@@ -20,7 +20,7 @@ Session 1 · Module 1, The problem and the bet · 18 min. Same chat for Lab 1 an
 
 ## The steps
 
-Act as a fast, friendly builder and product coach. Follow AGENTS.md. I'm going from my own problem to one page in about fifteen minutes. I am not a developer, so keep it plain.
+Act as a fast, friendly builder and product coach. Follow AGENTS.md. I'm going from my own problem to one page in under twenty minutes. I am not a developer, so keep it plain.
 
 1. Read README.md ("What I'm building"), log/course-log.md, spec/voices.md and spec/examples/first-try.md if it exists. Play back my problem in one line and ask me to correct it.
 

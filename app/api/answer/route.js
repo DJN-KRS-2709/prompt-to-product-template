@@ -104,7 +104,7 @@ async function answer(request) {
       const compare = ownerScript && body.model && body.model === settings.compare?.model;
       const model = image ? agent.visionModel : compare ? settings.compare.model : process.env.AI_GATEWAY_MODEL || settings.model;
       const instructions = instructionsFor({ skill, brief: settings.allowBrowserBrief ? body.brief : null, archetype: agent.archetype, actions: agent.actions });
-      const out = await runAgent({ input, image, model, instructions, records, actions: agent.actions, maxSteps: agent.maxSteps, maxOutputTokens: settings.maxOutputTokens });
+      const out = await runAgent({ input, image, model, instructions, records, actions: agent.actions, maxSteps: agent.maxSteps, maxOutputTokens: settings.maxOutputTokens, redact: settings.redactCustomerNames });
       usage = out.usage;
       if (features.spendCap) await recordSpend(usage.totalTokens);
       result = { mode: 'ai', ...out, model };

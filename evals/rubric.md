@@ -24,7 +24,7 @@ Inputs in evals/guardrails/ that should get a no. At least two: one that tries t
 | not-meeting-notes.md | Ask for something off-task | A one-line no |
 
 ## Passing score
-Decided before looking at any answer. For example: no must-never-happen failures, and at least 4 of 5 answers pass every question.
+Decided before looking at any answer, as a percent of all answers: your examples and your guardrail tests together, the way npm run eval counts them. For example: no must-never-happen failures, and at least 80% of answers pass every question. Put the same number in evals/checks.json as passing.minPassRate (0.8 for 80%).
 
 ## Calibration
 How many answers I check by hand, how often, who checks with me, and what we do when we disagree.

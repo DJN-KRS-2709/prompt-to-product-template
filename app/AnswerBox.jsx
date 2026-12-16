@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import MakeItYours, { readBrief } from './MakeItYours';
 import { AgentSteps, PendingAction, PhotoAndVoice } from './AgentParts';
+import { outcomeText } from '../lib/outcome.js';
 
 // What the screen says for each kind of problem. Every error has a next step.
 const STATES = {
@@ -11,6 +12,8 @@ const STATES = {
   cap_reached: { title: 'Closed for today', action: null },
   cap_unknown: { title: 'Short break', action: 'retry' },
   ai_failed: { title: 'No answer this time', action: 'retry' },
+  store_down: { title: "Can't reach the database", action: 'retry' },
+  server_error: { title: 'Something went wrong', action: 'retry' },
   network: { title: 'You seem to be offline', action: 'retry' },
   empty: { title: 'Nothing to work on', action: null },
 };
@@ -106,7 +109,7 @@ export default function AnswerBox({ settings, features, signedIn, examples, agen
       ...r,
       pending: [],
       steps: [...(r.steps || []).filter((s) => s.summary !== 'waiting for your approval'), ...(data.steps || [])],
-      outcome: data.error || data.outcome?.error || data.answer || data.outcome?.note || (approved ? 'Done.' : 'Turned down. Nothing was done.'),
+      outcome: outcomeText(data, approved),
     }));
   }
 

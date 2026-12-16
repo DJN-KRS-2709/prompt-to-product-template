@@ -74,3 +74,23 @@ test('the approve route reads only the id from the browser', () => {
   assert.match(answer, /holdPending\(result/);
   assert.match(answer, /delete result\.messages/);
 });
+
+test('after Approve the screen shows the app\'s own note, not the model\'s closing reply', async () => {
+  const { outcomeText } = await import('../lib/outcome.js');
+  const note = 'Send the follow-up: approved. Dry run, so nothing left the app.';
+  // The model's reply after the approval is short and can say "No action.": it must not reach the learner.
+  assert.equal(outcomeText({ answer: 'No action.', outcome: { status: 'dry-run', note } }, true), note);
+  assert.equal(outcomeText({ answer: '(no further response)', outcome: { note } }, true), note);
+  assert.equal(outcomeText({ answer: 'Sent.', outcome: { error: 'The webhook said no.' } }, true), 'The webhook said no.');
+  assert.equal(outcomeText({ answer: 'Hi', outcome: null }, true), 'Done.');
+  assert.equal(outcomeText({ answer: 'Fine, I will not send it.', outcome: null }, false), 'Turned down. Nothing was done.');
+  assert.equal(outcomeText({ error: 'This approval was already used.' }, true), 'This approval was already used.');
+  assert.equal(outcomeText(null, true), 'Done.');
+});
+
+test('the answer box takes the outcome line from outcomeText', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const src = await readFile(new URL('../app/AnswerBox.jsx', import.meta.url), 'utf8');
+  assert.match(src, /outcome: outcomeText\(data, approved\)/);
+  assert.ok(!/outcome: data\.error \|\| data\.outcome\?\.error \|\| data\.answer/.test(src));
+});

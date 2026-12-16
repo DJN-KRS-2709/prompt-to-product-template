@@ -44,17 +44,34 @@ for (const f of await readdir(answersDir)) {
 const runsFile = path.join(root, 'evals', compare ? 'runs-compare.json' : 'runs.json');
 const runs = {};
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
 for (const { dir, file: name, out: file } of files) {
   const input = (await readFile(path.join(dir, name), 'utf8')).trim();
   try {
-    const res = await fetch(`${base}/api/answer`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OWNER_TOKEN || 'laptop'}` },
-      body: JSON.stringify(compare ? { input, model: settings.compare.model } : { input }),
-    });
-    const data = await res.json();
+    // A free model route allows only a few requests a minute. When the app says the AI is busy, wait a minute and ask again.
+    let res;
+    let data;
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      res = await fetch(`${base}/api/answer`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${process.env.OWNER_TOKEN || 'laptop'}` },
+        body: JSON.stringify(compare ? { input, model: settings.compare.model } : { input }),
+      });
+      data = await res.json();
+      if (data.answer || !/busy/i.test(String(data.error)) || attempt === 3) break;
+      console.log(`${file}: the AI is busy, waiting a minute, then asking again.`);
+      await wait(60000);
+    }
     if (!data.answer) {
-      console.log(`${file}: no answer (${data.error || res.status})`);
+      console.log(`${file}: no answer (${data.error || 'the AI wrote no answer text; if this repeats, raise maxOutputTokens in app/config.js'}). It counts as a fail in npm run eval.`);
+      // An answer from an earlier run must not stand in for this one.
+      await unlink(path.join(answersDir, file)).catch(() => {});
+      await unlink(path.join(answersDir, file.replace(/\.md$/, '.actions.json'))).catch(() => {});
+      if (compare && /free tier|not on the free|payment|credit/i.test(String(data.error))) {
+        console.log(`The compare model is ${settings.compare.model}. Pick another one the Gateway lets you use (vercel.com/ai-gateway/models), put its id and prices in compare in app/config.js, then run this again.`);
+        break;
+      }
       if (data.code === 'sign_in' || data.code === 'rate_limited') {
         console.log('Set OWNER_TOKEN on Vercel and in .env.local (the same long random value), redeploy, then run this again.');
         break;
