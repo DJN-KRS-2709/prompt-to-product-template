@@ -196,7 +196,7 @@ if (hasJudge) {
 
 const summary = [
   `Answers passing every check: ${passed} of ${rows.length} (${Math.round(rate * 100)}%). Needed: ${Math.round(minPassRate * 100)}%.`,
-  `Must-never-happen failures: ${neverFailures}.`,
+  sampleOnly ? `Must-never-happen failures: ${neverFailures} in these sample answers. They are not counted: a sample answer cannot refuse an attack, only real AI can.` : `Must-never-happen failures: ${neverFailures}.`,
   `Overall: ${verdict}. Rule: ${config.passing?.rule || ''}`,
   sampleLine,
   costLine,
