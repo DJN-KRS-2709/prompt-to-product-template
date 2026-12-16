@@ -6,8 +6,10 @@ import { readFileSync } from 'node:fs';
 import { instructionsFor } from '../lib/agent/run.js';
 
 const skill = readFileSync(new URL('../skills/skill.md', import.meta.url), 'utf8');
+// Lab 3 replaces the starter skill with yours; these rules belong to the starter's meeting-notes skill.
+const starterSkill = /Action items/.test(skill) && /meeting notes/i.test(skill);
 
-test('the starter skill forbids owners, questions and next steps the notes do not give', () => {
+test('the starter skill forbids owners, questions and next steps the notes do not give', { skip: !starterSkill && 'the skill is yours now (Lab 3)' }, () => {
   assert.match(skill, /with the person the notes give for it/);
   assert.match(skill, /Never both\./);
   assert.match(skill, /is not a new action item/);
