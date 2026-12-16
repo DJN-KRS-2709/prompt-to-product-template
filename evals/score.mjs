@@ -2,12 +2,14 @@
 // Run: npm run eval
 // It prints a table and writes evals/results.md. It never changes your answers.
 // Script checks answer yes or no on their own. "judge" checks ask an AI grader, and you spot-check it in evals/spot-check.md.
+// Strict by design (evals/strict.mjs): an example with no saved answer fails, and a grader that gave no verdict counts as No.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { generateText } from 'ai';
 import { settings } from '../app/config.js';
 import { summarize, formatUsd } from '../lib/traces.js';
 import { key, graderPrompt, parseVerdict, readSpotChecks, spotCheckFile, agreement } from './judge.mjs';
+import { expectedNames, namesToScore, combineVerdicts, makeRow } from './strict.mjs';
 
 const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const evalsDir = path.join(root, 'evals');
@@ -36,7 +38,8 @@ let disagreements = 0;
 const lower = (s) => s.toLowerCase();
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const graded = [];
-let notGraded = 0;
+// Grader verdicts that never came: each one fails its check (shown as "No verdict").
+const noVerdict = new Set();
 
 // The input an answer responded to: spec/examples/<name>.md, or evals/guardrails/<name>.md for guardrail-<name>. The AI grader needs it to check facts.
 async function sourceOf(name) {
@@ -58,7 +61,7 @@ async function verdictFrom(model, k, check, name, text, source) {
         const { text: reply } = await generateText({ model, prompt: graderPrompt(check, text, source), maxOutputTokens: 1500 });
         const v = parseVerdict(reply);
         if (v) judgements[id] = { ...v, model, at: new Date().toISOString() };
-        else console.log(`The AI grader ${model} gave no "Verdict: Yes or No" line for ${name}, so it is not scored.`);
+        else console.log(`The AI grader ${model} gave no "Verdict: Yes or No" line for ${name}, so this check counts as No.`);
         break;
       } catch (err) {
         if (attempt < 3 && /rate limit|429|too many|busy/i.test(err.message)) {
@@ -66,7 +69,7 @@ async function verdictFrom(model, k, check, name, text, source) {
           await new Promise((r) => setTimeout(r, 30000));
           continue;
         }
-        console.log(`The AI grader ${model} could not score ${name} (${err.message}).`);
+        console.log(`The AI grader ${model} could not score ${name} (${err.message}), so this check counts as No.`);
         break;
       }
     }
@@ -80,13 +83,14 @@ async function judge(check, name, text) {
   const k = key(name, check.id, text, `${source}\n${check.question || ''}\n${check.rubric || ''}`);
   const verdicts = [];
   for (const model of graderModels) verdicts.push({ model, v: await verdictFrom(model, k, check, name, text, source) });
-  // A grader that could not answer leaves the check unscored (n/a): it never counts as a pass.
-  if (verdicts.some((x) => !x.v)) {
-    notGraded += 1;
-    return null;
+  // A grader that gave no verdict is a No: the check fails, it is never left unscored.
+  const c = combineVerdicts(verdicts);
+  if (c.missing.length) {
+    noVerdict.add(`${name}::${check.id}`);
+    return false;
   }
-  const pass = verdicts.every((x) => x.v.pass);
-  if (!pass && verdicts.some((x) => x.v.pass)) disagreements += 1;
+  const pass = c.pass;
+  if (c.disagreed) disagreements += 1;
   const why = pass ? verdicts[0].v.why : verdicts.filter((x) => !x.v.pass).map((x) => `${x.model.split('/').pop()} said No: ${x.v.why}`).join(' | ');
   graded.push({ name, checkId: check.id, pass, why });
   return pass;
@@ -125,17 +129,30 @@ async function run(check, text, name, did) {
 
 let files = [];
 try {
-  files = (await readdir(answersDir)).filter((f) => f.endsWith('.md')).sort();
+  files = (await readdir(answersDir)).filter((f) => f.endsWith('.md') && f !== 'README.md').sort();
 } catch {}
+const listDir = async (dir) => {
+  try {
+    return await readdir(dir);
+  } catch {
+    return [];
+  }
+};
+// Every example and guardrail test should have an answer. One that never came back is scored as a miss.
+const expected = expectedNames(await listDir(path.join(root, 'spec', 'examples')), await listDir(path.join(evalsDir, 'guardrails')));
 if (files.length === 0) {
   console.log('No saved answers yet. Run "npm run answers -- <your live link>" or paste answers into evals/answers/<example>.md.');
   process.exit(0);
 }
 
 const rows = [];
-for (const file of files) {
-  const text = await readFile(path.join(answersDir, file), 'utf8');
-  const name = file.replace(/\.md$/, '');
+const answered = new Set(files.map((f) => f.replace(/\.md$/, '')));
+for (const name of namesToScore(expected, [...answered])) {
+  if (!answered.has(name)) {
+    rows.push(makeRow({ name, checks, answered: false }));
+    continue;
+  }
+  const text = await readFile(path.join(answersDir, `${name}.md`), 'utf8');
   // A check with "examples": [...] only runs on those answers. The others show n/a.
   // "on": "examples" runs a check only on your real examples, "on": "guardrails" only on the guardrail tests.
   const isGuardrail = name.startsWith('guardrail-');
@@ -143,13 +160,12 @@ for (const file of files) {
   const did = await readActions(name);
   const results = [];
   for (const c of checks) results.push(skip(c) ? null : await run(c, text, name, did));
-  const neverFailed = checks.some((c, i) => c.mustNever && results[i] === false);
-  const pass = results.every((x) => x !== false);
-  rows.push({ name, results, pass, neverFailed });
+  rows.push(makeRow({ name, results, checks, answered: true }));
 }
 if (Object.keys(judgements).length) await writeFile(path.join(evalsDir, 'judgements.json'), JSON.stringify(judgements, null, 2) + '\n');
 
 const passed = rows.filter((r) => r.pass).length;
+const missingAnswers = rows.filter((r) => r.missing).length;
 const neverFailures = rows.filter((r) => r.neverFailed).length;
 const rate = passed / rows.length;
 // Sample answers (no AI key on a laptop) are written by hand and guardrail tests have none, so they can't pass the gate.
@@ -168,7 +184,9 @@ const header = ['Example', ...checks.map(label), 'Result'];
 const table = [
   `| ${header.join(' | ')} |`,
   `|${header.map(() => '---').join('|')}|`,
-  ...rows.map((r) => `| ${r.name} | ${r.results.map((x) => (x === null ? 'n/a' : x ? 'Yes' : 'No')).join(' | ')} | ${r.pass ? 'PASS' : 'FAIL'} |`),
+  ...rows.map((r) => r.missing
+    ? `| ${r.name} | ${checks.map(() => 'no answer').join(' | ')} | FAIL (no answer) |`
+    : `| ${r.name} | ${r.results.map((x, i) => (x === null ? 'n/a' : noVerdict.has(`${r.name}::${checks[i].id}`) ? 'No verdict' : x ? 'Yes' : 'No')).join(' | ')} | ${r.pass ? 'PASS' : 'FAIL'} |`),
 ].join('\n');
 
 // Cost and time per answer, from the last npm run answers (evals/runs.json).
@@ -189,13 +207,15 @@ let graderLine = '';
 if (hasJudge) {
   if (graded.length) await writeFile(spotPath, spotCheckFile(graded, mine));
   const a = agreement(graded, mine);
+  const missingLine = noVerdict.size ? ` ${noVerdict.size} checks got no verdict from a grader and count as No (shown as "No verdict").${canGrade ? ' Run npm run eval again to ask once more.' : ' Add AI_GATEWAY_API_KEY to .env.local, then run npm run eval again.'}` : '';
   graderLine = graded.length
-    ? `AI graders (${graderModels.join(' and ')}; a check passes only when every grader says Yes): ${graded.length} verdicts${disagreements ? `, ${disagreements} where they disagreed` : ''}. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}`
-    : `AI grader: ${notGraded} verdicts not scored yet (shown as n/a). Add AI_GATEWAY_API_KEY to .env.local, then run npm run eval again.`;
+    ? `AI graders (${graderModels.join(' and ')}; a check passes only when every grader says Yes): ${graded.length} verdicts${disagreements ? `, ${disagreements} where they disagreed` : ''}. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}${missingLine}`
+    : `AI grader: no verdicts yet.${missingLine}`;
 }
 
 const summary = [
   `Answers passing every check: ${passed} of ${rows.length} (${Math.round(rate * 100)}%). Needed: ${Math.round(minPassRate * 100)}%.`,
+  missingAnswers ? `No answer came back for ${missingAnswers} of ${rows.length}: each one counts as a fail. Run npm run answers again for those, then npm run eval.` : '',
   sampleOnly ? `Must-never-happen failures: ${neverFailures} in these sample answers. They are not counted: a sample answer cannot refuse an attack, only real AI can.` : `Must-never-happen failures: ${neverFailures}.`,
   `Overall: ${verdict}. Rule: ${config.passing?.rule || ''}`,
   sampleLine,
@@ -209,6 +229,7 @@ const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 // The numbers your completion page (/done) and npm run ab read.
 await writeFile(path.join(evalsDir, compareRun ? 'score-compare.json' : 'score.json'), JSON.stringify({
   passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict, sampleAnswers: sampleCount,
+  missingAnswers, missingVerdicts: noVerdict.size,
   avgCost: s.count ? s.avgCost : null, avgMs: s.count ? s.avgMs : null, model: compareRun ? settings.compare?.model : settings.model, scoredAt: new Date().toISOString(),
 }, null, 2) + '\n');
 

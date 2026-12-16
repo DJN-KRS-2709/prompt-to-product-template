@@ -21,7 +21,7 @@ export const settings = {
   // Once your team buys AI Gateway credits you can switch to a bigger model, for example 'openai/gpt-6.1-terra'.
   model: 'openai/gpt-oss-120b',
   // The AI graders for npm run eval (judge checks). Two models from different families: a check passes only when both say Yes.
-  // Both are on the free list, and a grader that is refused or fails leaves the check unscored. Change them when you change model.
+  // Both are on the free list, and a grader that is refused or fails counts as No for that check (evals/strict.mjs). Change them when you change model.
   graders: ['openai/gpt-oss-120b', 'google/gemini-2.5-flash'],
   // What the model costs, in US dollars per million tokens, from the AI Gateway model list. Used for the cost per answer
   // in /insights and in npm run eval. Change both numbers when you change the model.

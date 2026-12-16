@@ -1,6 +1,6 @@
 // The AI grader for checks only a careful reader can answer ("type": "judge" in evals/checks.json),
 // and the spot-check file where you mark whether you agree with it.
-// A judge check runs only when an AI Gateway key is set (AI_GATEWAY_API_KEY in .env.local). Without one it shows n/a.
+// A judge check needs an AI Gateway key (AI_GATEWAY_API_KEY in .env.local). A grader that gives no verdict, or no key, counts as No.
 // Every verdict is saved in evals/judgements.json, so running npm run eval again costs nothing unless an answer changed.
 import { createHash } from 'node:crypto';
 
