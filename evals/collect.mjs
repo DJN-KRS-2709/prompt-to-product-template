@@ -4,6 +4,7 @@
 // Nothing is approved here, so no action ever runs during an eval.
 // Run: npm run answers -- https://your-app.vercel.app
 // Without a link it uses http://localhost:3000 (your laptop, with npm run dev running).
+// With no AI key the app gives sample answers only: they never replace an answer already saved in evals/answers/.
 // The A/B: npm run answers -- <link> --compare asks your compare model (app/config.js) instead, and saves in evals/answers-compare/.
 // If sign-in or the rate limit is on, the live link needs OWNER_TOKEN: the same value on Vercel and in .env.local.
 import { readFile, readdir, writeFile, mkdir, unlink } from 'node:fs/promises';
@@ -45,6 +46,12 @@ const runsFile = path.join(root, 'evals', compare ? 'runs-compare.json' : 'runs.
 const runs = {};
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const exists = (p) => readFile(p).then(() => true, () => false);
+// The app's stand-in when it has no AI key and no sample for this input. Never saved as an answer.
+const NO_SAMPLE = /^Sample answer\. There is no sample written for this input yet/;
+const local = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(base);
+let kept = 0;
+let unreachable = false;
 
 for (const { dir, file: name, out: file } of files) {
   const input = (await readFile(path.join(dir, name), 'utf8')).trim();
@@ -75,14 +82,34 @@ for (const { dir, file: name, out: file } of files) {
       }
       continue;
     }
+    // Without an AI key the app only has sample answers. They never replace an answer you already saved
+    // (the starter's committed answers or your real AI answers), so npm run eval keeps its result.
+    if (data.mode === 'sample' && NO_SAMPLE.test(data.answer.trim())) {
+      console.log(`${file}: not saved. The app has no AI key and no sample answer for this example.`);
+      continue;
+    }
+    if (data.mode === 'sample' && (await exists(path.join(answersDir, file)))) {
+      console.log(`${file}: kept your saved answer. The app has no AI key, so it only gave a sample answer.`);
+      kept += 1;
+      continue;
+    }
     await writeFile(path.join(answersDir, file), data.answer.trim() + '\n');
     const did = { tools: (data.steps || []).map((s) => s.tool), proposed: (data.pending || []).map((p) => ({ action: p.action, input: p.input })) };
     await writeFile(path.join(answersDir, file.replace(/\.md$/, '.actions.json')), JSON.stringify(did, null, 2) + '\n');
     if (data.usage) runs[file.replace(/\.md$/, '')] = { mode: data.mode, ...data.usage };
     console.log(`${file}: saved (${data.mode === 'ai' ? 'AI answer' : 'sample answer'})`);
   } catch (err) {
+    if (/fetch failed|ECONNREFUSED|ENOTFOUND/i.test(`${err.message} ${err.cause?.code || ''}`)) {
+      unreachable = true;
+      console.log(`Could not reach ${base} (${err.message}).`);
+      if (local) console.log('Run npm run dev first: start the app in another terminal, wait until it says Ready, then run npm run answers again.');
+      else console.log('Check the link, or run npm run dev first and leave the link off to use your laptop.');
+      break;
+    }
     console.log(`${file}: could not reach ${base} (${err.message}). Paste the answer into evals/answers/${file} by hand instead.`);
   }
 }
+if (kept) console.log(`\nKept ${kept} saved answer${kept === 1 ? '' : 's'}: npm run eval scores the same answers as before. Add AI_GATEWAY_API_KEY (Lab 4) to save real answers.`);
+if (unreachable) process.exitCode = 1;
 
 if (Object.keys(runs).length) await writeFile(runsFile, JSON.stringify(runs, null, 2) + '\n');

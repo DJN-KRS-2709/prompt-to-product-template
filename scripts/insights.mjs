@@ -13,7 +13,10 @@ try {
   if (!res.ok) throw new Error(data.error || res.status);
 } catch (err) {
   console.log(`Could not read insights from ${base}: ${err.message}`);
-  console.log('On the live link, set OWNER_TOKEN on Vercel and in .env.local (the same value), then redeploy.');
+  const down = /fetch failed|ECONNREFUSED|ENOTFOUND/i.test(`${err.message} ${err.cause?.code || ''}`);
+  if (down && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(base)) console.log('Run npm run dev first: start the app in another terminal, wait until it says Ready, then run npm run insights again.');
+  else if (down) console.log('Check the link, or run npm run dev first and leave the link off to read your laptop.');
+  else console.log('On the live link, set OWNER_TOKEN on Vercel and in .env.local (the same value), then redeploy.');
   process.exit(1);
 }
 
