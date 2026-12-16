@@ -39,6 +39,9 @@ export const settings = {
   // The most the AI may write in one step, in tokens (a token is about three quarters of a word). It includes the model's
   // thinking: a reasoning model like gpt-5-mini can spend 1,000 tokens thinking and then have none left for the answer.
   maxOutputTokens: 2000,
+  // The guard for the skill's "a customer" rule (lib/agent/redact.js): the app itself replaces customer, company and code
+  // names in the answer and the proposed action. Turn it off if your product must keep such names.
+  redactCustomerNames: true,
 };
 
 // What kind of AI product this is, what data it reads and the one action it may take (Lab 0 and Lab 4).
