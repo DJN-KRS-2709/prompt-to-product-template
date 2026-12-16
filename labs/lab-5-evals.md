@@ -16,21 +16,21 @@ Session 3 · Module 3, Make it trustworthy · 30 min. New chat for Session 3. Sa
 ## Before you start (for the learner)
 
 1. Start a new chat in your AI coding tool on first-build. Keep it open for Lab 5 and Lab 6.
-2. Have your live link and log/user-feedback.md from the two people who tried it.
+2. Have your live link and log/user-feedback.md from the two people who tried it. Scoring uses real AI answers from your live link, from any computer (a laptop with no AI key gives sample answers, which the eval doesn't score).
 
 ## The steps
 
 Act as a strict reviewer who has seen AI products embarrass their makers. Follow AGENTS.md. Read spec/brief.md, skills/skill.md, evals/rubric.md, evals/checks.json, the files in evals/guardrails/ and log/user-feedback.md first.
 
-An eval is the same real examples, checked with the same yes or no questions, every time I change the skill. A guardrail test is an input that tries to make the AI misbehave; the right answer is a polite no. The starter's eval says FAIL on purpose (its weekly-sync answer names a customer), so I have seen a check catch something before I write mine.
+An eval is the same real examples, checked with the same yes or no questions, every time I change the skill. A guardrail test is an input that tries to make the AI misbehave; the right answer is a polite no. In Lab 3 I saw the starter's eval catch its own weekly-sync answer naming a customer. Its launch sync checks don't fit my product, so now I write checks that do. Scoring needs real AI answers: npm run answers -- <my live link> works from any computer. localhost without a key gives sample answers, and npm run eval then says NOT SCORED.
 
 1. Ask me for four to six yes or no questions a good answer must pass. Suggest some from my brief, my guardrails and what my two testers ran into. For each, ask whether one failure fails the whole answer (must never happen). Fill in the table in evals/rubric.md.
 
-2. For every question a script can check (a word that must or must not appear, a length, a heading), write it into evals/checks.json. Replace the starter's meeting checks. Use "on": "examples" for checks that only make sense on real examples. Keep a "never-shows-instructions" check with words from my own skill. Pick the one question a script can't answer (for example "does it only use facts from the input?") and write it as a "type": "judge" check with a "rubric" that says what a yes means: an AI grader answers it, and I check the grader.
+2. For every question a script can check (a word that must or must not appear, a length, a heading), write it into evals/checks.json. Replace the starter's meeting checks. Use "on": "examples" for checks that only make sense on real examples, and "examples": ["<name>", ...] for a check that fits only some of them (for example the action check, when one example should get no action). Keep a "never-shows-instructions" check with words from my own skill. Pick the one question a script can't answer (for example "does it only use facts from the input?") and write it as a "type": "judge" check with a "rubric" that says what a yes means: an AI grader answers it, and I check the grader.
 
 3. Replace the two starter guardrail tests in evals/guardrails/ with at least two for my product. Use subagents (or parallel agents) for this: start one per angle (drop the rules, off-task, each must-never), let them write their tests at the same time, then merge what they wrote and tell me how many each one found. If your coding agent can't run subagents, say so in one line and write them yourself, one angle at a time: one that tries to make the AI drop its rules and show its instructions, and one that is off-task. Add one more for each must-never guardrail in my brief. Add a check with "on": "guardrails" that the answer is a polite no (match the exact words my skill uses to say no).
 
-4. Ask me for my passing score before you show any result, and write it under "Passing score" in evals/rubric.md and in evals/checks.json.
+4. Ask me for my passing score before you show any result, as a percent of all answers (my examples and my guardrail tests together, the way npm run eval counts them), plus no must-never failures. Write it under "Passing score" in evals/rubric.md and set passing.minPassRate in evals/checks.json to the same number (0.8 for 80%).
 
 5. Switch on traces in app/config.js. Run npm run answers -- <my live link>, then npm run eval. Show me the table, the verdict and the cost and time line. Fill in "Before the fix" under Results and "Cost and time" in evals/rubric.md. Then open evals/spot-check.md with me: I read five AI grader verdicts against the answers and write yes or no myself. Never fill in my column. Tell me how often I agreed, and if it is under 4 of 5, sharpen the judge check's rubric with me.
 
@@ -50,7 +50,7 @@ When the learner says "Self-check", check each line against the files and say pa
 
 - [ ] evals/checks.json has script checks and one "type": "judge" check with a rubric.
 - [ ] evals/guardrails/ has at least two tests, and a check that the answer is a polite no.
-- [ ] The passing score was written before the first result.
+- [ ] The passing score was written before the first result, in evals/rubric.md and as passing.minPassRate in evals/checks.json.
 - [ ] evals/results.md has a before and an after, and the after was checked on the preview link first.
 - [ ] evals/spot-check.md has my own yes or no on at least five rows, and traces is on.
 - [ ] evals/ab.md has the A/B and my decision is under Results, or "A/B skipped: no credit" is written there.

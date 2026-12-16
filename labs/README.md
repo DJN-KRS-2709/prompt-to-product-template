@@ -8,7 +8,7 @@ Your agent finds the file (`AGENTS.md` tells it where), reads it and walks you t
 
 | Lab | File | When | Time |
 |---|---|---|---|
-| Lab 0 | [Set up in the cloud, then your problem live](lab-0-setup.md) | Module 1 · Pre-work, then Session 1 | 10 min before Session 1, then 10 min in Session 1 |
+| Lab 0 | [Set up in the cloud, then your problem live](lab-0-setup.md) | Module 1 · Pre-work, then Session 1 | 5 min before Session 1, then 10 min in Session 1 |
 | Lab 1 | [Three voices on your problem, build one page](lab-1-voices-prototype.md) | Module 1 · Session 1 | 18 min |
 | Lab 2 | [The real outcome and your hypothesis page](lab-2-outcome-hypothesis.md) | Module 1 · Session 1 | 32 min |
 | Lab 3 | [Build your one screen, try it, then put it live](lab-3-build.md) | Module 2 · Session 2 | 40 min |
