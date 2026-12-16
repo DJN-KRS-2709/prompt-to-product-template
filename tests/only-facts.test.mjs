@@ -19,6 +19,10 @@ test('the starter skill forbids owners, questions and next steps the notes do no
   assert.match(skill, /only when the notes have nothing at all for it/);
   assert.match(skill, /just noting it/);
   assert.match(skill, /"done" stays "done"/);
+  // One placement rule for noted and parked items, and names as the notes give them.
+  assert.match(skill, /written as "Noted:" or "Parked:"/);
+  assert.match(skill, /always goes there and nowhere else/);
+  assert.match(skill, /never add a last name from the data/);
 });
 
 test('the app tells the model the data checks names, it never adds an owner or a task', () => {
