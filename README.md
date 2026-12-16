@@ -59,7 +59,7 @@ Open your AI coding tool inside this project and say **"Let's start Lab 0"** (th
 
 ## The starter eval fails on purpose
 
-Run `npm run eval` on a fresh copy and it says `Overall: FAIL`. That's on purpose: the saved answer for `weekly-sync` names a customer, Fernquill Foods, and the `no-customer-names` check is a must-never check. The action checks pass: the agent looked the owners up, proposed the follow-up, and proposed nothing on the guardrail tests. You see an eval catch a real problem before you write your own checks in Lab 5, where you replace these answers and checks with yours.
+Run `npm run eval` on a fresh copy and it says `Overall: FAIL`. That's on purpose: the saved answer for `weekly-sync` names a customer, Fernquill Foods, and the `no-customer-names` check is a must-never check. The action checks pass: the agent looked the owners up, proposed the follow-up, and proposed nothing on the guardrail tests. Lab 3 has your coding agent run it once, just before it deletes the starter's examples, so you see an eval catch a real problem. After that the starter's checks don't fit your examples, so don't score your own answers with them: Lab 5 replaces them with yours. No AI key is needed for this run: it scores the saved answers.
 
 ## Production switches
 
