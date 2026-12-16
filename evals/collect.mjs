@@ -64,7 +64,10 @@ for (const { dir, file: name, out: file } of files) {
       await wait(60000);
     }
     if (!data.answer) {
-      console.log(`${file}: no answer (${data.error || 'the AI wrote no answer text; if this repeats, raise maxOutputTokens in app/config.js'})`);
+      console.log(`${file}: no answer (${data.error || 'the AI wrote no answer text; if this repeats, raise maxOutputTokens in app/config.js'}). It counts as a fail in npm run eval.`);
+      // An answer from an earlier run must not stand in for this one.
+      await unlink(path.join(answersDir, file)).catch(() => {});
+      await unlink(path.join(answersDir, file.replace(/\.md$/, '.actions.json'))).catch(() => {});
       if (compare && /free tier|not on the free|payment|credit/i.test(String(data.error))) {
         console.log(`The compare model is ${settings.compare.model}. Pick another one the Gateway lets you use (vercel.com/ai-gateway/models), put its id and prices in compare in app/config.js, then run this again.`);
         break;
