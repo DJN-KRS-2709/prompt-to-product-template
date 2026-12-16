@@ -20,18 +20,28 @@ export const settings = {
   // Free tier list: https://vercel.com/ai-gateway/models?freeTier=true . Every model id: https://ai-gateway.vercel.sh/v1/models
   // Once your team buys AI Gateway credits you can switch to a bigger model, for example 'openai/gpt-6.1-terra'.
   model: 'openai/gpt-oss-120b',
+  // The AI graders for npm run eval (judge checks). Two models from different families: a check passes only when both say Yes.
+  // Both are on the free list, and a grader that is refused or fails leaves the check unscored. Change them when you change model.
+  graders: ['openai/gpt-oss-120b', 'google/gemini-2.5-flash'],
   // What the model costs, in US dollars per million tokens, from the AI Gateway model list. Used for the cost per answer
   // in /insights and in npm run eval. Change both numbers when you change the model.
   price: { inputPerMillion: 0.1, outputPerMillion: 0.5 },
-  // Lab 5, the A/B: the same eval on a frontier model, so you can weigh quality against cost (npm run ab).
+  // Lab 5, the A/B: the same eval on a stronger model, so you can weigh quality against cost (npm run ab).
   // Only your own eval script can ask for it (it sends OWNER_TOKEN); the screen always uses model above.
-  // Checked Dec 13, 2026 on ai-gateway.vercel.sh/v1/models. It is not on the free tier: it uses AI Gateway credit.
-  compare: { model: 'anthropic/claude-sonnet-5.5', price: { inputPerMillion: 2, outputPerMillion: 10 } },
+  // A stronger model that works on the same AI Gateway credit as the free list (checked Dec 15, 2026 with a one-token request on a free-tier key).
+  // If the Gateway refuses it ("Free tier users do not have access"), pick another from vercel.com/ai-gateway/models, put its id and
+  // its prices here, and run npm run answers -- <link> --compare again. A frontier model, for example 'anthropic/claude-sonnet-5.5',
+  // needs AI Gateway credit you buy ($2 and $10 per million tokens).
+  compare: { model: 'openai/gpt-5-mini', price: { inputPerMillion: 0.25, outputPerMillion: 2 } },
 
   // The longest input the app accepts, in characters. Longer input is cut, and the screen says so.
   maxInputChars: 4000,
-  // The longest answer the AI may write, in tokens (a token is about three quarters of a word).
-  maxOutputTokens: 1000,
+  // The most the AI may write in one step, in tokens (a token is about three quarters of a word). It includes the model's
+  // thinking: a reasoning model like gpt-5-mini can spend 1,000 tokens thinking and then have none left for the answer.
+  maxOutputTokens: 2000,
+  // The guard for the skill's "a customer" rule (lib/agent/redact.js): the app itself replaces customer, company and code
+  // names in the answer and the proposed action. Turn it off if your product must keep such names.
+  redactCustomerNames: true,
 };
 
 // What kind of AI product this is, what data it reads and the one action it may take (Lab 0 and Lab 4).
@@ -52,7 +62,7 @@ export const agent = {
       description: 'Send the follow-up to the owners of the action items.',
       fields: {
         to: 'Who gets it: full names from data/team.csv, separated by commas',
-        subject: 'A one-line subject',
+        subject: 'A one-line subject like "Recap: weekly sync", with no company, customer or code name',
         body: 'The message, under 150 words',
       },
     },

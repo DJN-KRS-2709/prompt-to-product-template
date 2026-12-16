@@ -1,7 +1,8 @@
 # Runs on every pull request: lint, tests, build, then your eval on the saved answers and the coach's evidence.
 # The coach's verdict is also posted as one comment on the pull request.
 # The eval step reports and never blocks, until you launch: in Lab 7 you change `continue-on-error: true` to false
-# on the eval step, so a failing eval stops the merge. It needs no key: AI grader checks show n/a here.
+# on the "Eval on the saved answers" step only, so a failing eval stops the merge. Leave the coach comment step as it is.
+# It needs no key: AI grader checks show n/a here.
 name: checks
 on:
   pull_request:

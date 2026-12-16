@@ -8,4 +8,3 @@ Action items
 
 Open questions
 - Do we email all users or only the beta group?
-- QA found a second bug that is not a blocker. Who picks it up?

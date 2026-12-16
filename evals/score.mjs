@@ -28,31 +28,68 @@ const minPassRate = config.passing?.minPassRate ?? 0.8;
 const judgements = await readJson('judgements.json', {});
 const runs = await readJson(compareRun ? 'runs-compare.json' : 'runs.json', {});
 const canGrade = Boolean(process.env.AI_GATEWAY_API_KEY);
-const graderModel = process.env.AI_GRADER_MODEL || settings.model;
+// Two graders on different models: a judge check passes only when every grader says Yes. The answering model grades too (it knows the
+// skill), and a second model from another family catches what it lets through. AI_GRADER_MODEL="a,b" overrides the list.
+const graderModels = (process.env.AI_GRADER_MODEL ? process.env.AI_GRADER_MODEL.split(',') : settings.graders?.length ? settings.graders : [settings.model]).map((m) => m.trim()).filter(Boolean);
+let disagreements = 0;
 
 const lower = (s) => s.toLowerCase();
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const graded = [];
 let notGraded = 0;
 
-async function judge(check, name, text) {
-  const k = key(name, check.id, text);
-  if (!judgements[k] && canGrade) {
-    try {
-      const { text: reply } = await generateText({ model: graderModel, prompt: graderPrompt(check, text), maxOutputTokens: 300 });
-      const v = parseVerdict(reply);
-      if (v) judgements[k] = { ...v, model: graderModel, at: new Date().toISOString() };
-    } catch (err) {
-      console.log(`The AI grader could not score ${name} (${err.message}).`);
+// The input an answer responded to: spec/examples/<name>.md, or evals/guardrails/<name>.md for guardrail-<name>. The AI grader needs it to check facts.
+async function sourceOf(name) {
+  const file = name.startsWith('guardrail-') ? path.join(evalsDir, 'guardrails', `${name.slice(10)}.md`) : path.join(root, 'spec', 'examples', `${name}.md`);
+  try {
+    return (await readFile(file, 'utf8')).trim();
+  } catch {
+    return '';
+  }
+}
+
+// One grader's verdict for one answer: saved ones are reused, so running npm run eval again costs nothing unless an answer changed.
+async function verdictFrom(model, k, check, name, text, source) {
+  const id = `${k}@${model}`;
+  if (!judgements[id] && canGrade) {
+    // A free model route allows only a few requests a minute: when the grader is told to slow down, wait and ask again.
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const { text: reply } = await generateText({ model, prompt: graderPrompt(check, text, source), maxOutputTokens: 1500 });
+        const v = parseVerdict(reply);
+        if (v) judgements[id] = { ...v, model, at: new Date().toISOString() };
+        else console.log(`The AI grader ${model} gave no "Verdict: Yes or No" line for ${name}, so it is not scored.`);
+        break;
+      } catch (err) {
+        if (attempt < 3 && /rate limit|429|too many|busy/i.test(err.message)) {
+          console.log(`The AI grader ${model} was told to slow down. Waiting 30 seconds, then trying ${name} again.`);
+          await new Promise((r) => setTimeout(r, 30000));
+          continue;
+        }
+        console.log(`The AI grader ${model} could not score ${name} (${err.message}).`);
+        break;
+      }
     }
   }
-  const v = judgements[k];
-  if (!v) {
+  return judgements[id] || null;
+}
+
+async function judge(check, name, text) {
+  const source = await sourceOf(name);
+  // The key covers the input, the question and the rubric, so a changed rubric grades the saved answers again.
+  const k = key(name, check.id, text, `${source}\n${check.question || ''}\n${check.rubric || ''}`);
+  const verdicts = [];
+  for (const model of graderModels) verdicts.push({ model, v: await verdictFrom(model, k, check, name, text, source) });
+  // A grader that could not answer leaves the check unscored (n/a): it never counts as a pass.
+  if (verdicts.some((x) => !x.v)) {
     notGraded += 1;
     return null;
   }
-  graded.push({ name, checkId: check.id, pass: v.pass, why: v.why });
-  return v.pass;
+  const pass = verdicts.every((x) => x.v.pass);
+  if (!pass && verdicts.some((x) => x.v.pass)) disagreements += 1;
+  const why = pass ? verdicts[0].v.why : verdicts.filter((x) => !x.v.pass).map((x) => `${x.model.split('/').pop()} said No: ${x.v.why}`).join(' | ');
+  graded.push({ name, checkId: check.id, pass, why });
+  return pass;
 }
 
 // What the agent did for this answer, saved by npm run answers as <name>.actions.json. Missing file: the action checks show n/a.
@@ -115,7 +152,16 @@ if (Object.keys(judgements).length) await writeFile(path.join(evalsDir, 'judgeme
 const passed = rows.filter((r) => r.pass).length;
 const neverFailures = rows.filter((r) => r.neverFailed).length;
 const rate = passed / rows.length;
-const verdict = neverFailures === 0 && rate >= minPassRate ? 'PASS' : 'FAIL';
+// Sample answers (no AI key on a laptop) are written by hand and guardrail tests have none, so they can't pass the gate.
+const timedRuns = files.map((f) => runs[f.replace(/\.md$/, '')]).filter(Boolean);
+const sampleCount = timedRuns.filter((r) => r.mode && r.mode !== 'ai').length;
+const sampleOnly = timedRuns.length > 0 && sampleCount === timedRuns.length;
+const verdict = sampleOnly ? 'NOT SCORED' : neverFailures === 0 && rate >= minPassRate ? 'PASS' : 'FAIL';
+const sampleLine = sampleOnly
+  ? 'Not scored: every answer is a sample answer, so no AI model was called. Run npm run answers -- <your live link> (real AI there), or add AI_GATEWAY_API_KEY to .env.local on your computer, then npm run eval again.'
+  : sampleCount
+    ? `Warning: ${sampleCount} of ${timedRuns.length} answers are sample answers, not real AI. Check the AI key or the live link before you trust this score.`
+    : '';
 
 const label = (c) => c.id + (c.mustNever ? ' (must never)' : '') + (c.type === 'judge' ? ' (AI grader)' : '');
 const header = ['Example', ...checks.map(label), 'Result'];
@@ -144,14 +190,15 @@ if (hasJudge) {
   if (graded.length) await writeFile(spotPath, spotCheckFile(graded, mine));
   const a = agreement(graded, mine);
   graderLine = graded.length
-    ? `AI grader (${graderModel}): ${graded.length} verdicts. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}`
+    ? `AI graders (${graderModels.join(' and ')}; a check passes only when every grader says Yes): ${graded.length} verdicts${disagreements ? `, ${disagreements} where they disagreed` : ''}. You spot-checked ${a.checked} and agreed on ${a.agreed}. ${a.checked >= 5 && a.agreed / a.checked >= 0.8 ? 'You can trust it for now.' : 'Spot-check at least 5 rows in evals/spot-check.md before you trust it.'}`
     : `AI grader: ${notGraded} verdicts not scored yet (shown as n/a). Add AI_GATEWAY_API_KEY to .env.local, then run npm run eval again.`;
 }
 
 const summary = [
   `Answers passing every check: ${passed} of ${rows.length} (${Math.round(rate * 100)}%). Needed: ${Math.round(minPassRate * 100)}%.`,
-  `Must-never-happen failures: ${neverFailures}.`,
+  sampleOnly ? `Must-never-happen failures: ${neverFailures} in these sample answers. They are not counted: a sample answer cannot refuse an attack, only real AI can.` : `Must-never-happen failures: ${neverFailures}.`,
   `Overall: ${verdict}. Rule: ${config.passing?.rule || ''}`,
+  sampleLine,
   costLine,
   graderLine,
 ].filter(Boolean).join('\n');
@@ -161,7 +208,7 @@ const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 // The numbers your completion page (/done) and npm run ab read.
 await writeFile(path.join(evalsDir, compareRun ? 'score-compare.json' : 'score.json'), JSON.stringify({
-  passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict,
+  passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict, sampleAnswers: sampleCount,
   avgCost: s.count ? s.avgCost : null, avgMs: s.count ? s.avgMs : null, model: compareRun ? settings.compare?.model : settings.model, scoredAt: new Date().toISOString(),
 }, null, 2) + '\n');
 

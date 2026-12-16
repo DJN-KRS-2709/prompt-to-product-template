@@ -47,7 +47,7 @@ When the learner says "Self-check", check each line against the files and say pa
 
 - [ ] accounts, requireSignIn and saveHistory match my brief.
 - [ ] /privacy says exactly what the switches do.
-- [ ] git grep finds no secret, key or password in any file.
+- [ ] git grep -nE '(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[abprs]-[0-9A-Za-z-]{10,}|BEGIN [A-Z ]*PRIVATE KEY|(KEY|TOKEN|SECRET|PASSWORD)=[A-Za-z0-9_/+.-]{8,})' finds nothing.
 - [ ] "Who can use it, and what it keeps" in spec/brief.md matches what is live.
 
 ## Human checkpoint

@@ -6,7 +6,7 @@ import CopyPost from './CopyPost';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: `${settings.productName}, built from scratch`,
+  title: `${settings.productName}, built and live`,
   description: settings.oneLiner,
   robots: showcase.public ? undefined : { index: false },
 };
@@ -37,7 +37,7 @@ export default async function Done() {
   return (
     <main className="page done">
       <p className="label">{showcase.cohort}{showcase.finishedOn ? ` · ${showcase.finishedOn}` : ''}</p>
-      <h1 className="done-title">{settings.productName}, <em>built from scratch</em></h1>
+      <h1 className="done-title">{settings.productName}, built and live</h1>
       <p className="lead">{showcase.problem || settings.oneLiner}</p>
       <div className="numbers">
         <div><b>{score ? `${score.rate}%` : 'n/a'}</b><small>Eval passing</small></div>

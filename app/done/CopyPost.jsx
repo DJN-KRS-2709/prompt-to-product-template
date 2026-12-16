@@ -7,7 +7,7 @@ export default function CopyPost({ name, problem, video }) {
   const [done, setDone] = useState(false);
   async function copy() {
     const link = window.location.origin;
-    const text = `I built ${name} from scratch in two weeks: ${problem}\n\nTry it: ${link}${video ? `\nThe 90-second demo: ${video}` : ''}\nHow I built it: ${link}/done`;
+    const text = `I built ${name} in two weeks: ${problem}\n\nTry it: ${link}${video ? `\nThe 90-second demo: ${video}` : ''}\nHow I built it: ${link}/done`;
     try {
       await navigator.clipboard.writeText(text);
       setDone(true);
