@@ -1,34 +1,32 @@
-/* From scratch: paper, ink, flour and one crust accent; Fraunces for the big title, Geist for text, Geist Mono for
-   numbers and file names. The same look as the course, so your product starts warm, then becomes yours (DESIGN.md). */
-@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-latin-opsz-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-latin-opsz-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+/* Product Brief: one cool neutral range, the text color for the main button, one blue accent (#2B59FF) only for focus
+   and the chosen item, Geist for everything and Geist Mono for labels and numbers. The same look as the course, so your
+   product starts calm and clear, then becomes yours (DESIGN.md). */
 @font-face{font-family:"Geist";src:url("/fonts/geist-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --canvas:#F4EFE6; --ink:#16120F; --white:#FBF8F2; --muted:#ECE5D8;
-  --ink-70:rgba(22,18,15,.72); --ink-60:rgba(22,18,15,.62); --ink-15:rgba(22,18,15,.16); --ink-10:rgba(22,18,15,.1);
-  --brand:#D2501E; --brand-ink:#A8401A; --brand-bg:#F3DCCB; --danger:#B42318;
+  --canvas:#FFFFFF; --ink:#0F1217; --white:#F5F6F8; --muted:#ECEEF2;
+  --ink-70:rgba(15,18,23,.72); --ink-60:rgba(15,18,23,.62); --ink-15:rgba(15,18,23,.16); --ink-10:rgba(15,18,23,.1);
+  --brand:#0F1217; --brand-ink:#2B303A; --brand-bg:#ECEEF2; --accent:#2B59FF; --accent-soft:#EAF0FF; --danger:#B42318;
   --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --display:"Fraunces",Georgia,serif;
   --mono:"Geist Mono",ui-monospace,Menlo,monospace;
-  --radius-card:16px; --radius-badge:6px; --radius-pill:9999px;
+  --radius-card:12px; --radius-badge:6px; --radius-pill:9999px;
   --ease:cubic-bezier(.2,.7,.2,1); --t:320ms;
-  --on-brand:#FBF8F2; color-scheme:light;
+  --on-brand:#FFFFFF; color-scheme:light;
 }
-/* Warm dark: surfaces lift in three steps, never pure black. Follows the device until someone picks (app/ThemeToggle.jsx). */
+/* Dark: cool, never pure black; the page, the cards and the chips lift in three steps. Follows the device until someone picks (app/ThemeToggle.jsx). */
 :root[data-theme="dark"]{
-  --canvas:#14110F; --ink:#F1EBDF; --white:#1C1814; --muted:#26211B;
-  --ink-70:rgba(241,235,223,.76); --ink-60:rgba(241,235,223,.64); --ink-15:rgba(241,235,223,.18); --ink-10:rgba(241,235,223,.11);
-  --brand:#E0703F; --brand-ink:#F0956A; --brand-bg:rgba(224,112,63,.18); --danger:#FF8A7A;
-  --on-brand:#14110F; color-scheme:dark;
+  --canvas:#0F1217; --ink:#F3F4F6; --white:#171B22; --muted:#1F242D;
+  --ink-70:rgba(243,244,246,.76); --ink-60:rgba(243,244,246,.64); --ink-15:rgba(243,244,246,.18); --ink-10:rgba(243,244,246,.11);
+  --brand:#F3F4F6; --brand-ink:#FFFFFF; --brand-bg:#272C35; --accent:#6E8BFF; --accent-soft:#1B2340; --danger:#FF8A7A;
+  --on-brand:#0F1217; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
 .page{max-width:760px;margin:0 auto;padding:56px 20px 96px}
 .label{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-60);margin:0}
-.hero h1{font:400 clamp(2.8rem,9vw,5.2rem)/.98 var(--display);letter-spacing:-.025em;margin:.3em 0 .25em;font-variation-settings:"opsz" 144}
-.hero h1 em{font-style:italic;color:var(--brand)}
+.hero h1{font:600 clamp(2.5rem,7vw,4rem)/1.05 var(--sans);letter-spacing:-.025em;margin:.3em 0 .25em}
+.hero h1 em{font-style:normal;color:inherit}
 .lead{font-size:18px;color:var(--ink-70);margin:0 0 32px;max-width:60ch}
 .card{background:var(--white);border:1px solid var(--ink-10);border-radius:var(--radius-card);padding:28px}
 .examples{margin-bottom:20px}
@@ -37,7 +35,7 @@ body{background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--sans);le
 .chip:hover{background:var(--brand-bg)}
 .field-label{display:block;font-weight:600;margin-bottom:8px}
 textarea{width:100%;font:400 15px/1.5 var(--sans);color:var(--ink);background:var(--canvas);border:1px solid var(--ink-15);border-radius:16px;padding:14px 16px;resize:vertical}
-textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--radius-pill);font:500 14px/1 var(--sans);border:0;cursor:pointer}
 .btn.brand{background:var(--brand);color:var(--on-brand)}
@@ -63,7 +61,7 @@ a.btn{text-decoration:none}
 .state p{margin:0 0 12px}
 .state .state-title{font-weight:700}
 .feedback{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ink-10)}
-.chip.on{background:var(--brand);color:var(--on-brand)}
+.chip.on{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--accent)}
 .feedback-comment{flex-basis:100%;margin:8px 0 0}
 .feedback-comment input{flex:1;min-width:0;min-height:40px;font:400 15px/1.4 var(--sans);border:1px solid var(--ink-15);border-radius:12px;padding:8px 12px;background:var(--canvas)}
 .feedback-comment .actions{margin-top:8px;flex-wrap:nowrap}
@@ -76,7 +74,7 @@ a.btn{text-decoration:none}
 .topbar{max-width:760px;margin:0 auto;padding:18px 20px 0;display:flex;justify-content:flex-end;gap:12px;align-items:center}
 .theme-toggle{font:500 14px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--ink-15);border-radius:var(--radius-pill);padding:8px 14px;min-height:36px;cursor:pointer}
 .footer a,.prose a{color:var(--ink)}
-.prose .title{font:400 clamp(2.2rem,7vw,3.8rem)/1 var(--display);letter-spacing:-.02em;margin:.3em 0 .4em}
+.prose .title{font:600 clamp(2.2rem,7vw,3.8rem)/1 var(--sans);letter-spacing:-.02em;margin:.3em 0 .4em}
 .prose h2{font-size:20px;margin:32px 0 8px}
 .prose li{margin:6px 0}
 .wide{max-width:1000px}
@@ -84,7 +82,7 @@ a.btn{text-decoration:none}
 .prose table{border-collapse:collapse;font-size:14px;background:var(--white)}
 .prose th,.prose td{border:1px solid var(--ink-10);padding:8px 12px;text-align:left;white-space:nowrap}
 .feedback-list{padding-left:20px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .trace-list{padding-left:20px}
 .trace-list summary{cursor:pointer;overflow-wrap:anywhere}
 .trace-steps{margin:8px 0 12px;padding-left:20px;font-size:14px}
@@ -92,23 +90,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 .yours{margin-bottom:20px}
 .yours summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;list-style:none}
 .yours summary::-webkit-details-marker{display:none}
-.yours summary::before{content:"+";font:600 18px/1 var(--sans);color:var(--brand)}
+.yours summary::before{content:"+";font:600 18px/1 var(--sans);color:var(--ink-60)}
 .yours details[open] summary::before{content:"−"}
 .yours-form{display:grid;gap:14px;margin-top:18px}
 .yours-field input{width:100%;min-height:44px;font:400 15px/1.4 var(--sans);color:var(--ink);background:var(--canvas);border:1px solid var(--ink-15);border-radius:12px;padding:10px 14px}
-.yours-live h2{font:400 clamp(2rem,6vw,3rem)/1 var(--display);letter-spacing:-.02em;margin:.3em 0 .2em}
+.yours-live h2{font:600 clamp(2rem,6vw,3rem)/1 var(--sans);letter-spacing:-.02em;margin:.3em 0 .2em}
 .yours-live .actions{flex-wrap:wrap}
 .steps{margin-top:16px}
 .steps summary{cursor:pointer}
 .steps ol{margin:10px 0 0;padding-left:20px;font-size:14px}
 .step-tool{font:500 13px/1.4 var(--mono)}
-.pending{margin-top:18px;border:1px solid var(--ink-15);border-left:4px solid var(--brand);border-radius:16px;padding:16px 20px;background:var(--canvas)}
+.pending{margin-top:18px;border:1px solid var(--ink-15);border-left:2px solid var(--accent);border-radius:16px;padding:16px 20px;background:var(--canvas)}
 .pending-title{font-weight:600;margin:6px 0 10px}
 .pending dl{margin:0 0 12px;display:grid;gap:8px}
 .pending dt{font:600 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-60)}
 .pending dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .pending .actions{flex-wrap:wrap}
-.outcome{margin:14px 0 0;font-size:14px;border-radius:12px;background:var(--brand-bg);padding:10px 14px}
+.outcome{margin:14px 0 0;font-size:14px;border-radius:12px;background:var(--muted);padding:10px 14px}
 .media{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--ink-15)}
 body[data-brief] .hero{display:none}
@@ -121,12 +119,12 @@ body[data-brief] .yours-live h2{font-size:clamp(2.2rem,8vw,3.6rem)}
 .btn.brand:hover{transform:translateY(-1px)}
 .numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 28px;border-top:2px solid var(--ink)}
 .numbers div{padding:14px 12px 0 0}
-.numbers b{display:block;font:400 clamp(2.2rem,6vw,3.4rem)/1 var(--display);letter-spacing:-.02em}
+.numbers b{display:block;font:600 clamp(2.2rem,6vw,3.4rem)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .numbers small{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-60)}
 @media (max-width:560px){.numbers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Completion page (/done) */
-.done-title{font:400 clamp(2.8rem,9vw,5rem)/.98 var(--display);letter-spacing:-.025em;margin:.25em 0 .3em}
-.done-title em{font-style:italic;color:var(--brand)}
+.done-title{font:600 clamp(2.8rem,9vw,5rem)/.98 var(--sans);letter-spacing:-.025em;margin:.25em 0 .3em}
+.done-title em{font-style:normal;color:inherit}
 .done-card{margin-top:28px}
 .done-who{font-size:20px;margin:6px 0 10px}
