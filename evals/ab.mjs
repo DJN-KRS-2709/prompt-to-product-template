@@ -1,4 +1,4 @@
-// The A/B: your model against a frontier model, on the same eval. Quality against cost, the way a PM decides it.
+// The A/B: your model against your compare model (compare in app/config.js), on the same eval. Quality against cost, the way a PM decides it.
 // 1. npm run answers -- <your live link>             (your model, evals/answers/)
 // 2. npm run answers -- <your live link> --compare   (settings.compare.model, evals/answers-compare/)
 // 3. npm run eval  and  npm run eval -- --compare
@@ -20,8 +20,8 @@ export function compareRuns(a, b) {
   const ratio = a.avgCost && b.avgCost ? b.avgCost / a.avgCost : null;
   const gain = b.rate - a.rate;
   let read = 'Same quality: keep your model, it costs less.';
-  if (b.mustNeverFailures < a.mustNeverFailures) read = 'The frontier model breaks fewer must-never rules. Fix your skill and guardrails first, then decide.';
-  else if (gain > 0) read = `The frontier model passes ${gain} points more${ratio ? `, at about ${Math.round(ratio)} times the cost` : ''}. Worth it only if those answers matter to the people using it.`;
+  if (b.mustNeverFailures < a.mustNeverFailures) read = 'The compare model breaks fewer must-never rules. Fix your skill and guardrails first, then decide.';
+  else if (gain > 0) read = `The compare model passes ${gain} points more${ratio ? `, at about ${Math.round(ratio)} times the cost` : ''}. Worth it only if those answers matter to the people using it.`;
   else if (gain < 0) read = 'Your model passes more of your checks. Keep it.';
   else if (ratio != null && ratio < 1) read = 'Same quality, and the compare model costs less. Worth trying on more examples before you switch.';
   return { gain, ratio, read, rows: [a, b].map((x) => ({ model: x.model, rate: x.rate, passed: `${x.passed} of ${x.total}`, never: x.mustNeverFailures, per1000: per1000(x), ms: x.avgMs })) };
@@ -47,7 +47,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const c = compareRuns(a, b);
   const table = ['| Model | Passing | Answers | Must-never failures | Cost per 1,000 answers | Time per answer |', '|---|---|---|---|---|---|',
     ...c.rows.map((r) => `| ${r.model} | ${r.rate}% | ${r.passed} | ${r.never} | ${money(r.per1000)} | ${r.ms == null ? 'n/a' : `${r.ms} ms`} |`)].join('\n');
-  const out = `# A/B: your model against a frontier model\n\n${table}\n\n${c.read}\n`;
+  const out = `# A/B: your model against your compare model\n\n${table}\n\n${c.read}\n`;
   await writeFile(path.join(evalsDir, 'ab.md'), out);
   console.log(out);
 }
