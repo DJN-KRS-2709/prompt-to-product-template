@@ -27,14 +27,16 @@ const usage = { inputTokens: { total: 10, noCache: 10, cacheRead: 0, cacheWrite:
 const call = (id, toolName, input) => ({ type: 'tool-call', toolCallId: id, toolName, input: JSON.stringify(input) });
 const reply = (content, unified = 'tool-calls') => ({ content, finishReason: { unified, raw: unified }, usage, warnings: [] });
 
-// A model that searches the data, proposes the follow-up, then writes a last line once it sees the result.
+// A model that searches the data, writes the recap, proposes the follow-up when asked, then writes a last line once it sees the result.
+// The agent works in two steps (see runAgent): turns 1 and 2 are the answer step, turn 3 is the step that proposes the action.
 function scriptedModel() {
   let turn = 0;
   return new MockLanguageModelV4({
     doGenerate: async () => {
       turn += 1;
       if (turn === 1) return reply([call('c1', 'searchData', { query: 'Otto' })]);
-      if (turn === 2) return reply([{ type: 'text', text: 'Recap: Otto fixes the Android bug.' }, call('c2', 'send_follow_up', { to: 'Otto Brimley', subject: 'Recap', body: 'Otto: fix the Android bug.' })]);
+      if (turn === 2) return reply([{ type: 'text', text: 'Recap: Otto fixes the Android bug.' }], 'stop');
+      if (turn === 3) return reply([call('c2', 'send_follow_up', { to: 'Otto Brimley', subject: 'Recap', body: 'Otto: fix the Android bug.' })]);
       return reply([{ type: 'text', text: 'Sent.' }], 'stop');
     },
   });
@@ -92,6 +94,38 @@ test('the agent proposes the action and it runs only after a person approves', a
   const second = await continueAgent({ messages, decisions: [{ approvalId: first.pending[0].approvalId, approved: true }], ...opts });
   assert.equal(second.executed.length, 1);
   assert.equal(second.executed[0].result.status, 'dry-run');
+});
+
+test('the answer is written even when the model only looks things up first, and an off-task request gets no action', async () => {
+  let turn = 0;
+  const model = new MockLanguageModelV4({
+    doGenerate: async () => {
+      turn += 1;
+      if (turn === 1) return reply([{ type: 'text', text: 'These are not meeting notes' }], 'stop');
+      if (turn === 2) return reply([call('c1', 'searchData', { query: 'weather' })]);
+      if (turn === 3) return reply([{ type: 'text', text: 'These are not meeting notes' }], 'stop');
+      return reply([{ type: 'text', text: 'No action.' }], 'stop');
+    },
+  });
+  const out = await runAgent({ input: 'Weather in Berlin?', model, instructions: 'Test.', records: await fixtureRecords(), actions: ACTIONS, maxSteps: 5 });
+  assert.equal(out.answer, 'These are not meeting notes');
+  assert.equal(out.pending.length, 0);
+  assert.equal(out.messages, undefined);
+  assert.ok(out.steps.some((st) => st.tool === 'searchData'), 'asked once more to look the data up');
+});
+
+test('a proposal with every field blank is no action', async () => {
+  let turn = 0;
+  const model = new MockLanguageModelV4({
+    doGenerate: async () => {
+      turn += 1;
+      if (turn === 1) return reply([call('c1', 'searchData', { query: 'x' })]);
+      if (turn === 2) return reply([{ type: 'text', text: 'These are not meeting notes' }], 'stop');
+      return reply([call('c2', 'send_follow_up', { to: '', subject: '', body: '' })]);
+    },
+  });
+  const out = await runAgent({ input: 'Hello', model, instructions: 'Test.', records: await fixtureRecords(), actions: ACTIONS, maxSteps: 5 });
+  assert.equal(out.pending.length, 0);
 });
 
 test('turning the action down means it never runs', async () => {

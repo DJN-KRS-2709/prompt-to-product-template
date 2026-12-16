@@ -25,8 +25,11 @@ export const settings = {
   price: { inputPerMillion: 0.1, outputPerMillion: 0.5 },
   // Lab 5, the A/B: the same eval on a frontier model, so you can weigh quality against cost (npm run ab).
   // Only your own eval script can ask for it (it sends OWNER_TOKEN); the screen always uses model above.
-  // Checked Dec 13, 2026 on ai-gateway.vercel.sh/v1/models. It is not on the free tier: it uses AI Gateway credit.
-  compare: { model: 'anthropic/claude-sonnet-5.5', price: { inputPerMillion: 2, outputPerMillion: 10 } },
+  // A stronger model that works on the same AI Gateway credit as the free list (checked Dec 15, 2026 with a one-token request on a free-tier key).
+  // If the Gateway refuses it ("Free tier users do not have access"), pick another from vercel.com/ai-gateway/models, put its id and
+  // its prices here, and run npm run answers -- <link> --compare again. A frontier model, for example 'anthropic/claude-sonnet-5.5',
+  // needs AI Gateway credit you buy ($2 and $10 per million tokens).
+  compare: { model: 'openai/gpt-5-mini', price: { inputPerMillion: 0.25, outputPerMillion: 2 } },
 
   // The longest input the app accepts, in characters. Longer input is cut, and the screen says so.
   maxInputChars: 4000,
@@ -52,7 +55,7 @@ export const agent = {
       description: 'Send the follow-up to the owners of the action items.',
       fields: {
         to: 'Who gets it: full names from data/team.csv, separated by commas',
-        subject: 'A one-line subject',
+        subject: 'A one-line subject like "Recap: weekly sync", with no company, customer or code name',
         body: 'The message, under 150 words',
       },
     },
