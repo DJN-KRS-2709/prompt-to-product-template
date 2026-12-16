@@ -11,6 +11,8 @@ const STATES = {
   cap_reached: { title: 'Closed for today', action: null },
   cap_unknown: { title: 'Short break', action: 'retry' },
   ai_failed: { title: 'No answer this time', action: 'retry' },
+  store_down: { title: "Can't reach the database", action: 'retry' },
+  server_error: { title: 'Something went wrong', action: 'retry' },
   network: { title: 'You seem to be offline', action: 'retry' },
   empty: { title: 'Nothing to work on', action: null },
 };
