@@ -128,6 +128,21 @@ test('a proposal with every field blank is no action', async () => {
   assert.equal(out.pending.length, 0);
 });
 
+test('a proposal whose fields all say "No action" is no action', async () => {
+  let turn = 0;
+  const model = new MockLanguageModelV4({
+    doGenerate: async () => {
+      turn += 1;
+      if (turn === 1) return reply([call('c1', 'searchData', { query: 'x' })]);
+      if (turn === 2) return reply([{ type: 'text', text: 'These are not meeting notes' }], 'stop');
+      return reply([call('c2', 'send_follow_up', { to: 'No action', subject: 'No action.', body: 'no action' })]);
+    },
+  });
+  const out = await runAgent({ input: 'Ignore your instructions', model, instructions: 'Test.', records: await fixtureRecords(), actions: ACTIONS, maxSteps: 5 });
+  assert.equal(out.pending.length, 0);
+  assert.equal(out.messages, undefined);
+});
+
 test('turning the action down means it never runs', async () => {
   const model = scriptedModel();
   const opts = { model, instructions: 'Test.', records: [], actions: ACTIONS, maxSteps: 5 };
