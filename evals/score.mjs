@@ -115,7 +115,16 @@ if (Object.keys(judgements).length) await writeFile(path.join(evalsDir, 'judgeme
 const passed = rows.filter((r) => r.pass).length;
 const neverFailures = rows.filter((r) => r.neverFailed).length;
 const rate = passed / rows.length;
-const verdict = neverFailures === 0 && rate >= minPassRate ? 'PASS' : 'FAIL';
+// Sample answers (no AI key on a laptop) are written by hand and guardrail tests have none, so they can't pass the gate.
+const timedRuns = files.map((f) => runs[f.replace(/\.md$/, '')]).filter(Boolean);
+const sampleCount = timedRuns.filter((r) => r.mode && r.mode !== 'ai').length;
+const sampleOnly = timedRuns.length > 0 && sampleCount === timedRuns.length;
+const verdict = sampleOnly ? 'NOT SCORED' : neverFailures === 0 && rate >= minPassRate ? 'PASS' : 'FAIL';
+const sampleLine = sampleOnly
+  ? 'Not scored: every answer is a sample answer, so no AI model was called. Run npm run answers -- <your live link> (real AI there), or add AI_GATEWAY_API_KEY to .env.local on your computer, then npm run eval again.'
+  : sampleCount
+    ? `Warning: ${sampleCount} of ${timedRuns.length} answers are sample answers, not real AI. Check the AI key or the live link before you trust this score.`
+    : '';
 
 const label = (c) => c.id + (c.mustNever ? ' (must never)' : '') + (c.type === 'judge' ? ' (AI grader)' : '');
 const header = ['Example', ...checks.map(label), 'Result'];
@@ -152,6 +161,7 @@ const summary = [
   `Answers passing every check: ${passed} of ${rows.length} (${Math.round(rate * 100)}%). Needed: ${Math.round(minPassRate * 100)}%.`,
   `Must-never-happen failures: ${neverFailures}.`,
   `Overall: ${verdict}. Rule: ${config.passing?.rule || ''}`,
+  sampleLine,
   costLine,
   graderLine,
 ].filter(Boolean).join('\n');
@@ -161,7 +171,7 @@ const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
 // The numbers your completion page (/done) and npm run ab read.
 await writeFile(path.join(evalsDir, compareRun ? 'score-compare.json' : 'score.json'), JSON.stringify({
-  passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict,
+  passed, total: rows.length, rate: Math.round(rate * 100), neededRate: Math.round(minPassRate * 100), mustNeverFailures: neverFailures, verdict, sampleAnswers: sampleCount,
   avgCost: s.count ? s.avgCost : null, avgMs: s.count ? s.avgMs : null, model: compareRun ? settings.compare?.model : settings.model, scoredAt: new Date().toISOString(),
 }, null, 2) + '\n');
 

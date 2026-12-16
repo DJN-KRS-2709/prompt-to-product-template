@@ -23,6 +23,7 @@ export function compareRuns(a, b) {
   if (b.mustNeverFailures < a.mustNeverFailures) read = 'The frontier model breaks fewer must-never rules. Fix your skill and guardrails first, then decide.';
   else if (gain > 0) read = `The frontier model passes ${gain} points more${ratio ? `, at about ${Math.round(ratio)} times the cost` : ''}. Worth it only if those answers matter to the people using it.`;
   else if (gain < 0) read = 'Your model passes more of your checks. Keep it.';
+  else if (ratio != null && ratio < 1) read = 'Same quality, and the compare model costs less. Worth trying on more examples before you switch.';
   return { gain, ratio, read, rows: [a, b].map((x) => ({ model: x.model, rate: x.rate, passed: `${x.passed} of ${x.total}`, never: x.mustNeverFailures, per1000: per1000(x), ms: x.avgMs })) };
 }
 
@@ -33,6 +34,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const b = await read('score-compare.json');
   if (!a || !b) {
     console.log('Run both evals first: npm run eval, then npm run eval -- --compare (see the steps at the top of evals/ab.mjs).');
+    process.exit(0);
+  }
+  // Two runs of sample answers compare nothing: no model was called.
+  const noModel = [a, b].filter((x) => x.verdict === 'NOT SCORED' || (x.sampleAnswers && x.sampleAnswers >= x.total));
+  if (noModel.length) {
+    const msg = '# A/B: not run\n\nNo AI model was called: at least one side is sample answers only. Run npm run answers -- <your live link> and npm run answers -- <your live link> --compare (real AI there), then both evals, then npm run ab.\n';
+    await writeFile(path.join(evalsDir, 'ab.md'), msg);
+    console.log(msg);
     process.exit(0);
   }
   const c = compareRuns(a, b);
