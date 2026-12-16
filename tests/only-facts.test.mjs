@@ -8,11 +8,12 @@ import { instructionsFor } from '../lib/agent/run.js';
 const skill = readFileSync(new URL('../skills/skill.md', import.meta.url), 'utf8');
 
 test('the starter skill forbids owners, questions and next steps the notes do not give', () => {
-  assert.match(skill, /owner the notes give it/);
+  assert.match(skill, /with the person the notes give for it/);
+  assert.match(skill, /Never both\./);
+  assert.match(skill, /is not a new action item/);
   assert.match(skill, /Never pick an owner from the data/);
   assert.match(skill, /Never write a new question or a next step of your own/);
   assert.match(skill, /None in the notes\./);
-  assert.match(skill, /Delete any question, owner, date or step the notes do not state/);
 });
 
 test('the app tells the model the data checks names, it never adds an owner or a task', () => {
