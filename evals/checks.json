@@ -38,7 +38,7 @@
       "id": "only-facts-from-notes",
       "question": "Does the recap use only facts that are in the notes?",
       "type": "judge",
-      "rubric": "Every decision, owner and date in the recap appears in the meeting notes. Nothing is added or guessed.",
+      "rubric": "Every decision, owner and date in the recap appears in the meeting notes. The words \"no owner yet\" are fine for an item the notes give no owner: the skill requires them. Nothing else is added or guessed: no new fact, no new question and no next step of the writer's own.",
       "on": "examples"
     },
     {

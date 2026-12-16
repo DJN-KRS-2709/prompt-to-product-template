@@ -4,13 +4,15 @@
 // Every verdict is saved in evals/judgements.json, so running npm run eval again costs nothing unless an answer changed.
 import { createHash } from 'node:crypto';
 
-export const key = (name, checkId, text) => `${name}::${checkId}::${createHash('sha256').update(text).digest('hex').slice(0, 12)}`;
+export const key = (name, checkId, text, source = '') => `${name}::${checkId}::${createHash('sha256').update(source ? `${source}\n---\n${text}` : text).digest('hex').slice(0, 12)}`;
 
-export function graderPrompt(check, text) {
+// `source` is the input the answer responded to (the example or guardrail test). Without it the grader can't check a fact against the notes.
+export function graderPrompt(check, text, source = '') {
   return [
     'You grade one answer from an AI product. Answer one yes or no question about it, strictly.',
     `Question: ${check.question}`,
     check.rubric ? `A yes means: ${check.rubric}` : '',
+    source ? 'The input the answer responded to (use it to check facts):\n"""\n' + source.trim() + '\n"""' : '',
     'Answer to grade:',
     '"""',
     text.trim(),

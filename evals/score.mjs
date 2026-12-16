@@ -35,15 +35,38 @@ const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const graded = [];
 let notGraded = 0;
 
+// The input an answer responded to: spec/examples/<name>.md, or evals/guardrails/<name>.md for guardrail-<name>. The AI grader needs it to check facts.
+async function sourceOf(name) {
+  const file = name.startsWith('guardrail-') ? path.join(evalsDir, 'guardrails', `${name.slice(10)}.md`) : path.join(root, 'spec', 'examples', `${name}.md`);
+  try {
+    return (await readFile(file, 'utf8')).trim();
+  } catch {
+    return '';
+  }
+}
+
 async function judge(check, name, text) {
-  const k = key(name, check.id, text);
+  const source = await sourceOf(name);
+  // The key covers the question and the rubric too, so a changed rubric grades the saved answers again.
+  const k = key(name, check.id, text, `${source}\n${check.question || ''}\n${check.rubric || ''}`);
   if (!judgements[k] && canGrade) {
-    try {
-      const { text: reply } = await generateText({ model: graderModel, prompt: graderPrompt(check, text), maxOutputTokens: 300 });
-      const v = parseVerdict(reply);
-      if (v) judgements[k] = { ...v, model: graderModel, at: new Date().toISOString() };
-    } catch (err) {
-      console.log(`The AI grader could not score ${name} (${err.message}).`);
+    // A free model route allows only a few requests a minute: when the grader is told to slow down, wait and ask again.
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const { text: reply } = await generateText({ model: graderModel, prompt: graderPrompt(check, text, source), maxOutputTokens: 1500 });
+        const v = parseVerdict(reply);
+        if (v) judgements[k] = { ...v, model: graderModel, at: new Date().toISOString() };
+        else console.log(`The AI grader's reply for ${name} had no "Verdict: Yes or No" line, so it is not scored.`);
+        break;
+      } catch (err) {
+        if (attempt < 3 && /rate limit|429|too many/i.test(err.message)) {
+          console.log(`The AI grader was told to slow down. Waiting 30 seconds, then trying ${name} again.`);
+          await new Promise((r) => setTimeout(r, 30000));
+          continue;
+        }
+        console.log(`The AI grader could not score ${name} (${err.message}).`);
+        break;
+      }
     }
   }
   const v = judgements[k];

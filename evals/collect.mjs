@@ -55,6 +55,10 @@ for (const { dir, file: name, out: file } of files) {
     const data = await res.json();
     if (!data.answer) {
       console.log(`${file}: no answer (${data.error || res.status})`);
+      if (compare && /free tier|not on the free|payment|credit/i.test(String(data.error))) {
+        console.log(`The compare model is ${settings.compare.model}. Pick another one the Gateway lets you use (vercel.com/ai-gateway/models), put its id and prices in compare in app/config.js, then run this again.`);
+        break;
+      }
       if (data.code === 'sign_in' || data.code === 'rate_limited') {
         console.log('Set OWNER_TOKEN on Vercel and in .env.local (the same long random value), redeploy, then run this again.');
         break;
