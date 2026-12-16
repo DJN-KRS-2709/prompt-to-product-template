@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import MakeItYours, { readBrief } from './MakeItYours';
 import { AgentSteps, PendingAction, PhotoAndVoice } from './AgentParts';
+import { outcomeText } from '../lib/outcome.js';
 
 // What the screen says for each kind of problem. Every error has a next step.
 const STATES = {
@@ -108,7 +109,7 @@ export default function AnswerBox({ settings, features, signedIn, examples, agen
       ...r,
       pending: [],
       steps: [...(r.steps || []).filter((s) => s.summary !== 'waiting for your approval'), ...(data.steps || [])],
-      outcome: data.error || data.outcome?.error || data.answer || data.outcome?.note || (approved ? 'Done.' : 'Turned down. Nothing was done.'),
+      outcome: outcomeText(data, approved),
     }));
   }
 
