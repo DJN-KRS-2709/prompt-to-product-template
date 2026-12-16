@@ -93,7 +93,7 @@ export default function MakeItYours({ brief, onChange }) {
         </div>
       ) : (
         <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-          <summary><span className="label">Make it yours</span> <span className="hint">Type your own problem. It runs with real AI right away.</span></summary>
+          <summary><span className="label">Make it yours</span> <span className="hint">Type your own problem. On your live link it runs with real AI right away.</span></summary>
           <div className="yours-form">
             {FIELDS.map(([k, label, hint, max]) => (
               <label key={k} className="yours-field">
